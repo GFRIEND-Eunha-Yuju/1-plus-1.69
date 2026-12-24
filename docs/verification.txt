@@ -1,0 +1,223 @@
+Lean 4.36.0
+45 modules
+PASS Z44U03 28.6
+PASS Z44U02 28.6
+PASS Z44U01 28.6
+PASS Z44U04 28.9
+PASS Z44U05 28.9
+PASS Z44U06 30.4
+PASS Z44U09 20.5
+PASS Z44U08 20.7
+PASS Z44U07 21.0
+PASS Z44U11 20.7
+PASS Z44U10 20.7
+PASS SpaceR44 21.7
+PASS Z44U14 20.1
+PASS Z44U12 20.7
+PASS Z44U13 20.8
+PASS Z44U15 20.7
+PASS Z44U16 21.3
+PASS RawR44 20.7
+PASS Z44U19 20.4
+PASS Z44U18 20.7
+PASS Z44U17 21.0
+PASS Z44U20 20.4
+PASS OrderedR44 20.4
+PASS CountR44 21.3
+PASS TraceR44 20.8
+PASS SieveR44 21.1
+PASS PointR44 21.4
+PASS PapersR44 21.3
+PASS LinksR44 20.7
+PASS SpectrumR44 22.0
+PASS FinalR44 23.8
+PASS JournalR44 21.4
+PASS Axioms44 20.5
+PASS CheckBasis44 23.2
+PASS CheckInputs44 25.9
+PASS CheckFourier44 28.0
+PASS CheckData44 28.9
+PASS CheckSpectral44 28.6
+PASS LockFixed44 20.5
+PASS CheckTransport44 26.5
+PASS CheckTrace44 28.9
+PASS CheckSharp44 58.9
+PASS Read44 20.2
+PASS LockSource44 22.9
+PASS CheckTarget44 59.2
+STATS 45 failed [] blocked []
+PASS R44 Basis constants=46417
+PASS R44 Data constants=95567
+PASS R44 Fourier constants=89587
+PASS R44 Inputs constants=71124
+PASS R44 Sharp constants=411648
+PASS R44 Spectral constants=90626
+PASS R44 Target constants=411650
+PASS R44 Trace constants=94806
+PASS R44 Transport constants=80125
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target p GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Trace Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target a GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target a USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target b GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target b USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target r GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target r USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target u GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target u USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target m GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Mean
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target m USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target g GoldbachBelowTwo.Hydra051.Independent.R7.GRH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target g USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.target binders=8 goal=GoldbachBelowTwo.Hydra051.LockSeven.minimum
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target p GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Trace Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target a GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target a USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target b GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target b USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target r GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target r USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target u GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target u USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target m GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Mean
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target m USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target g GoldbachBelowTwo.Hydra051.Independent.R7.GRH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target g USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.exact_target binders=8 goal=GoldbachBelowTwo.Hydra051.LockFixed44.exactGoal
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace p GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Trace Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace a GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace a USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace b GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace b USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.trace binders=4 goal=GoldbachBelowTwo.Hydra051.LockFixed44.mixed
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data p GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Trace Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data a GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data a USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data b GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.LargeM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data b USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data k USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data w GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Trace Bool.false
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data w USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.FinalR44.data binders=5 goal=GoldbachBelowTwo.Hydra051.LockFixed44.bothData
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target p GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.T23 Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target d GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.DI
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target d USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target r GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.First
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target r USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target u GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target u USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target m GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.BHM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target m USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target k USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target l GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.Weyl
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target l USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target g GoldbachBelowTwo.Hydra051.Independent.R7.GRH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target g USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.target binders=8 goal=GoldbachBelowTwo.Hydra051.LockSeven.minimum
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target p GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.T23 Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target d GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.DI
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target d USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target r GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.First
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target r USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target u GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.PointH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target u USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target m GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.BHM
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target m USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target k USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target l GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.Weyl
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target l USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target g GoldbachBelowTwo.Hydra051.Independent.R7.GRH
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target g USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.exact_target binders=8 goal=GoldbachBelowTwo.Hydra051.LockFixed44.exactGoal
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace p GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.T23 Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace d GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.DI
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace d USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace k USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace l GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.Weyl
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace l USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.trace binders=4 goal=GoldbachBelowTwo.Hydra051.LockFixed44.mixed
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data p GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.T23 Bool.true
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data p USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data d GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.DI
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data d USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data k GoldbachBelowTwo.Hydra051.Independent.R44.PapersR44.Gap
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data k USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data l GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.Weyl
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data l USED
+DOMAIN GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data v GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.T23 Bool.false
+BINDER GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data v USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.data binders=5 goal=GoldbachBelowTwo.Hydra051.LockFixed44.bothData
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target d USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target p USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target binders=8 goal=GoldbachBelowTwo.Hydra051.LockSeven.minimum
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact d USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact p USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R36.RootR36.target_exact binders=8 goal=GoldbachBelowTwo.Hydra051.LockSource44.exactGoal
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target v USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target binders=7 goal=GoldbachBelowTwo.Hydra051.LockSeven.minimum
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers v USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.by_papers binders=7 goal=GoldbachBelowTwo.Hydra051.LockSeven.minimum
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact v USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.target_exact binders=7 goal=GoldbachBelowTwo.Hydra051.LockSource44.exactGoal
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers s USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers v USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers r USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers m USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers h USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers g USED
+BINDER GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers k USED
+PASS GoldbachBelowTwo.Hydra051.Independent.R24.Finish24.exact_by_papers binders=7 goal=GoldbachBelowTwo.Hydra051.LockSource44.exactGoal
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R31.BridgeR31.construct → GoldbachBelowTwo.Hydra051.Independent.R31.BridgeR31.construct._proof_1 → GoldbachBelowTwo.Hydra051.Independent.R29.GroupingR29.fans
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R31.FanGreenR31.core → GoldbachBelowTwo.Hydra051.Independent.R31.FanGreenR31.core._proof_2 → GoldbachBelowTwo.Hydra051.Independent.R31.FanGreenR31.green
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R31.FanGreenR31.core → GoldbachBelowTwo.Hydra051.Independent.R31.FanGreenR31.core._proof_2 → GoldbachBelowTwo.Hydra051.Independent.R28.SeamR28.state
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R44.OrderedR44.bases → GoldbachBelowTwo.Hydra051.Independent.R44.OrderedR44.bases._proof_2 → GoldbachBelowTwo.Hydra051.Independent.R44.SpaceR44.order
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R44.OrderedR44.bases → GoldbachBelowTwo.Hydra051.Independent.R44.OrderedR44.bases._proof_4 → GoldbachBelowTwo.Hydra051.Independent.R44.Lemma07.eigen
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.family → GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.family._proof_6 → GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.transport
+LOCAL GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.family → GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.family._proof_6 → GoldbachBelowTwo.Hydra051.Independent.R44.SpectrumR44.equal
+PASS 1527 checked R44 links (direct=1520)

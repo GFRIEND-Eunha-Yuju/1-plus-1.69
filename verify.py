@@ -1,0 +1,74 @@
+"""Offline checks on the GB170 source snapshot. This does not invoke Lean."""
+from pathlib import Path
+from hashlib import sha256
+import argparse
+import os
+import re
+
+ROOT = Path(__file__).resolve().parent
+
+def require(test, message):
+    if not test:
+        raise SystemExit('FAIL ' + str(message))
+
+def pins(name):
+    pairs = [line.split('  ', 1) for line in (ROOT / name).read_text().splitlines()]
+    require(len(pairs) == len({v for _,v in pairs}), name)
+    return [(digest, Path(path)) for digest,path in pairs]
+
+def check_files():
+    entries = pins('SHA256SUMS')
+    paths = {p for _,p in entries}
+    for digest,p in entries:
+        actual = ROOT / p
+        require(actual.is_file() and not actual.is_symlink() and ROOT in actual.resolve().parents, p)
+        require(sha256(actual.read_bytes()).hexdigest() == digest, p)
+    supplied = {p.relative_to(ROOT) for p in ROOT.rglob('*.lean')}
+    require(supplied == {p for p in paths if p.suffix == '.lean'}, 'Lean source set')
+    for folder, count in [('lean',43),('checks',2),('support',1611)]:
+        require(sum(p.parts[0] == folder for p in supplied) == count, folder)
+    for md in (p for p in paths if p.suffix == '.md'):
+        for link in re.findall(r'\]\(([^)\s]+)\)', (ROOT / md).read_text()):
+            if link.startswith(('https://','#')):
+                continue
+            p = ((ROOT / md).parent / link.split('#')[0]).resolve()
+            require(p.is_file() and ROOT in p.parents, link)
+    print('Verified',len(entries),'files, including',len(supplied),'Lean sources')
+
+def check_records():
+    log = (ROOT/'docs/verification.txt').read_text()
+    require('STATS 45 failed [] blocked []' in log, 'build')
+    require('PASS 1527 checked R44 links (direct=1520)' in log, 'edges')
+    for root,names in [('target','pdrumklg'),('exact_target','pdrumklg'),('trace','pdkl'),('data','pdklv')]:
+        label='GoldbachBelowTwo.Hydra051.Independent.R44.JournalR44.'+root
+        expected='PASS '+label+' binders='+str(len(names))+' goal='
+        require(expected in log,root)
+        params=[v.split()[2] for v in log.splitlines() if v.startswith('BINDER '+label+' ') and v.endswith(' USED')]
+        require(params == list(names),root)
+    declarations=(ROOT/'docs/axioms.tsv').read_text().splitlines()[1:]
+    require(len(declarations)==108,'axiom audit count')
+    for line in declarations:
+        decl,value=line.split('\t',1)
+        if value=='does not depend on any axioms':
+            continue
+        m=re.fullmatch(r'depends on axioms: \[(.+)\]',value)
+        require(m and set(m[1].split(', ')) <= {'propext','Quot.sound','Classical.choice'},decl)
+    print('Recorded checks passed. Numerical theorems retain seven external inputs plus Dirichlet GRH.')
+
+def check_pins():
+    dirs=[Path(x) for x in os.environ.get('LEAN_PATH','').split(os.pathsep) if x]
+    for name in ['docs/r44-imports.sha256','docs/external-oleans.sha256']:
+        entries=pins(name)
+        for expected,rel in entries:
+            f=next((d/rel for d in dirs if (d/rel).is_file()),None)
+            require(f is not None and sha256(f.read_bytes()).hexdigest()==expected,rel)
+        print('Matched',len(entries),'object files in',name)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check-imports', action='store_true',help='Also compare frozen objects on LEAN_PATH')
+    args=parser.parse_args()
+    check_files()
+    check_records()
+    if args.check_imports:
+        check_pins()

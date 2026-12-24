@@ -1,0 +1,108 @@
+import Z30U24
+import FinalR30
+import FinalR29
+import FinalR28
+import UnitGateR27
+import GreenFrontR26
+import FrontR25
+import Front23
+import Finish22
+import Push21
+import Finish20
+import R26
+import R22
+import Joint20
+import Opposite20
+import Positive20
+import OrbitSum19
+import Common19
+import Read19
+import Finish18
+import Matrices18
+import Local18
+import Anchor17
+import Printed17
+import Final17
+import Pinned16
+import Disjoint15
+import Article15
+import Journal14
+import Printed13
+import I14
+import H13
+import H18
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 125000
+noncomputable section
+open scoped Classical ComplexConjugate ContDiff UpperHalfPlane MatrixGroups
+open MeasureTheory Filter Topology Set
+open GoldbachBelowTwo.V7Port.Spectral Review207.Budget.Fold.Journal
+open Review207.Budget.Fold.Journal.Book Audit236 Z216.Fold.Print.T17
+namespace GoldbachBelowTwo.Hydra051.Independent
+open FoldPairs FoldPairs.EKBlock Review208 Review189 Review161
+open Z216.Fold.Print (holo)
+open Z216.Fold.Modes.Edge051 Review200.PrintedRaw Geo208.BookSieve
+open GoldbachBelowTwo.Zhu
+open GoldbachBelowTwo.Hydra051.Cut59 Shift56 Column51 Single49 Axis53 PairRead60 Gauge62 RealCut68
+open FoldPairs.ReadLine FoldPairs.RaySum EKUnique
+
+open Projective59 SeriesBridge LongBar66 T17Bridge74
+
+open GoldbachBelowTwo.Hydra051
+namespace R31
+open R30
+open R29
+open R28
+open R27
+open R26
+open R25
+open R24
+open R23
+open R22
+open R21
+open R20
+open R19
+open R18
+open R17
+open R16
+open R15
+open R14
+open R13
+open R12
+open R9 R10 R11
+open R7 R7.Published
+open R6 R6.Sources R6.Page Article4 Article5 FullTest
+
+open GoldbachBelowTwo.External.Zhu.A10.CuspPair
+open GoldbachBelowTwo.Spectral.R1
+open Reverse64.Phase R8 R10.Journal R10.Kuz R11.Sampling R11.H10 R14.Fixed14
+open Pairing ClassicalSeries Moves Papers
+namespace Lemma10
+
+lemma compact_to_band {f : ℝ → ℂ}
+    (hf : ∀ n : ℕ, MemLp f 2 (volume.restrict (Set.Icc (((n : ℝ) + 1)⁻¹) (n + 1 : ℝ))))
+    (k : ℕ) (d : ℝ) (hd : 0 < d) :
+    IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ k * f t) (Set.Ioc (d / 2) d) := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (max d (2 / d))
+  have hn' : max d (2 / d) ≤ (n : ℝ) + 1 := hn.le.trans (le_add_of_nonneg_right zero_le_one)
+  obtain ⟨hu, hv⟩ := max_le_iff.mp hn'
+  have hl : ((n : ℝ) + 1)⁻¹ ≤ d / 2 := by
+    rw [inv_le_comm₀ (by positivity) (by positivity), inv_div]
+    exact hv
+  have hsub : Set.Ioc (d / 2) d ⊆ Set.Icc (((n : ℝ) + 1)⁻¹) (n + 1 : ℝ) :=
+    fun _ ht ↦ ⟨hl.trans ht.1.le, ht.2.trans hu⟩
+  have hc : Continuous (fun t : ℝ ↦ (t : ℂ) ^ k) := by fun_prop
+  have hp : MemLp (fun t : ℝ ↦ (t : ℂ) ^ k) 2
+      (volume.restrict (Set.Icc (((n : ℝ) + 1)⁻¹) (n + 1 : ℝ))) := by
+    apply (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).mpr
+    exact (hc.norm.pow 2).integrableOn_Icc (μ := volume)
+  exact IntegrableOn.mono_set (hp.integrable_mul (hf n)) hsub
+
+#print axioms compact_to_band
+
+end Lemma10
+end R31
+end GoldbachBelowTwo.Hydra051.Independent
