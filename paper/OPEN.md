@@ -1,6 +1,10 @@
 # 证明边界与下一步
 
-## 定理 3.12
+## 定理 3.12 的合并筛方案
+
+[新的证明入口](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
+
+## 定理 3.12 的原始估计接口
 
 [HighEstimates](Article169.lean) 是未解决的**条件**。同一个偶数 N、同一个固定权 W、同一归一化 H 上需要下列界。它们都没有作为外部公理写进项目。
 

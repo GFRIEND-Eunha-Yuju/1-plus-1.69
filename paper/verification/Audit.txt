@@ -49,4 +49,98 @@ def Article169.TailEstimates : Prop :=
     4 ≤ N →
       4600 ≤ Real.log ↑N →
         Article169.Prices N (fun x => 1) 1 (420627e-7 * Article169.factor) (Article169.P16.price 0.501 (Real.log ↑N))
-PASS Article169 dependency traversal 43421
+Article169.FiniteSieve.finite_lower {N : ℕ} (hn : Article169.threshold ≤ N) (k : Article169.Tables.Row → ℕ) :
+  (Article169.FiniteSieve.book N k Article169.Tables.rows / 10 ^ 7 - Article169.loss N (Article169.Tables.W N)) / 18 -
+        ↑(Article169.OffDiagonal.count N) -
+      Article169.H N / 10 ^ 99 ≤
+    ↑(Article169.D Article169.b170 N)
+Article169.Exceptions.every_row {N : ℕ} (hn : Article169.threshold ≤ N) (r : Article169.Tables.Row)
+  (hr : r ∈ Article169.Tables.rows) :
+  |Article169.Tables.rowSum N r - ∑ p ∈ Article169.Exceptions.clean N, Article169.Tables.term N (N - p) r| ≤
+    Article169.H N / 10 ^ 100
+Article169.Bonferroni.per_row {N : ℕ} (hn : Article169.threshold ≤ N) (r : Article169.Tables.Row)
+  (hr : r ∈ Article169.Tables.rows) (k : ℕ) :
+  Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Sift.weight N r) - Article169.H N / 10 ^ 100 ≤
+    Article169.Tables.rowSum N r
+Article169.explicit46 (h : Article169.Analytic46) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D (349999 / 500000) N)
+Article169.exponent46 (h : Article169.Analytic46) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+def Article169.Analytic46 : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ skip,
+        Article169.FiniteSieve.RowsAt skip N ∧
+          Article169.Pricing.AngularBounds N (Article169.FiniteSieve.angularFee skip) ∧
+            Article169.Pricing.Upper N (Article169.FiniteSieve.exclusionFee skip)
+def Article169.FiniteSieve.RowsAt : Bool → ℕ → Prop :=
+fun skip N =>
+  (∃ i,
+      (Article169.Budget.mainPrice - Article169.Budget.toll) * Article169.H N ≤
+        Article169.Bonferroni.lower N Article169.Sift.ordinary i fun x => 1) ∧
+    (∃ j,
+        (Article169.Budget.nextPrice - Article169.Budget.toll) * Article169.H N ≤
+          Article169.Bonferroni.lower N Article169.Sift.shifted j fun x => 1) ∧
+      ∀ r ∈ Article169.Tables.rows,
+        Article169.Budget.active skip r →
+          ∃ k,
+            (↑r.price / Article169.Budget.den - 329 / 10 ^ 9) * Article169.H N ≤
+              Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Sift.weight N r)
+def Article169.Pricing.AngularBounds : ℕ → ℝ → Prop :=
+fun N e =>
+  (∀ (i : ℕ),
+      3 ≤ i →
+        i < 12 →
+          Article169.Angle.reduced N (Article169.Pricing.charge N) i ≤
+            (Article169.Angle.p i + e / 2) * Article169.H N) ∧
+    ∀ i < 20,
+      ∑ q ∈ Article169.Angle.live N, Article169.Pricing.charge N i (N - q) ≤
+        (Article169.Angle.a i + e / 2) * Article169.H N
+def Article169.Pricing.Upper : ℕ → ℝ → Prop :=
+fun N e =>
+  ↑(Article169.OffDiagonal.count N) ≤ (Article169.Pricing.adjusted * Real.log (500000 / 349999) + e) * Article169.H N
+Article169.Joint.finite_joint {N : ℕ} (hn : Article169.threshold ≤ N) (k : ℕ) :
+  (Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Joint.combined N) - Article169.H N / 10 ^ 100 -
+            Article169.loss N (Article169.Tables.W N)) /
+          18 -
+        ↑(Article169.OffDiagonal.count N) -
+      Article169.H N / 10 ^ 99 ≤
+    ↑(Article169.D Article169.b170 N)
+Article169.Joint.joint_error {N : ℕ} (hn : Article169.threshold ≤ N) :
+  |Article169.signed N (Article169.Tables.W N) -
+        Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)| ≤
+    Article169.H N / 10 ^ 100
+Article169.Joint.pooled_iff (N : ℕ) (er M : ℝ) :
+  Article169.Joint.Pooled N er ↔
+    (Article169.R - 18 * er) * Article169.H N ≤
+      M * Article169.Q11.density (Article169.Sift.small N Article169.Sift.ordinary) +
+        Article169.Sift.remainder N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) M
+Article169.toJoint46 (h : Article169.Analytic46) : Article169.Joint46
+Article169.joint_count (h : Article169.Joint46) : Article169.Statement312
+Article169.joint_exponent (h : Article169.Joint46) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+def Article169.Joint46 : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ er ea eb,
+        Article169.Joint.Pooled N er ∧
+          Article169.Joint.Groups N ea ∧
+            Article169.Pricing.Upper N eb ∧ 1 / 10 ^ 98 ≤ ea ∧ er + ea + eb + 1 / 10 ^ 98 ≤ 1 / 25000
+def Article169.Joint.Pooled : ℕ → ℝ → Prop :=
+fun N er =>
+  ∃ k,
+    (Article169.R - 18 * er) * Article169.H N ≤
+      Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Joint.combined N)
+def Article169.Joint.Groups : ℕ → ℝ → Prop :=
+fun N e =>
+  (∀ (i : ℕ),
+      3 ≤ i →
+        i < 12 →
+          Article169.Angle.reduced N (Article169.Pricing.charge N) i ≤
+            (Article169.Angle.p i + 16 / 25 * e) * Article169.H N) ∧
+    ∀ i < 19,
+      ∑ q ∈ Article169.Angle.live N, Article169.Pricing.charge N i (N - q) ≤
+        (Article169.Angle.a i + 16 / 25 * e) * Article169.H N
+PASS Article169 dependency traversal 44580

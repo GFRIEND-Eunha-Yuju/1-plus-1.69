@@ -12,7 +12,9 @@ $$
 
 ## 原文的显式计数与全偶数定理
 
-[单独的 Mathlib 项目](paper/README.md) 对照 Zenodo 24739367 新增了 32 个 Lean 模块，覆盖计数拆分、显式幂塔、190 行总和、1,904 格覆盖和从筛估计到主结论的推导。**无条件定理仍未闭合。** [原文路线的剩余输入](paper/OPEN.md) 和下文的七项文献输入加 GRH 分开核验。
+[单独的 Mathlib 项目](paper/README.md) 对照 Zenodo 24739367 现有 62 个 Lean 模块，覆盖计数拆分、显式幂塔、190 行总和、1,904 格覆盖和从筛估计到主结论的推导。**无条件定理仍未闭合。** [原文路线的剩余输入](paper/OPEN.md) 和下文的七项文献输入加 GRH 分开核验。
+
+[逐偶数筛和预算](paper/SIEVE.md) 给出合并全部行权后的无条件有限下界。它可能为负。要得到原文计数常数，还需对每个达到阈值的偶数证明合并筛下界、角域上界和严格排除对上界。可在 [逐行清单](paper/rows.tsv) 查看另一方案中每行的精确目标。
 
 [历史证明体](paper/article73/Article73.lean#L90) 和[展开版](paper/bridges/DirectArticle45.lean) 现已提供。[依赖检查](paper/verification/Lock45.txt) 验证展开版未调用旧目标或 exact_article73。下文的模块数量和冻结对象记录对应原 R44 快照。
 

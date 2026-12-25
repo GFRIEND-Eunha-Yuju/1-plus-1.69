@@ -1,3 +1,4 @@
+import Article169.Joint
 import Article169.Truncation
 import Article169.AllEven
 
@@ -52,4 +53,60 @@ theorem all_even_exponent (hf : PublishedFinite) (hc : CellEstimates)
 #print axioms P13.product_converges
 #print axioms Tables.cap
 #print axioms Finite.valid
+/-- Explicit remaining estimates. Neither a theorem about D nor GRH is an input. -/
+def Analytic46 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ skip : Bool,
+    FiniteSieve.RowsAt skip N ∧
+    Pricing.AngularBounds N (FiniteSieve.angularFee skip) ∧
+    Pricing.Upper N (FiniteSieve.exclusionFee skip)
+
+theorem explicit46 (h : Analytic46) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    (3439258:ℝ)/10^12 * H N < (D (349999/500000) N:ℝ) := by
+  obtain ⟨b,hr,ha,hu⟩ := h N he hn
+  exact Pricing.from_prices hn b hr ha hu
+
+theorem exponent46 (h : Analytic46) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (explicit46 h) N he hn
+
+#print axioms Exceptions.every_row
+#print axioms Sift.euler
+#print axioms Bonferroni.per_row
+#print axioms FiniteSieve.finite_lower
+#print axioms Budget.paid
+#print axioms OffDiagonal.sandwich
+#print axioms Pricing.rounding
+#print axioms explicit46
+#print axioms exponent46
+
+/-- The row-by-row route implies this alternative. Its row input is one
+weighted sum, with no separate inequality for any particular mark. -/
+def Joint46 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea eb : ℝ,
+    Joint.Pooled N er ∧ Joint.Groups N ea ∧ Pricing.Upper N eb ∧
+    1/10^98 ≤ ea ∧ er+ea+eb+1/10^98 ≤ 1/25000
+
+theorem toJoint46 (h : Analytic46) : Joint46 := by
+  intro N he hn
+  obtain ⟨b,hr,ha,hb⟩ := h N he hn
+  refine ⟨Budget.reserve b + 1/10^100, FiniteSieve.angularFee b, FiniteSieve.exclusionFee b,
+    Joint.from_rows hn hr, Joint.groups_of_prices hn ?_ ha, hb, ?_, ?_⟩ <;>
+    cases b <;> norm_num [Budget.reserve,FiniteSieve.angularFee,FiniteSieve.exclusionFee]
+
+theorem joint_count (h : Joint46) : Statement312 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,he',hf⟩ := h N he hn
+  exact Joint.from_groups hn hr ha hb he' hf
+
+theorem joint_exponent (h : Joint46) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (joint_count h) N he hn
+
+#print axioms Joint.finite_joint
+#print axioms Joint.pooled_iff
+#print axioms toJoint46
+#print axioms joint_count
+#print axioms joint_exponent
 end Article169
