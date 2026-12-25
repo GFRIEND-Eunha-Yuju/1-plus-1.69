@@ -94,6 +94,10 @@ if __name__=='__main__':
     for name in ['Moment.sharp_density','Moment.main_bound','Moment.criterion',
                  'Top.rank11','Quadratic.upper','finite47','exact47','count47','exponent47']:
         require("'Article169."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in records,name)
+    endpoint=(paper/'verification/Endpoint.txt').read_text()
+    require("Article169.principal_at_threshold" in endpoint and
+            "Moment.main_bound le_rfl tower_facts.left" in endpoint and
+            "sorryAx" not in endpoint,'principal term endpoint')
     expected=(paper/'rows.tsv').read_text().splitlines()[1:]
     require(len(expected)==191 and sum(x.endswith('NONNEGATIVE') for x in expected)==1,'row sheet')
     print('Recorded article checks passed. Analytic estimates remain open.')

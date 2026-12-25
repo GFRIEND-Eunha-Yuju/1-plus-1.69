@@ -32,6 +32,7 @@ lake update
 lake exe cache get
 lake build Article169
 lake env lean Audit.lean
+lake env lean Endpoint.lean
 sha256sum -c verification/sources.sha256
 ```
 

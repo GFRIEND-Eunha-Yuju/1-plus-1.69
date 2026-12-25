@@ -1,0 +1,3 @@
+'Article169.principal_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.principal_at_threshold : 11523 / 100 * H threshold < Moment.principal threshold :=
+Moment.main_bound le_rfl tower_facts.left
