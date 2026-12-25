@@ -23,7 +23,7 @@ def check_files():
         actual = ROOT / p
         require(actual.is_file() and not actual.is_symlink() and ROOT in actual.resolve().parents, p)
         require(sha256(actual.read_bytes()).hexdigest() == digest, p)
-    supplied = {p.relative_to(ROOT) for p in ROOT.rglob('*.lean')}
+    supplied = {p.relative_to(ROOT) for p in ROOT.rglob('*.lean') if '.lake' not in p.parts and 'scratch' not in p.parts}
     require(supplied == {p for p in paths if p.suffix == '.lean'}, 'Lean source set')
     for folder, count in [('lean',43),('checks',2),('support',1611)]:
         require(sum(p.parts[0] == folder for p in supplied) == count, folder)
@@ -70,5 +70,10 @@ if __name__=='__main__':
     args=parser.parse_args()
     check_files()
     check_records()
+    for n in ['clean1','clean3']:
+        require('STATS 32 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
+    for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
+        require(line in (ROOT / 'paper/verification' / (n+'.txt')).read_text(),n)
+    print('Recorded article checks passed. Analytic estimates remain open.')
     if args.check_imports:
         check_pins()

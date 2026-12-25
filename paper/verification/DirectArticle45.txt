@@ -1,0 +1,16 @@
+'GoldbachBelowTwo.Hydra051.Cut59.Route45.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Replay45.estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Replay45.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Replay45.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Replay45.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Replay45.exact_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Check45.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Check45.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Check45.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Independent.R44.Check45.exact_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

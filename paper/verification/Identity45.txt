@@ -1,0 +1,2 @@
+'Article169.Nero.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Nero.all' depends on axioms: [propext, Classical.choice, Quot.sound]

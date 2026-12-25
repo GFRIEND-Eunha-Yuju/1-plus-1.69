@@ -1,0 +1,9 @@
+7 modules
+PASS MixedFinal 1023.1
+PASS Article72 1023.6
+PASS Article65 1023.7
+PASS Direct62 1023.9
+PASS Article73 19.9
+PASS FinalR44 1130.5
+PASS JournalR44 23.5
+STATS 7 failed [] blocked []

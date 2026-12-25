@@ -10,6 +10,12 @@ $$
 
 文献原文与 Lean 定义的对应经过人工核对。Lean 检查从显式参数到结论的推理。七项参数仍保留在定理签名中，因此只以 GRH 为前提的证明仍然开放。新推导本身尚未经过独立同行评审。
 
+## 原文的显式计数与全偶数定理
+
+[单独的 Mathlib 项目](paper/README.md) 对照 Zenodo 24739367 新增了 32 个 Lean 模块，覆盖计数拆分、显式幂塔、190 行总和、1,904 格覆盖和从筛估计到主结论的推导。**无条件定理仍未闭合。** [原文路线的剩余输入](paper/OPEN.md) 和下文的七项文献输入加 GRH 分开核验。
+
+[历史证明体](paper/article73/Article73.lean#L90) 和[展开版](paper/bridges/DirectArticle45.lean) 现已提供。[依赖检查](paper/verification/Lock45.txt) 验证展开版未调用旧目标或 exact_article73。下文的模块数量和冻结对象记录对应原 R44 快照。
+
 ## 从哪里读起
 
 |声明|结论|

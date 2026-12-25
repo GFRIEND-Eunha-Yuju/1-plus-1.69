@@ -1,0 +1,52 @@
+Article169.explicit_count (a : Article169.HighEstimates) (N : ℕ) :
+  Even N → Article169.E 7 14000 ≤ N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D (349999 / 500000) N)
+Article169.explicit_exponent (a : Article169.HighEstimates) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+Article169.all_even_exponent (hf : Article169.PublishedFinite) (hc : Article169.CellEstimates)
+  (hb : Article169.BridgeEstimates) (ht : Article169.TailEstimates) (N : ℕ) (he : Even N) (hn : 4 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 2500 ≤ q ^ 2499
+def Article169.HighEstimates : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ er ep eb,
+        Article169.Tables.RowEstimates N er ∧
+          Article169.Tables.Angular N ep ∧
+            ↑(Article169.Sector.highB N) ≤ (Article169.badCost + eb) * Article169.H N ∧
+              er + ep + eb + 1 / 10 ^ 150 ≤ Article169.fee
+def Article169.Tables.RowEstimates : ℕ → ℝ → Prop :=
+fun N er =>
+  ∃ d,
+    (∀ r ∈ Article169.Tables.rows,
+        (↑r.price / 70000000000000000 - d r) * Article169.H N ≤ Article169.Tables.rowSum N r) ∧
+      Article169.Tables.error d Article169.Tables.rows ≤ 18 * 10 ^ 7 * er
+def Article169.Tables.Angular : ℕ → ℝ → Prop :=
+fun N ep => Article169.loss N (Article169.Tables.W N) ≤ (Article169.P + Article169.A + 18 * ep) * Article169.H N
+def Article169.PublishedFinite : Prop :=
+∀ (N : ℕ), Even N → 4 ≤ N → N ≤ 4 * 10 ^ 18 → ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = N
+def Article169.CellEstimates : Prop :=
+∀ r ∈ Article169.Finite.cells,
+  ∀ (N : ℕ),
+    Even N →
+      4 ≤ N →
+        Article169.coord r.a ≤ Real.log ↑N →
+          Real.log ↑N ≤ Article169.coord r.z →
+            ∃ S,
+              r.cap N * Article169.H N ≤ S ∧
+                Article169.unitPrice r.lo * S ≤ Article169.freeSum N (r.weight N) ∧
+                  Article169.wedgeSum Article169.bAll N (r.weight N) ≤ Article169.unitPrice r.hi * S
+def Article169.BridgeEstimates : Prop :=
+∀ (N : ℕ),
+  Even N →
+    4 ≤ N →
+      980 ≤ Real.log ↑N →
+        Real.log ↑N ≤ 4600 →
+          Article169.Prices N (Article169.P19.triW N) (Real.log ↑N) (Article169.triangleLower * Article169.factor)
+            (Article169.P16.price 0.2501 (Real.log ↑N))
+def Article169.TailEstimates : Prop :=
+∀ (N : ℕ),
+  Even N →
+    4 ≤ N →
+      4600 ≤ Real.log ↑N →
+        Article169.Prices N (fun x => 1) 1 (420627e-7 * Article169.factor) (Article169.P16.price 0.501 (Real.log ↑N))
+PASS Article169 dependency traversal 43421

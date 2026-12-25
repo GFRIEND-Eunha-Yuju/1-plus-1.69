@@ -1,0 +1,7 @@
+'GoldbachBelowTwo.Hydra051.Cut59.local39_of_scalar73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.exact_article73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.local28_of_raw72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.exact_article72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.exact_article65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.local_points62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Hydra051.Cut59.exact_direct62' depends on axioms: [propext, Classical.choice, Quot.sound]
