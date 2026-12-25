@@ -1,5 +1,7 @@
 # 逐偶数筛与误差预算
 
+本文保留 Joint46 的推导。后续的[主项下界和角域证明](MOMENT.md) 已经解决其中 i = 11 的正部上界。
+
 本轮补上了有限筛、例外集、行权合并和误差预算的证明。**还没有证明无条件的 1+1.699998。** 以下取 b = 349999/500000，N ≥ E₇(14000)。计数 D 按素数 p 去重。误差预算以 [H](Article169/Basic.lean) 为归一化尺度。
 
 ## 先看已无条件证明的界
@@ -58,4 +60,4 @@ cmp Article169/Ranks.lean scratch/Ranks.lean
 
 脚本检查了 32,044 个模式，其中 15,629 个有正费用。提取的只有按组分摊的两类费用，原程序的早期指数和行总价不参与最终结论。[Ranks](Article169/Ranks.lean) 核验汇总整数恒等式。Lean 没有逐一证明模式的解析上界，也没有验证 Python 程序本身的正确性。最终使用的行总价来自替换后的 Ledger。
 
-[第一次构建记录](verification/clean3.txt) 与[独立复核记录](verification/clean1.txt) 对应同一批 [62 个模块](verification/sources.sha256)。[审计输出](verification/Audit.txt) 展示条件和定理签名。[公理清单](verification/Article169.txt) 与证明所需参数必须一起看。
+[第一次构建记录](verification/clean3.txt) 与[独立复核记录](verification/clean1.txt) 对应同一批 [94 个模块](verification/sources.sha256)。[审计输出](verification/Audit.txt) 展示条件和定理签名。[公理清单](verification/Article169.txt) 与证明所需参数必须一起看。

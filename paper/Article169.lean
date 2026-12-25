@@ -1,4 +1,7 @@
-import Article169.Joint
+import Article169.Stops
+import Article169.Quadratic
+import Article169.TopRank
+import Article169.U01
 import Article169.Truncation
 import Article169.AllEven
 
@@ -109,4 +112,51 @@ theorem joint_exponent (h : Joint46) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤
 #print axioms toJoint46
 #print axioms joint_count
 #print axioms joint_exponent
+set_option maxRecDepth 16384
+
+/-- Finite unconditional bound. The three remaining sums are not estimated here. -/
+theorem finite47 {N : ℕ} (he : Even N) (hn : threshold ≤ N) (v : ∀ r, Quadratic.Plan r) :
+    (11523/100 * H N - Moment.deficit N - Top.total N)/18 -
+      Quadratic.total N v - H N / 10^98 < (D b170 N:ℝ) := by
+  linarith only [Moment.count_lower hn he, Top.total_bound hn, Quadratic.upper hn v,
+    P13.hpos (above hn)]
+
+/-- The same open analytic content as Joint46, with an exact signed discrepancy,
+eight possibly nonzero ranks and nineteen progression sums. -/
+def Analytic47 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea eb : ℝ,
+    Moment.deficit N ≤ Moment.principal N - (R - 18*er)*H N ∧
+    Top.Bands N ea ∧ Pricing.Upper N eb ∧
+    1/10^98 ≤ ea ∧ er+ea+eb+1/10^98 ≤ 1/25000
+
+theorem exact47 : Analytic47 ↔ Joint46 := by
+  unfold Analytic47 Joint46
+  constructor
+  · intro h N he hn
+    obtain ⟨er,ea,eb,hr,ha,hb,he',hf⟩ := h N he hn
+    exact ⟨er,ea,eb,(Moment.criterion N er).mpr hr,
+      (Top.bands_iff hn (by linarith only [he'] : 0 ≤ ea)).mp ha,hb,he',hf⟩
+  · intro h N he hn
+    obtain ⟨er,ea,eb,hr,ha,hb,he',hf⟩ := h N he hn
+    exact ⟨er,ea,eb,(Moment.criterion N er).mp hr,
+      (Top.bands_iff hn (by linarith only [he'] : 0 ≤ ea)).mpr ha,hb,he',hf⟩
+
+theorem count47 (h : Analytic47) : Statement312 := joint_count (exact47.mp h)
+
+theorem exponent47 (h : Analytic47) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (count47 h) N he hn
+
+#print axioms Moment.sharp_density
+#print axioms Moment.main_bound
+#print axioms Moment.criterion
+#print axioms Moment.signed_lower
+#print axioms Top.rank11
+#print axioms Quadratic.upper
+#print axioms finite47
+#print axioms exact47
+#print axioms count47
+#print axioms exponent47
+
 end Article169

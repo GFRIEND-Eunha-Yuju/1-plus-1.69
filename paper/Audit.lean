@@ -34,10 +34,35 @@ set_option maxHeartbeats 0
 #print Article169.Joint.Pooled
 #print Article169.Joint.Groups
 
+#check Article169.Moment.sharp_density
+#check Article169.Moment.main_bound
+#check Article169.Moment.criterion
+#check Article169.Moment.signed_lower
+#check Article169.Moment.pooled_of_deficit
+#check Article169.Top.rank11
+#check Article169.Quadratic.upper
+#check Article169.finite47
+#check Article169.exact47
+#check Article169.count47
+#check Article169.exponent47
+#print Article169.Moment.principal
+#print Article169.Moment.deficit
+#print Article169.Top.Bands
+#print Article169.Analytic47
+#print Article169.Statement312
+
 run_cmd liftCoreM do
   let env ← getEnv
   let mut visited : NameSet := {}
-  let mut todo := [``Article169.Joint.pooled_iff, ``Article169.joint_exponent,
+  let mut todo := [``Article169.exponent47, ``Article169.finite47, ``Article169.Moment.signed_lower,
+    ``Article169.Moment.pooled_of_deficit, ``Article169.Moment.discrepancy_eq, ``Article169.Stops.pooled,
+    ``Article169.U01.pooled_iff, ``Article169.U02.density_ge_half, ``Article169.U03.abs_ap_le,
+    ``Article169.U04.net_deduction, ``Article169.U06.pooled_iff_log, ``Article169.U09.density_lower,
+    ``Article169.U10.calibrated_obstruction, ``Article169.U11.pooled_of_bound, ``Article169.U12.pooled_of_energy,
+    ``Article169.U14.card_product_residues, ``Article169.U15.upper_of_cost, ``Article169.U16.upper_of_regular,
+    ``Article169.U17.total_charge_le, ``Article169.U18.sum_charge_le, ``Article169.U19.sum_charge_eq,
+    ``Article169.U20.reduced_le_pairs, ``Article169.U20.charge_le_sifted_ap, ``Article169.Quadratic.local_size,
+    ``Article169.Joint.pooled_iff, ``Article169.joint_exponent,
     ``Article169.toJoint46, ``Article169.explicit46, ``Article169.exponent46,
     ``Article169.FiniteSieve.finite_lower, ``Article169.Exceptions.every_row,
     ``Article169.Bonferroni.saturation, ``Article169.Sift.euler, ``Article169.Sift.positive_density,
@@ -66,7 +91,9 @@ run_cmd liftCoreM do
       if v.hasSorry then throwError "placeholder at {n}"
       for child in v.getUsedConstants do
         unless visited.contains child do todo := child :: todo
-  for n in [``Article169.Joint.joint_error, ``Article169.Joint.finite_joint,
+  for n in [``Article169.Moment.sharp_density, ``Article169.Moment.main_bound,
+    ``Article169.Top.rank11, ``Article169.Top.six, ``Article169.Quadratic.gram, ``Article169.Quadratic.upper,
+    ``Article169.Moment.criterion, ``Article169.U20.reduced_blocks, ``Article169.U20.charge_ap, ``Article169.Joint.joint_error, ``Article169.Joint.finite_joint,
     ``Article169.Joint.zero_charge, ``Article169.Joint.group_loss, ``Article169.Budget.paid, ``Article169.Budget.free99, ``Article169.Budget.row_result,
     ``Article169.Sift.row_error,``Article169.Q01.switch_count,``Article169.Q06.bound,
     ``Article169.Q16.offDiag_card,``Article169.Q20.card_large_square_le,``Article169.Q11.density_eq_sum,

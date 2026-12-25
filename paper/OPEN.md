@@ -2,7 +2,9 @@
 
 ## 定理 3.12 的合并筛方案
 
-[新的证明入口](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
+[现行入口](MOMENT.md) 为 [Analytic47](Article169.lean)，已证明与 Joint46 等价。常数权 18 的主项有显式正下界。净损失仍未控制。角域第 11 组正部已证恒为零，仍要控制 8 个秩和 19 个区间。排除对已有二次型上界，尚缺目标常数。
+
+[较早的合并方案](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
 
 ## 定理 3.12 的原始估计接口
 

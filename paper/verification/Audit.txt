@@ -143,4 +143,52 @@ fun N e =>
     ∀ i < 19,
       ∑ q ∈ Article169.Angle.live N, Article169.Pricing.charge N i (N - q) ≤
         (Article169.Angle.a i + 16 / 25 * e) * Article169.H N
-PASS Article169 dependency traversal 44580
+Article169.Moment.sharp_density {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  9236 / 1000 * Article169.CN N / Real.log ↑N ≤
+    Article169.Q11.density (Article169.Sift.small N Article169.Sift.ordinary)
+Article169.Moment.main_bound {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  11523 / 100 * Article169.H N < Article169.Moment.principal N
+Article169.Moment.criterion (N : ℕ) (er : ℝ) :
+  Article169.Joint.Pooled N er ↔
+    Article169.Moment.deficit N ≤ Article169.Moment.principal N - (Article169.R - 18 * er) * Article169.H N
+Article169.Moment.signed_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  11523 / 100 * Article169.H N - Article169.Moment.deficit N - Article169.H N / 10 ^ 100 <
+    Article169.signed N (Article169.Tables.W N)
+Article169.Moment.pooled_of_deficit {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) {er : ℝ}
+  (h : Article169.Moment.deficit N ≤ (2088 / 100 + 18 * er) * Article169.H N) : Article169.Joint.Pooled N er
+Article169.Top.rank11 (N : ℕ) : Article169.Angle.reduced N (Article169.Pricing.charge N) 11 = 0
+Article169.Quadratic.upper {N : ℕ} (hn : Article169.threshold ≤ N) (v : (r : ℕ) → Article169.Quadratic.Plan r) :
+  ↑(Article169.OffDiagonal.count N) ≤ Article169.Quadratic.total N v + Article169.H N / 10 ^ 100
+Article169.finite47 {N : ℕ} (he : Even N) (hn : Article169.threshold ≤ N) (v : (r : ℕ) → Article169.Quadratic.Plan r) :
+  (11523 / 100 * Article169.H N - Article169.Moment.deficit N - Article169.Top.total N) / 18 -
+        Article169.Quadratic.total N v -
+      Article169.H N / 10 ^ 98 <
+    ↑(Article169.D Article169.b170 N)
+Article169.exact47 : Article169.Analytic47 ↔ Article169.Joint46
+Article169.count47 (h : Article169.Analytic47) : Article169.Statement312
+Article169.exponent47 (h : Article169.Analytic47) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+def Article169.Moment.principal : ℕ → ℝ :=
+fun N => 18 * ↑(Article169.Sift.pool N).card * Article169.Q11.density (Article169.Sift.small N Article169.Sift.ordinary)
+def Article169.Moment.deficit : ℕ → ℝ :=
+fun N =>
+  18 * ∑ q ∈ Article169.Sift.small N Article169.Sift.ordinary, Article169.Moment.discrepancy N q -
+    Article169.Moment.marked N
+def Article169.Top.Bands : ℕ → ℝ → Prop :=
+fun N e =>
+  (∀ (k : ℕ),
+      2 ≤ k →
+        k < 10 →
+          Article169.Top.rankSum N k ≤ ↑(k + 1) * ((Article169.Angle.p (k + 1) + 16 / 25 * e) * Article169.H N)) ∧
+    ∀ i < 19, Article169.Top.feeAP N i ≤ (Article169.Angle.a i + 16 / 25 * e) * Article169.H N
+def Article169.Analytic47 : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ er ea eb,
+        Article169.Moment.deficit N ≤ Article169.Moment.principal N - (Article169.R - 18 * er) * Article169.H N ∧
+          Article169.Top.Bands N ea ∧
+            Article169.Pricing.Upper N eb ∧ 1 / 10 ^ 98 ≤ ea ∧ er + ea + eb + 1 / 10 ^ 98 ≤ 1 / 25000
+def Article169.Statement312 : Prop :=
+∀ (N : ℕ), Even N → Article169.E 7 14000 ≤ N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+PASS Article169 dependency traversal 46283

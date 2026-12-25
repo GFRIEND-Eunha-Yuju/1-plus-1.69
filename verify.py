@@ -71,12 +71,12 @@ if __name__=='__main__':
     check_files()
     check_records()
     for n in ['clean1','clean3']:
-        require('STATS 62 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
+        require('STATS 94 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
         require(line in (ROOT / 'paper/verification' / (n+'.txt')).read_text(),n)
     paper=ROOT/'paper'
     sources=pins('paper/verification/sources.sha256')
-    require(len(sources)==62 and {p for _,p in sources} ==
+    require(len(sources)==94 and {p for _,p in sources} ==
             {Path("Article169.lean")} | {p.relative_to(paper) for p in (paper/'Article169').glob('*.lean')},
             'sieve source list')
     for digest,p in sources:
@@ -84,8 +84,16 @@ if __name__=='__main__':
     audit=(paper/'verification/Audit.txt').read_text()
     names=['Joint.finite_joint','Joint.Pooled','Joint.Groups','Pricing.Upper','Joint46','joint_count','joint_exponent']
     require(all('Article169.'+name in audit for name in names),'sieve audit')
+    extra=['Moment.main_bound','Moment.criterion','Top.rank11','Quadratic.upper',
+           'finite47','exact47','Analytic47','count47','exponent47']
+    require(all('Article169.'+name in audit for name in extra),'moment audit')
+    require('Article169.count47 (h : Article169.Analytic47)' in audit,'conditional count')
+    require('Article169.exponent47 (h : Article169.Analytic47)' in audit,'conditional exponent')
     records=(paper/'verification/Article169.txt').read_text()
     require('sorryAx' not in records and 'Article169.joint_exponent' in records,'root axioms')
+    for name in ['Moment.sharp_density','Moment.main_bound','Moment.criterion',
+                 'Top.rank11','Quadratic.upper','finite47','exact47','count47','exponent47']:
+        require("'Article169."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in records,name)
     expected=(paper/'rows.tsv').read_text().splitlines()[1:]
     require(len(expected)==191 and sum(x.endswith('NONNEGATIVE') for x in expected)==1,'row sheet')
     print('Recorded article checks passed. Analytic estimates remain open.')
