@@ -250,8 +250,36 @@ if __name__=='__main__':
     print('Checked the retained four terms, the 187-row comparison and 358 recorded declarations.')
 
 
+    route55=pins('paper/verification/rows55.sha256')
+    expected55={p.relative_to(paper) for p in (paper/'Route55').glob('*.lean')} | {Path('Check55.lean')}
+    require(len(route55)==46 and {p for _,p in route55}==expected55,'combined module set')
+    for digest,p in route55:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    obj=pins('paper/verification/objects55.sha256')
+    require(len(obj)==46 and {p.with_suffix('.lean') for _,p in obj}==expected55,'combined objects')
+    prog=(paper/'verification/rows55.txt').read_text().splitlines()
+    require(prog[-1]=='PASS 46 modules' and len(prog)==47 and
+            set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in expected55},'rows55')
+    rec55=(paper/'verification/Check55.txt').read_text()
+    decl55=re.findall(r'^#print axioms (\S+)$',(paper/'Check55.lean').read_text(),re.M)
+    require(len(decl55)==len(set(decl55))==330 and not re.search(r'sorryAx|error:|warning:',rec55),'55 declarations')
+    records=[l for l in rec55.splitlines() if l.startswith("'Article169.") and 'axioms' in l]
+    require(len(records)==len(decl55),'55 axiom records')
+    allowed=[' does not depend on any axioms',' depends on axioms: [propext]',
+             ' depends on axioms: [propext, Quot.sound]',
+             ' depends on axioms: [propext, Classical.choice, Quot.sound]']
+    for name in decl55:
+        require(any("'"+name+"'"+suffix in records for suffix in allowed),name)
+    for phrase in ('Positive55.eventual','Positive55.point','Positive55.eventual_count','BD17.nine','34.85502293',
+                   'Joint.Pooled N 3.305077','34.85496102','13.8025170470689194056161','324.475'):
+        require(phrase in rec55,phrase)
+    probes55=json.loads((paper/'verification/Nero55.json').read_text())
+    require(len(probes55)==4 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl55
+             for v in probes55.values()),'Nero 55')
+    print('Checked the full signed lower bound and 330 recorded declarations.')
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)+sorted(expected55)
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')
