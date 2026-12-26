@@ -1,68 +1,79 @@
-# 筛主项、净损失与排除对
+# 带符号筛、五个剩余秩与 Selberg 权
 
-本页说明 [Zenodo 24739367](https://zenodo.org/records/24739367) 定理 3.12 的一条补充推导。原文和数表的作者见 [README](README.md)。下面的有限乘积证明独立于原文的筛积分估计。
+对照 [Zenodo 24739367](https://zenodo.org/records/24739367) 定理 3.12。作者和版本见 [README](README.md)。以下是本仓库的补充推导。所有小数均表示精确有理数。
 
-**仍然缺少逐偶数的解析估计。** 已证明的是无条件的主项下界、角域第 11 组的消失及一个排除对上界。目标计数定理 [count47](Article169.lean) 仍接收 Analytic47。[exact47](Article169.lean) 证明它和上一版 Joint46 等价，因而可以沿用旧分支上的任何进展。
+**结论仍有条件。** 设 $N\ge E_7(14000)$ 是偶数，$b=349999/500000$，$L=\log N$，$H_N=C_N N/L^2$。实际目标为 $D_b(N)>(3439258/10^{12})H_N$。以下三个数值估计尚缺证明。
 
-## 1　要比较的是哪两个量
+|[Analytic48](Article169.lean) 的输入|逐偶数需达到的界|已完成的部分|
+|---|---|---|
+|[Joint.Pooled](Article169/Joint.lean)|实际带符号筛和至少为 $(R-18e_r)H_N$|主项超过 $188.4019H_N$，局部偏差有双向加权界|
+|[Five.total](Article169/Five.lean)|五个秩和累计收费扣除节省后至多为 $(P+A+18e_a)H_N$|秩 8 至 11 的正部消失，19 个费率项合成 3 个累计和|
+|[Pricing.Upper](Article169/Pricing.lean)|严格排除对数至多为 $(\mathrm{adjusted}\log(500000/349999)+e_b)H_N$|任意合法层级下的显式 Selberg 上界和合计端点误差|
 
-设 N 是任意达到 E₇(14000) 的偶数，L = log N，b = 349999/500000。沿用 [原定义](Article169/Basic.lean) 的奇异级数和尺度 $H_N=C_N N/L^2$。令 X 为小于 N、满足 N−p > 1 且 p 不整除 N 的素数 p 的个数。筛集 S 是所有小于 $N^{100/1149}$ 且不整除 N 的素数。记
+允许 $e_r,e_a,e_b$ 依赖于 $N$，并须同时满足 $e_r+e_a+e_b+10^{-98}\le 1/25000$。常数 $R,P,A$ 见 [常数定义](Article169/Signed.lean) 和 [审计文件](verification/Audit.txt)。旧的 Analytic47 蕴含 Analytic48，见 [from47](Article169.lean)。新条件允许在各个秩与费率之间调剂误差。
 
-$$
-V=\prod_{q\in S}\left(1-\frac1{q-1}\right),\qquad
-M=18XV.
-$$
+## 1　主项与真实筛和
 
-[sharp_density 和 main_bound](Article169/Sharp.lean) 给出
+设 $X$ 是小于 $N$ 且满足 $N-p>1$ 和 $p\nmid N$ 的素数个数。筛集 $S$ 为小于 $N^{100/1149}$ 且不整除 $N$ 的素数，$V(U)=\prod_{q\in U}(1-1/(q-1))$。常数权 18 的主项为 $M=18XV(S)$。
 
-$$
-V\ \ge\ 9.236\,C_N/L,\qquad M>115.23\,H_N.
-$$
+* [V12.pool_lower](Article169/V12.lean) 证明 $X>0.92129N/L$。对 $1,2,3,5,30$ 五种缩放取对数阶乘的线性组合，逐项比较 von Mangoldt 权重，再扣除素数幂及素数池之外的项。
+* [Dilate.amplified](Article169/Dilate.lean) 改进了奇整数调和和的估计。对奇素数集的任意子集取平方自由乘积 $d$，再取 $j=1,3,\ldots,159$。各个 $dj^2$ 互异，因为分解中奇数次的素因子恰好给出 $d$。[单射证明](Article169/X03.lean) 不要求 $d,j$ 互素。[倒数平方和](Article169/X07.lean) 至少为 $1.23$。将[截断对数权](Article169/Ramp.lean)的截点增加 320 即可同时覆盖这些奇平方倍数。
+* [Dilate.density 与 main_bound](Article169/Dilate.lean) 因而给出 $V(S)\ge11.361C_N/L$ 和 $M>188.4019H_N$。[端点文件](Endpoint.lean) 还对 $N=E_7(14000)$ 单独应用后一个定理，保留幂塔的符号表达式，见[内核输出](verification/Endpoint.txt)。
 
-[端点复核](Endpoint.lean) 直接将主项下界用于 N = E₇(14000)。检查文件只在本地证明作用域内把幂塔定义标成 irreducible，避免 elaborator 试图计算整个自然数。内核检查的项直接应用 main_bound，见[端点输出](verification/Endpoint.txt)。这项复核不要求 Analytic47，也不推出该端点的表示计数下界。
-
-**M 是常数权 18 的筛主项。** 设 T 为筛后非空标记的有符号总和。设 $F_q$ 为素数池中，N−p 的最小筛因子恰为 q 的 p 的个数。令 $V_{<q}$ 是只用 S 中小于 q 的素数形成的密度。定义
-
-$$
-\Delta=18\sum_{q\in S}
-    \left(F_q-X\frac{V_{<q}}{q-1}\right)-T.
-$$
-
-[Deficit](Article169/Deficit.lean) 逐项证明模型和为 $1-V$，实际合并筛和恰为 $M-\Delta$。原带符号总和另有至多 $H_N/10^{100}$ 的差异。这里没有对各项先取绝对值。由 [U06](Article169/U06.lean) 可固定截断深度为 $k=\lceil\lfloor\log_2 N\rfloor/2\rceil$。
-
-[criterion](Article169/Deficit.lean) 给出精确判据
+令 $F_q$ 为素数池中 $N-p$ 的最小筛因子恰为 $q$ 的 $p$ 的个数，$X_{<q}$ 为筛去所有更小素数后的存活个数。设 $\delta_q=F_q-X_{<q}/(q-1)$。令 $T$ 为存活素数上全部非空标记的带符号修正和。[V02.sumAP_eq](Article169/V02.lean) 和 [Moment.split_sum](Article169/Deficit.lean) 给出实际筛和
 
 $$
-\mathrm{Joint.Pooled}(N,e_r)
-\quad\Longleftrightarrow\quad
-\Delta\le M-(R-18e_r)H_N,\qquad
-R=\frac{66042479488916429880849833}{700000000000000000000000}.
+M-\Delta,\qquad
+\Delta=18\sum_{q\in S}\delta_q V(S_{>q})-T .
 $$
 
-特别地，$\Delta\le(20.88+18e_r)H_N$ 是一个充分条件。这个固定界比右侧的精确判据更强，尚未证明，后续可以直接保留 M。主项和误差允许同时很大，单看 M 不能推出实际筛和为正。
-
-## 2　显式常数从哪里来
-
-1. [U05](Article169/U05.lean) 证明 $X>(\log 2)N/L$，并计入素数池的剔除项。
-2. 令 S′ 为 S 与 N 的所有奇素因子之并，$F=\prod_{p\in S'}(1+1/p)$。[Moment](Article169/Moment.lean) 证明按平方自由约数 d 展开的权 $1/d$ 的对数一阶矩恰为 $F\sum_{p\in S'}\log p/(p+1)$。[First](Article169/First.lean) 用倍数计数和 Chebyshev 函数控制前段。[Principal](Article169/Principal.lean) 单独处理大于截点且整除 N 的素数。
-3. [Ramp](Article169/Ramp.lean) 在奇整数上用步长 2 望远求和，得到任意有限奇整数集上 $\sum_d (u-\log d)_+/d\le u+u^2/4$。在上一步的约数集取 u 为一阶矩均值上界的两倍，得到 $F\le (100/1149)L+6$。
-4. [Normalize](Article169/Normalize.lean) 处理 N 的奇素因子修正与无穷乘积的方向。[Sharp](Article169/Sharp.lean) 检查至 101 的奇素数，再控制乘积尾部，得到 $FV\ge 0.8039 C_N$。结合 $L\ge10^{16}$ 即得所列常数。
-5. [U07](Article169/U07.lean) 的最小筛因子分解和 [U04](Article169/U04.lean) 的标记拆分用于还原 T 和实际筛和。[Stops](Article169/Stops.lean) 还允许正负权分别按深度和乘积截断。
-
-## 3　角域与排除对
-
-* [Top](Article169/Top.lean) 证明在清理后的平方自由余数有 11 个素因子时，排序后标记编号之和不超过 2。只可能全为 0、末位为 1 或 2、或末两位为 1。[Six](Article169/Six.lean) 在更大的六种列表集合上核验权重非正。[Top.rank11](Article169/TopRank.lean) 因此证明第 11 组正部恒为零。
-* [U20](Article169/U20.lean) 按去掉一个素因子后的集合重排正部和，按素因子换序收费项。[Top.Bands](Article169/TopRank.lean) 还需秩 3 至 10 的八组上界、十九个等差数列收费和的上界。每个余数最多有三个不同的收费素因子，见 [U17](Article169/U17.lean)。这个点态上限不能直接替代收费和的估计。
-* [Quadratic](Article169/Quadratic.lean) 对每个严格排除对固定 r，在 $r<q\le N/r$ 上同时筛 q 及 N−rq 的小因子。每个 r 可选一组有限平方权，空集系数为 1。平方展开保留交叉项。令 Q 为这些二次型之和，严格排除对数至多为 $Q+H_N/10^{100}$。还需选择有效权重并估计 Q，或直接证明 [Pricing.Upper](Article169/Pricing.lean)。
-
-## 4　根定理与验收
-
-[finite47](Article169.lean) 对任何允许的二次型方案给出无条件不等式，其中 A′ 表示 [Top.total](Article169/TopRank.lean) 的八组正部和与十九个收费和之和。
+这里 $\delta_q$ 按实际存活数取中心。[原来的偏差](Article169/Deficit.lean) 用 $XV(S_{<q})$ 取中心，两种写法汇总后相同。由 [X02.suffix_le](Article169/X02.lean) 和 [Credit.suffix_lower](Article169/Credit.lean)，
 
 $$
-D_b(N)>\frac{115.23H_N-\Delta-A'}{18}-Q-\frac{H_N}{10^{98}}.
+3.6923\frac{\log q}{L}\le V(S_{>q})\le 75C_N\frac{\log q}{L}.
 $$
 
-右端可以为负。[Analytic47](Article169.lean) 列出仍需同时满足的三组解析估计和总预算。只有提供这些输入后，count47 才给出 $D_b(N)>(3439258/10^{12})H_N$，exponent47 才推出整数幂界。新证明没有引入 GRH 或未经证明的外部公理。
+记 $E_\pm=\sum_{q\in S}\max(\pm\delta_q,0)\log q$。[Credit.deficit_le](Article169/Credit.lean) 证明
 
-[重建方法](README.md) · [模块清单](verification/sources.sha256) · [独立构建一](verification/clean1.txt) · [独立构建二](verification/clean3.txt) · [公理清单](verification/Article169.txt) · [声明和依赖审计](verification/Audit.txt)
+$$
+\Delta \le B_N=\frac{18}{L}(75C_N E_+-3.6923E_-)-T.
+$$
+
+其中 $-T$ 在 [V20](Article169/V20.lean) 先分出恰有一个低档因子的 16 项费用，只在至少两个不同低档因子的余数上保留带符号修正。没有低档因子的修正恒为零。低档指编号小于 16。
+
+**正性还差什么。** 精确条件为 $\Delta\le M-(R-18e_r)H_N$。较强的充分条件为 $B_N\le(94.0555+18e_r)H_N$。主项下界本身无法控制 $E_+,E_-$ 或 $T$。固定常数的充分条件可能损失过多，仍可直接使用精确条件。另有[双重 Buchstab 分解](Article169/V04.lean)和[截停于 $N^{0.43}$ 以内的分布误差条件](Article169/X11.lean)，均未假定 EH 或 GRH。
+
+## 2　角域支出
+
+[X08.budget](Article169/X08.lean) 用边界的 1149 倍向下取整，证明对每个清理后的余数，标记费用之和严格小于 1149。[X01.mem_enum](Article169/X01.lean) 证明任何可行的有序标记都在枚举中。[Pattern.score_eq](Article169/Pattern.lean) 用递推统计子序列出现次数，并证明这一计算与逐行表格完全相等。
+
+|秩|整数预算下检查的列表数|权重乘以 $10^7$ 后的上界|
+|---:|---:|---:|
+|[8](Article169/Rank8.lean)|2,886|−23,037,739|
+|[9](Article169/Rank9.lean)|568|−83,617,927|
+|[10](Article169/Rank10.lean)|73|−510,418,868|
+
+整数预算放宽了对数约束。表中列表数可以多于论文的角域模式数。核验文件逐段证明符号，并在每个秩证明各段拼接恰为完整枚举。连同 [Top.rank11](Article169/TopRank.lean)，[Five.vanish](Article169/Five.lean) 得到秩 8 至 11 的约化正部之和恒为零。秩 3、4 可能同时含两个编号 24 的素因子，见 [V16.two_level24_examples](Article169/V16.lean) 对任意大的偶数构造的例子。这里没有采用更强的唯一性假设。
+
+[累计费用](Article169/V19.lean) 只需前 1、5、19 个区间的三项累计计数，系数依次为 5660377、2264151、7924528，公分母为 $10^7$。[实际节省](Article169/V17.lean) 为收费超过正部权重的超额之和。若使用旧版 Joint.Groups 的逐项假设，剩下的 5 个秩和 19 个收费项最多用去 $24(16/25)e_a H_N$。[Balance.count_groups](Article169/Balance.lean) 将角域的预算系数降为 $64/75$，保留原有逐项上界。
+
+## 3　排除对与计数
+
+给定整数 $1\le d\le N^{3/25}$。固定严格排除行 $r$，取所有由小于 $r$ 的不同素数组成且乘积不超过 $d$ 的集合 $s$，包括空集。写 $a_p=(1+\mathbf 1_{p\nmid N})/p$，
+
+$$
+G(N,r,d)=\sum_s\prod_{p\in s}\frac{a_p}{1-a_p},\qquad
+Q(N,d)=\sum_{r\in\mathrm{rows}(N)}\frac{\lfloor N/r\rfloor-r}{G(N,r,d)}.
+$$
+
+[完整周期计数](Article169/V06.lean) 与[区间端点](Article169/V05.lean) 给出[二次型误差界](Article169/X05.lean)。[对角化](Article169/Y05.lean)、[反演](Article169/Y06.lean)、[系数绝对值界](Article169/Y13.lean) 和[约数和估计](Article169/Y09.lean) 合并为 [Selberg.upper](Article169/Selberg.lean)。严格排除对数至多为 $Q(N,d)+2H_N/10^{100}$。尚未证明这个上界足以达到原文的价格。
+
+设 $A_5$ 为 [Five.total](Article169/Five.lean)。[finite48](Article169.lean) 无条件给出
+
+$$
+D_b(N)>\frac{188.4019H_N-B_N-A_5}{18}-Q(N,d)-\frac{102H_N}{10^{100}} .
+$$
+
+右端可能为负。[sufficient48](Article169.lean) 给出使这个有限界达到目标常数的一条充分条件。更灵活的 [count48 与 exponent48](Article169.lean) 仅要求本页开头的 Analytic48，仍须建立三组估计。全偶数的定理 4.1 另见[未完成部分](OPEN.md)。
+
+[源码清单](verification/sources.sha256) · [独立构建一](verification/clean1.txt) · [独立构建二](verification/clean3.txt) · [公理清单](verification/Article169.txt) · [依赖审计](verification/Audit.txt)

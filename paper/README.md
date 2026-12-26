@@ -9,9 +9,9 @@
 |内容|当前 Lean 证据|
 |---|---|
 |§1 计数|[定义](Article169/Basic.lean)、[素因子分拆](Article169/P01.lean)、[表示等价](Article169/P02.lean)。每个符合条件的素数 p 只计一次。|
-|主项与实际筛和|[main_bound](Article169/Sharp.lean) 和 [criterion](Article169/Deficit.lean) 给出主项 > 115.23 Hₙ 和带符号净损失的精确判据。净损失仍需上界。|
-|角域与排除对|[rank11](Article169/TopRank.lean) 证明第 11 组正部为零。[Quadratic.upper](Article169/Quadratic.lean) 用有限二次型控制严格排除对。|
-|§3.12 现行入口|[finite47、exact47、count47、exponent47](Article169.lean) 分别给出无条件有限不等式、两种输入等价、带条件的计数和指数结论。|
+|主项与实际筛和|[Dilate.main_bound](Article169/Dilate.lean) 给出主项 > 188.4019 Hₙ。[Credit.deficit_le](Article169/Credit.lean) 保留负偏差带来的节省。[精确判据](Article169/Deficit.lean) 中的净损失仍需估计。|
+|角域与排除对|[Five.vanish](Article169/Five.lean) 证明秩 8 至 11 的正部为零。[Selberg.upper](Article169/Selberg.lean) 给出有限层级的二次筛上界。|
+|§3.12 现行入口|[finite48、from47、count48、exponent48](Article169.lean) 分别给出无条件有限不等式、从旧条件到新条件的推导，以及带条件的计数和指数结论。|
 |逐偶数有限下界|[Joint.finite_joint](Article169/Joint.lean) 对任意自然数深度成立。对全部 191 个行权合并后，剔除例外的绝对误差至多 Hₙ/10¹⁰⁰。仍需证明解析估计，才能推出正的计数下界。|
 |§3.12 合并筛|[joint_count 和 joint_exponent](Article169.lean) 保留 Joint46 参数。逐行方案 Analytic46 已经推出 Joint46。|
 |§3.12 显式目标|[explicit_count](Article169.lean) 对每个偶数 N ≥ E₇(14000) 给出 D₀.₆₉₉₉₉₈(N) > (3439258/10¹²) Hₙ，参数为 HighEstimates。|
@@ -36,7 +36,7 @@ lake env lean Endpoint.lean
 sha256sum -c verification/sources.sha256
 ```
 
-两份独立构建记录为 [clean1](verification/clean1.txt) 和 [clean3](verification/clean3.txt)。两次均由空项目输出目录开始，按导入顺序直接调用 Lean，复用已构建的 Mathlib 依赖。94 个模块的输入清单相同。审计同时检查常量类型、证明体、归纳构造器和公理。三条标准公理的输出只说明内核依赖，定理参数另见 [Audit](Audit.lean)。可选的 [Nero 桥接](bridges/Identity45.lean) 和旧条件路线不在默认构建目标内。
+两份独立构建记录为 [clean1](verification/clean1.txt) 和 [clean3](verification/clean3.txt)。两次均由空项目输出目录开始，按导入顺序直接调用 Lean，复用已构建的 Mathlib 依赖。171 个模块的输入清单相同。审计同时检查常量类型、证明体、归纳构造器和公理。三条标准公理的输出只说明内核依赖，定理参数另见 [Audit](Audit.lean)。可选的 [Nero 桥接](bridges/Identity45.lean) 和旧条件路线不在默认构建目标内。
 
 ## 数表复现
 

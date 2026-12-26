@@ -1,3 +1,16 @@
+import Article169.Balance
+import Article169.V03
+import Article169.V04
+import Article169.V07
+import Article169.V08
+import Article169.V09
+import Article169.V10
+import Article169.V13
+import Article169.V14
+import Article169.V15
+import Article169.V16
+import Article169.V18
+import Article169.X11
 import Article169.Stops
 import Article169.Quadratic
 import Article169.TopRank
@@ -158,5 +171,66 @@ theorem exponent47 (h : Analytic47) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ 
 #print axioms exact47
 #print axioms count47
 #print axioms exponent47
+
+set_option maxHeartbeats 1800000
+
+/-- A finite lower bound for the actual weighted count. All three
+unevaluated sums in this inequality are defined by finite arithmetic. -/
+theorem finite48 {N d : ℕ} (he : Even N) (hn : threshold ≤ N)
+    (hd : 1 ≤ d) (hu : (d:ℝ) ≤ (N:ℝ) ^ (3/25:ℝ)) :
+    (1884019/10000 * H N - Credit.bound N - Five.total N)/18 -
+      Selberg.price N d - 102 * H N/10^100 < (D b170 N:ℝ) := by
+  linarith only [Balance.lower hn, Dilate.main_bound hn he, Credit.deficit_le hn he,
+    Selberg.upper hn he hd hu]
+
+/-- A sufficient test. The fixed main-term floor and the elementary
+quadratic sieve may both lose precision. The exact route below avoids
+requiring this test. -/
+theorem sufficient48 {N d : ℕ} (he : Even N) (hn : threshold ≤ N)
+    (hd : 1 ≤ d) (hu : (d:ℝ) ≤ (N:ℝ) ^ (3/25:ℝ))
+    (h : Credit.bound N + Five.total N + 18 * Selberg.price N d ≤
+      (1884019/10000 - 18 * (3439258/10^12 + 102/10^100)) * H N) :
+    (3439258:ℝ)/10^12 * H N < (D b170 N:ℝ) := by
+  linarith only [h,finite48 he hn hd hu]
+
+/-- Outstanding analytic estimates. Only the total angular expense is
+required. Credits can move between ranks, charges and the other sums. -/
+def Analytic48 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea eb : ℝ,
+    Joint.Pooled N er ∧ Five.total N ≤ (P+A+18*ea)*H N ∧ Pricing.Upper N eb ∧
+    er + ea + eb + 1/10^98 ≤ 1/25000
+
+theorem from47 (h : Analytic47) : Analytic48 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,he',hf⟩ := exact47.mp h N he hn
+  have hx := Balance.angular hn ha
+  refine ⟨er,64/75*ea,eb,hr,?_,hb,?_⟩
+  · linarith only [hx]
+  · linarith only [he',hf]
+
+theorem count48 (h : Analytic48) : Statement312 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,hf⟩ := h N he hn
+  exact Balance.count hn hr ha hb hf
+
+theorem exponent48 (h : Analytic48) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (count48 h) N he hn
+
+#print axioms Dilate.density
+#print axioms Dilate.main_bound
+#print axioms Credit.suffix_lower
+#print axioms Credit.deficit_le
+#print axioms Credit.pooled
+#print axioms Five.vanish
+#print axioms Five.total_bound
+#print axioms Selberg.upper
+#print axioms Balance.count_groups
+#print axioms finite48
+#print axioms sufficient48
+#print axioms from47
+#print axioms count48
+#print axioms exponent48
 
 end Article169

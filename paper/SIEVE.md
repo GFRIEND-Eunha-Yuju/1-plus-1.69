@@ -60,4 +60,4 @@ cmp Article169/Ranks.lean scratch/Ranks.lean
 
 脚本检查了 32,044 个模式，其中 15,629 个有正费用。提取的只有按组分摊的两类费用，原程序的早期指数和行总价不参与最终结论。[Ranks](Article169/Ranks.lean) 核验汇总整数恒等式。Lean 没有逐一证明模式的解析上界，也没有验证 Python 程序本身的正确性。最终使用的行总价来自替换后的 Ledger。
 
-[第一次构建记录](verification/clean3.txt) 与[独立复核记录](verification/clean1.txt) 对应同一批 [94 个模块](verification/sources.sha256)。[审计输出](verification/Audit.txt) 展示条件和定理签名。[公理清单](verification/Article169.txt) 与证明所需参数必须一起看。
+[第一次构建记录](verification/clean3.txt) 与[独立复核记录](verification/clean1.txt) 对应同一批 [171 个模块](verification/sources.sha256)。[审计输出](verification/Audit.txt) 展示条件和定理签名。[公理清单](verification/Article169.txt) 与证明所需参数必须一起看。

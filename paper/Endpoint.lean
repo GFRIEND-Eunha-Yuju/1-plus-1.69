@@ -13,4 +13,10 @@ theorem principal_at_threshold :
 
 #print axioms principal_at_threshold
 #print principal_at_threshold
+theorem principal_at_threshold48 :
+    (1884019:ℝ)/10000 * H threshold < Moment.principal threshold :=
+  Dilate.main_bound (N := threshold) le_rfl tower_facts.1
+
+#print axioms principal_at_threshold48
+#print principal_at_threshold48
 end Article169

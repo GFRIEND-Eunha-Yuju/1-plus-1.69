@@ -51,10 +51,78 @@ set_option maxHeartbeats 0
 #print Article169.Analytic47
 #print Article169.Statement312
 
+#check Article169.Dilate.density
+#check Article169.Dilate.main_bound
+#check Article169.Credit.suffix_lower
+#check Article169.Credit.deficit_le
+#check Article169.Credit.pooled
+#check Article169.Five.vanish
+#check Article169.Five.total_bound
+#check Article169.Five.bands_iff
+#check Article169.Selberg.upper
+#check Article169.Selberg.upper_of_price
+#check Article169.Balance.lower
+#check Article169.Balance.count_groups
+#check Article169.finite48
+#check Article169.sufficient48
+#check Article169.from47
+#check Article169.count48
+#check Article169.exponent48
+#check Article169.V03.pooled_of_squarefree
+#check Article169.V04.two_marks_lower
+#check Article169.V07.multivariate_buchstab
+#check Article169.V08.abs_ap_sub_le
+#check Article169.V09.joint_mismatch
+#check Article169.V10.pooled_of_split
+#check Article169.V13.upper_of_price
+#check Article169.V14.upper_of_restricted
+#check Article169.V15.upper_of_sifted
+#check Article169.V16.two_level24_examples
+#check Article169.V18.live_marks_le
+#check Article169.V19.payment_le_A
+#check Article169.V20.pooled_of_budget
+#check Article169.X11.pooled_of_l1
+#print Article169.Analytic48
+#print Article169.Credit.bound
+#print Article169.Credit.envelope
+#print Article169.Five.total
+#print Article169.Selberg.price
+
 run_cmd liftCoreM do
   let env ← getEnv
   let mut visited : NameSet := {}
-  let mut todo := [``Article169.exponent47, ``Article169.finite47, ``Article169.Moment.signed_lower,
+  let mut todo := [``Article169.Dilate.density,
+    ``Article169.Dilate.main_bound,
+    ``Article169.Credit.suffix_lower,
+    ``Article169.Credit.deficit_le,
+    ``Article169.Credit.pooled,
+    ``Article169.Five.vanish,
+    ``Article169.Five.total_bound,
+    ``Article169.Five.bands_iff,
+    ``Article169.Selberg.upper,
+    ``Article169.Selberg.upper_of_price,
+    ``Article169.Balance.lower,
+    ``Article169.Balance.count_groups,
+    ``Article169.finite48,
+    ``Article169.sufficient48,
+    ``Article169.from47,
+    ``Article169.count48,
+    ``Article169.exponent48,
+    ``Article169.V03.pooled_of_squarefree,
+    ``Article169.V04.two_marks_lower,
+    ``Article169.V07.multivariate_buchstab,
+    ``Article169.V08.abs_ap_sub_le,
+    ``Article169.V09.joint_mismatch,
+    ``Article169.V10.pooled_of_split,
+    ``Article169.V13.upper_of_price,
+    ``Article169.V14.upper_of_restricted,
+    ``Article169.V15.upper_of_sifted,
+    ``Article169.V16.two_level24_examples,
+    ``Article169.V18.live_marks_le,
+    ``Article169.V19.payment_le_A,
+    ``Article169.V20.pooled_of_budget,
+    ``Article169.X11.pooled_of_l1,
+    ``Article169.exponent47, ``Article169.finite47, ``Article169.Moment.signed_lower,
     ``Article169.Moment.pooled_of_deficit, ``Article169.Moment.discrepancy_eq, ``Article169.Stops.pooled,
     ``Article169.U01.pooled_iff, ``Article169.U02.density_ge_half, ``Article169.U03.abs_ap_le,
     ``Article169.U04.net_deduction, ``Article169.U06.pooled_iff_log, ``Article169.U09.density_lower,
@@ -91,7 +159,22 @@ run_cmd liftCoreM do
       if v.hasSorry then throwError "placeholder at {n}"
       for child in v.getUsedConstants do
         unless visited.contains child do todo := child :: todo
-  for n in [``Article169.Moment.sharp_density, ``Article169.Moment.main_bound,
+  for n in [``Article169.X03.inj,
+    ``Article169.X07.gain,
+    ``Article169.V12.pool_lower,
+    ``Article169.Pattern.freq_eq,
+    ``Article169.Pattern.sign8,
+    ``Article169.Pattern.sign9,
+    ``Article169.Pattern.sign10,
+    ``Article169.X05.form_error,
+    ``Article169.X06.sum_sq_rows,
+    ``Article169.Y05.diagonal,
+    ``Article169.Y06.invert,
+    ``Article169.Y09.aggregate,
+    ``Article169.Y13.abs_selbergWeight_le_one,
+    ``Article169.V02.sumAP_eq,
+    ``Article169.V19.payment_eq_three,
+    ``Article169.Moment.sharp_density, ``Article169.Moment.main_bound,
     ``Article169.Top.rank11, ``Article169.Top.six, ``Article169.Quadratic.gram, ``Article169.Quadratic.upper,
     ``Article169.Moment.criterion, ``Article169.U20.reduced_blocks, ``Article169.U20.charge_ap, ``Article169.Joint.joint_error, ``Article169.Joint.finite_joint,
     ``Article169.Joint.zero_charge, ``Article169.Joint.group_loss, ``Article169.Budget.paid, ``Article169.Budget.free99, ``Article169.Budget.row_result,
