@@ -1,8 +1,10 @@
 # 显式计数与全偶数界
 
+[逐偶数有符号筛的新下界](SIGNED.md) 已覆盖两种粗筛和 189 个标记行。合并筛和下界提高至 −3043.252 Hₙ，严格排除对上界降至 10.57629 Hₙ。**§3.12 的三组解析估计仍未达到目标。**
+
 [原文与补充材料](https://zenodo.org/records/24739367)由 Zihao Guo、Nero Ziyu Li、Zhengwang Luo、Zihao Shen 和 Ziang Yan 提供。本目录给出可单独编译的 Lean 4 计数推导、有限证书与仍缺的解析估计。**没有证明无条件版定理 3.12 或 4.1。** 论文和补充材料用于定义目标、提取有理数和检查计算，不把待证明的解析结论登记为公理。
 
-[最新估计与两项路线反证](BARRIER.md) · [0.4999 分布与模型复核](WIDER.md) · [统一截断的正下界和变截断误差](THIN.md) · [高窗扣除与二次筛的限制](CUT.md) · [合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
+[逐行预算与两项路线反证](BARRIER.md) · [0.4999 分布与模型复核](WIDER.md) · [统一截断的正下界和变截断误差](THIN.md) · [高窗扣除与二次筛的限制](CUT.md) · [合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
 
 ## 结论与证据
 

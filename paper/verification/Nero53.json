@@ -1,0 +1,154 @@
+{
+  "exact": {
+    "spec": {
+      "imports": [
+        "Route53.S14"
+      ],
+      "theorem": "Article169.S14.pooled",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Joint.Pooled N 174.312",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "Article169.Joint.Pooled N 174.312"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.S14.pooled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin59406b998b713c15.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin59406b998b713c15.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "3d4d9ad4bed5b2451f4e6800b06436bbdc9b9626bd428ad8959c855b1eb3cdc4",
+      "wall_seconds": 3.9428494763560593
+    },
+    "source_sha256": "57775f00549b35c317e24d0072e97c1c9086f119eeec7596f287d824506ba8bc",
+    "spec_sha256": "59406b998b713c1524fe71e09a52007e6f4eabaef9f632c3113615ece56be7f2"
+  },
+  "linear": {
+    "spec": {
+      "imports": [
+        "Route53.Signed53"
+      ],
+      "theorem": "Article169.Signed53.unconditional",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → ∀ (D : ℝ) (x : Article169.Kernel53.Data), Article169.Scheme53.bound N (Article169.Scheme53.simple D) x + Article169.Scheme53.bound N (Article169.Scheme53.simple D) (Article169.Kernel53.realAP N - x) ≤ Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (D : ℝ) (x : Article169.Kernel53.Data)",
+        "call": "$target hn he D x",
+        "type": "Article169.Scheme53.bound N (Article169.Scheme53.simple D) x + Article169.Scheme53.bound N (Article169.Scheme53.simple D) (Article169.Kernel53.realAP N - x) ≤ Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Signed53.unconditional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin36c5988931b74468.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin36c5988931b74468.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "b5e00fc90a75219763afef03ae7664dc63ce666e64d908511c77dd3ba0840d41",
+      "wall_seconds": 4.12428446020931
+    },
+    "source_sha256": "a924f48f567d59bb819032ac892f97daeca00aee478c4618bb59133051b944bf",
+    "spec_sha256": "36c5988931b744685d9ceab2fabec42714fffe36045a741278a302736872f3ce"
+  },
+  "cap": {
+    "spec": {
+      "imports": [
+        "Route53.S15"
+      ],
+      "theorem": "Article169.S15.count_upper",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → (Article169.OffDiagonal.count N : ℝ) ≤ 10.57629 * Article169.H N",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "(Article169.OffDiagonal.count N : ℝ) ≤ 10.57629 * Article169.H N"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.S15.count_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin06954fd29de30923.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin06954fd29de30923.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "9a46d2e023595ecfff4d280d3d6d7b476b2b371fdb9c25532c5f95d42d128316",
+      "wall_seconds": 4.11732991784811
+    },
+    "source_sha256": "a05fcb96ea9d73b2f9ee152237a087f43d7914f689f048ad5e5dd2fb19c209d1",
+    "spec_sha256": "06954fd29de30923591ee0213d9a0bcad63407b7d4288a5ab84e4aae16eb518d"
+  },
+  "signedprice": {
+    "spec": {
+      "imports": [
+        "Route53.Ideal53"
+      ],
+      "theorem": "Article169.Ideal53.signed",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → ∀ {a : Article169.Scheme53.Plan}, Article169.Scheme53.Legal N a → ∀ (X : ℝ), Article169.Ideal53.main N a X + Article169.Ideal53.remainder N a X ≤ Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (a : Article169.Scheme53.Plan) (ha : Article169.Scheme53.Legal N a) (X : ℝ)",
+        "call": "$target hn he ha X",
+        "type": "Article169.Ideal53.main N a X + Article169.Ideal53.remainder N a X ≤ Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Ideal53.signed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinb75b8f227f808af4.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinb75b8f227f808af4.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "10bd3a4d0dfb57815d57e778e4fcb73688c22af1710d9a14b2e064cd90567f3a",
+      "wall_seconds": 4.142753455787897
+    },
+    "source_sha256": "93f6e084eec0a36ef355296a45a3ff32dfcfcc111477876ecf61757bdb3d89a3",
+    "spec_sha256": "b75b8f227f808af4edd4cc75fef2605ae63f0cc03cc6dc71c56f13251530bb4c"
+  }
+}

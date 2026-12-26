@@ -193,8 +193,34 @@ if __name__=='__main__':
     print('Checked the recorded route exclusions, signed budgets and presieve applications.')
 
 
+    route53=pins('paper/verification/rows53.sha256')
+    expected53={p.relative_to(paper) for p in (paper/'Route53').glob('*.lean')} | {Path('Check53.lean')}
+    require(len(route53)==27 and {p for _,p in route53}==expected53,'signed row modules')
+    for digest,p in route53:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    obj=pins('paper/verification/objects53.sha256')
+    require(len(obj)==27 and {p.with_suffix('.lean') for _,p in obj}==expected53,'signed objects')
+    prog=(paper/'verification/rows53.txt').read_text().splitlines()
+    require(prog[-1]=='PASS 27 modules' and len(prog)==28 and
+            set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in expected53},'rows53')
+    rec53=(paper/'verification/Check53.txt').read_text()
+    decl53=re.findall(r'^#print axioms (\S+)$',(paper/'Check53.lean').read_text(),re.M)
+    require(len(decl53)==len(set(decl53))==48 and 'sorryAx' not in rec53,'53 declarations')
+    for name in decl53:
+        suffix=(' does not depend on any axioms' if name=='Article169.Marked53.sign_counts'
+            else ' depends on axioms: [propext, Classical.choice, Quot.sound]')
+        require("'"+name+"'"+suffix in rec53,name)
+    for phrase in ('S14.original_lower','Joint.Pooled N 174.312','Pricing.Upper N 8.21017',
+                   'S18.three_marks','Signed53.finite','Ideal53.cancel','94.34597928 * H N','Ideal53.article'):
+        require(phrase in rec53,phrase)
+    probes53=json.loads((paper/'verification/Nero53.json').read_text())
+    require(len(probes53)==4 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl53
+             for v in probes53.values()),'Nero 53')
+    print('Checked the signed sieve source set and its 48 recorded declarations.')
+
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')

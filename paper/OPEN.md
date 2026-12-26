@@ -1,8 +1,10 @@
 # 证明边界与下一步
 
+[逐偶数有符号筛的新下界](SIGNED.md) 已覆盖两种粗筛和 189 个标记行。合并筛和下界提高至 −3043.252 Hₙ，严格排除对上界降至 10.57629 Hₙ。**§3.12 的三组解析估计仍未达到目标。**
+
 ## 定理 3.12 的有符号筛
 
-[最新结果与复核命令](BARRIER.md) 给出三组输入的实际进度。可选 [Transfer52.article](Route52/Transfer52.lean) 的七项改进方案，或用 [Relax52.article](Route52/Relax52.lean) 在不同容差之间选择。两种都还需要对每个达阈值的偶数证明相应的逐行下界、五个秩与十九个收费区间上界、严格非对角排除对上界。
+[前一阶段结果与复核命令](BARRIER.md) 给出三组输入的实际进度。可选 [Transfer52.article](Route52/Transfer52.lean) 的七项改进方案，或用 [Relax52.article](Route52/Relax52.lean) 在不同容差之间选择。两种都还需要对每个达阈值的偶数证明相应的逐行下界、五个秩与十九个收费区间上界、严格非对角排除对上界。
 
 [清理后的解析条件](Article169.lean#L391) 本身仍然开放。采用 [0.499](THIN.md) 和 [0.4999](WIDER.md) 变截断并整项扣除 switched 的两种充分条件均已被反驳。请勿再把 External51.Margin、Wider51.Surplus 或 Wider51.Margin 作为待证输入。两种方案的充分大分布估计仍成立。
 
