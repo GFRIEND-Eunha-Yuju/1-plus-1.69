@@ -1,57 +1,57 @@
-# 合并筛和的误差界与三个待证估计
+# 完整筛和的下界与单首档有符号权重
 
-本文记录 Analytic49。后续推导见 [高窗扣除与二次筛的限制](CUT.md)。
+**1+1.699998 的无条件结论仍开放。** [Pool59.eventual](Route59/Pool59.lean) 对所有充分大的偶数 $N$ 给出以下四个无条件估计。$H_N$ 沿用 [Basic.lean](Article169/Basic.lean) 的定义。误差参数与素因子指数分别度量不同的量。
 
-[原文](https://zenodo.org/records/24739367) §3.12 的目标为，对每个 $N\ge E_7(14000)$ 的偶数，都有
-$D_b(N)>(3439258/10^{12})H_N$，其中 $b=349999/500000$，$L=\log N$，$H_N=C_NN/L^2$。以下是本仓库的推导，未把原文结论当作前提。
+|量|[上次](THIRD.md)|本次|
+|---|---:|---:|
+|完整筛和 $S_N/H_N$ 的严格下界|49.95247574361|55.87604445293|
+|Joint.Pooled 的误差参数|2.466329085|2.137241935|
+|排除对数 $O_N/H_N$ 的上界|5.71652|5.25675948|
+|联合费用 $(T_N+18O_N)/H_N$ 的上界|197.534851019062|196.023923|
 
-**目标仍未闭合。** [finite49](Article169.lean#L266) 无条件给出
+表中最后一行只比较共同的左端。上一批还能在左端保留 BG12.credit。本批 [BP12.joint_sharp](Route59/P12.lean) 直接估计表中两项，不能再从右端扣除旧的返还。原文的 Joint.Pooled 参数为 $23333/10^9$，对应约 $94.346 H_N$ 的筛和下界。当前结果只证明了正性和表中较弱的定量估计。
 
-$$
-D_b(N) > \frac{T_N-U_N}{18}-\operatorname{price}(N,\lfloor N^{0.249}\rfloor)-13H_N/10^{100}.
-$$
+## 如何改善完整筛和
 
-右侧可能为负。$T_N$ 是 [Net.score](Article169/Net.lean)，$U_N$ 是 [angular49](Article169.lean#L257)。[Net.lower](Article169/Net.lean) 直接扣除真实排除对数，得到另一条关于 $D_b(N)$ 的下界。
+筛和保留空键和全部 190 个非空键。对每个粗筛幸存者，令 $h$ 为前三档的命中数，$k$ 为首档命中数。[BP16.moments](Route59/P16.lean) 证明新返还至少为以下表达式在幸存者上的总和。
 
-## 怎样得到正下界
+$$9.4572329\binom{h}{2}+7.5238993\binom{k}{2}-7.4553785\binom{h}{3}-13.5534728\binom{k}{3}.$$
 
-[Analytic49](Article169.lean#L275) 要求对同一个 $N$ 同时找到三个实数，使下表成立。它们可依赖 $N$，且须满足 $e_r+e_a+e_b+2/10^{99}\le 1/25000$。常数见 [Signed](Article169/Signed.lean) 和 [Pricing](Article169/Pricing.lean)。
+[BP08](Route59/P08.lean) 和 [BP17](Route59/P17.lean) 给出改进的矩估计。[Pool59.rebate](Route59/Pool59.lean) 因此得到严格超过 $6.699855912831 H_N$ 的返还。完整下界还保留 $5.3207547\,\mathrm{Third58.refund}(N)$。若能证明
 
-|待证估计|目标|当前证明涉及的量|
-|---|---|---|
-|合并筛和|$T_N\ge(R-18e_r)H_N$|真实筛和与 $T_N$ 相差至多 $H_N/10^{106}$|
-|角域|$U_N\le(P+A+18e_a)H_N$|五个秩的余项、七个三因子格和一项累计收费|
-|严格排除对|$\operatorname{OffDiagonal.count}(N)\le(\operatorname{adjusted}\log(500000/349999)+e_b)H_N$|提高了 Selberg 支撑上限，得到严格更低的主项|
+$$\mathrm{Sharp54.bill}(N)-5.3207547\,\mathrm{Third58.refund}(N)\le55.87598254628 H_N,$$
 
-[from48](Article169.lean#L280) 把[前一版条件](MOMENT.md) 转成上述条件。[count49](Article169.lean#L286) 和 [exponent49](Article169.lean#L292) 都需要 Analytic49。后者给出的表示为 $N=p+rq$，其中 $p,q$ 为素数，$r$ 为 1 或素数，$r^{500000}\le q^{349999}$。
+[Pool59.count](Route59/Pool59.lean) 就能推出目标计数。此式仍缺证明。联合费用的上界单独不足以推出它。
 
-## 筛主项和实际筛和
+## 另一条路线只需要一个有符号和的上界
 
-[Z12.pool_lower](Article169/Z12.lean) 给出初始素数池大小 $X>0.9383N/L$。[Dilate.density](Article169/Dilate.lean) 给出局部乘积至少为 $11.361C_N/L$。因而常数权 18 的[主项](Article169/Net.lean) 超过 $191.88047H_N$，前一版为 $188.4019H_N$。若能证明净损失至多为 $(97.53407+18e_r)H_N$，则由 Net.pooled_of_deficit 得 Joint.Pooled。**目前还缺这一步的净损失估计。**
+对 [Base59.single](Route59/Base59.lean) 中的素数 $p$，$m=N-p$ 无平方因子，且恰有一个首档素因子 $r$，满足 $100/1149\le\log r/\log N<0.105$。令 $A_N$ 为这个集合的大小，$L_N$ 为其中 $m$ 恰有两个素因子的个数。对于集合中至少有三个素因子的项，定义
 
-令 $m=\lceil N^{100/1149}\rceil-1$，$z=\lceil N^{1/100}\rceil$，$S$ 为不整除 $N$ 且不超过 $m$ 的素数集。以 $X_q$ 表示用 $S$ 中小于 $q$ 的素数筛过后的数量。令 $\delta_q$ 为在 $q$ 处首次剔除的数量减去 $X_q/(q-1)$。对 $2\le k\le m$ 定义
+$$F_N=\sum_p\left(0.767-\sum_{q\mid m,\ q\ \mathrm{prime}}\max(0,0.2945-\log q/\log N)\right).$$
 
-$$
-t_k=\prod_{p\in S,\ p>k}\left(1-\frac{1}{p-1}\right),\qquad
-w_k=\frac{\log k}{\log m}\prod_{\substack{k<p\le m,\ p\mid N\\ p\ \mathrm{prime}}}\frac{p-1}{p-2}.
-$$
+权重由原有符号权重加 $0.2945$ 得到，保留所有负项。[Net59.lower](Route59/Net59.lean) 已对原权重计入重复首档因子的费用。[Window59.eventual](Route59/Window59.lean) 对每个充分大的偶数证明
 
-[Late](Article169/Late.lean) 从首次剔除的精确恒等式出发。常数权 1 的最终留存数为 $X_z t_{z-1}-\sum_{q\in S,\ q\ge z}\delta_q t_q$。Late.estimate 将其中各个 $t_k$ 换成 $w_k$，保留每个 $\delta_q$ 的符号。
+$$1.92328131229 H_N<A_N<2.0692325365 H_N,$$
 
-* [Window.comparison](Article169/Window.lean) 证明对全部素数的区间乘积乘以 $\log m$ 后与 $\log k$ 相差至多 5.78。[Transfer.error](Article169/Transfer.lean) 恢复整除 $N$ 的局部因子，得到 $|t_k-w_k|\le120C_N/L$。
-* [Early](Article169/Early.lean) 用二次筛证明 $X_z\le64001H_N$ 和 $\sum_{q\in S,\ q\ge z}|\delta_q|\le2000000H_N$。结合 [奇异因子界](Article169/K03.lean) 与 [显式阈值](Article169/K15.lean)，Late.approximation 得到替换误差至多 $H_N/10^{108}$。
-* 将 Late.estimate 乘以 18 并减去精确的 Credit.debit，得到 $T_N$。[Net.split](Article169/Net.lean) 依据 [Z20](Article169/Z20.lean) 把修正拆成单标签、双标签及至少三个低标签的部分。Net.accuracy 对合并后的真实筛和给出 $H_N/10^{106}$ 的误差界。Net.signed_accuracy 对原始带符号行和给出 $2H_N/10^{100}$ 的误差界。
+$$0.729741328058 H_N<0.5775 L_N+F_N<1.19498178983 H_N.$$
 
-Net.pooled 和 Net.of_pooled 表明两种下界可相互推导，每次只需在 $e_r$ 中增加 $10^{-107}$。因此缩小替换误差本身不会解决 $T_N$ 的大小问题。
+[Shift59.rank](Route59/Shift59.lean) 证明总因子数至少六时，平移后的权重非正。集合中正权候选超过 $1.2636213472 H_N$ 个，其中可能包括三、四、五因子项。二因子项由 [Band59.strict](Route59/Band59.lean) 保证满足 $m=rq$ 且 $r<q^{0.11731845}$。尚未证明二因子项必定存在。
 
-## 角域与排除对
+**缺少的充分条件**是 $F_N\le0.72973934188 H_N$。[Shift59.count](Route59/Shift59.lean) 在此前提下给出 $D_b(N)>(3439258/10^{12})H_N$，适用范围为 $b\ge0.11731845$，包含目标 $0.699998$。[Pool59.eventual_count](Route59/Pool59.lean) 允许逐个偶数任选两条路线之一。若要从指定的 $E_7(14000)$ 起证明论文的计数命题，[Pool59.article](Route59/Pool59.lean) 还要求从该处起的 Prefix54.Uniform。当前只知道它对充分大的整数成立。
 
-[Z16.total_split](Article169/Z16.lean) 分出标签 24 至少出现两次的项。秩 3 留下七格 $[i,24,24]$，$0\le i<7$，各按 $18-\operatorname{debit}(i)$ 计。其余部分只需秩 3 至 7 且标签 24 至多出现一次的余项。[J19](Article169/J19.lean) 用三项累计和计算实际收费。[angular49_eq](Article169.lean#L260) 证明 $U_N$ 与 Five.total 完全相等。
+## 模型能说明什么
 
-[Barrier.price_floor](Article169/Barrier.lean) 证明，对 $1\le D\le N^{0.12}$，二次筛主项至少为 $4.77H_N$。[Level.no_small_plan](Article169/Level.lean) 进一步说明，在旧支撑族的任意子族内选择合规的二次权，若 $e_b\le1/25000$，主项仍超过排除对目标的两倍。这一限制只涉及该方法的主项。它既没有给真实排除对数建立下界，也没有断定每种误差分配都满足这个单项限制。
+[连续乘积模型](model59/README.md) 中，旧的三因子正项单独就超过 $0.1717184H_N$，大于旧路线对三、四因子合计的要求 $0.15162451054H_N$。新有符号和的模型上界小于 $0.675385H_N$，逐项取正部后仍小于 $0.676329H_N$。模型记录沿用早期更严的试算门槛 $0.72603178875H_N$。有理区间计算只验证指定的积分，既没有给出真实素数上的误差，也不能反驳旧的逐偶数命题。Lean 没有将模型结论用作前提。
 
-[Level.better 和 Level.upper](Article169/Level.lean) 把层级提高到 $\lfloor N^{0.249}\rfloor$，证明主项严格减小，真实排除对数至多为新主项加 $2H_N/10^{100}$。新上界能否达到表中常数仍待证明。
+## 复核
 
-## 核验范围
+按 [THIRD.md](THIRD.md) 及上游说明准备依赖，其中 [85 份外部文件](verification/linear52.sha256) 按清单单独取得。在 paper 目录运行以下命令，最后一个编译输出目录应当尚不存在。
 
-[源码重建](verification/clean3.txt)及[独立复核](verification/clean1.txt)使用同一份[模块清单](verification/sources.sha256)。[阈值端点测试](verification/Endpoint.txt) 只实例化主项和初段筛上界。[公理输出](verification/Article169.txt) 与[类型及依赖审计](verification/Audit.txt) 一起阅读，保留的参数清楚列在签名中。
+~~~sh
+lake env python3 tools/rows59.py ../../bv-work ../../route-work ../../linear-work ../../signed-work ../../net-work ../../positive-work ../../balance-work ../../anchor-work ../../third-work ../../shift-work --jobs 4
+python3 -I -B -W error model59/verify.py
+python3 -I -B -W error model59/shifted.py
+~~~
+
+两台主机使用 Lean 4.36.0 与 mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 独立编译[本批 27 个模块](verification/rows59.sha256)，复用已核验的上游依赖。两份[对象清单](verification/objects59.sha256)与[230 项声明的输出](verification/Check59.txt)分别一致。公理限于 propext、Classical.choice、Quot.sound 的子集。[Nero-Lean](verification/Nero59.json) 检查四个下游调用。DistriLake 0.2.0 在单节点重放 [Check59](Check59.lean)。仓库根目录的 verify.py 核对发布清单和记录，并复算模型证书。
+

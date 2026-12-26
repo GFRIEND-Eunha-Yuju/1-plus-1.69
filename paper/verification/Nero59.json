@@ -1,0 +1,154 @@
+{
+  "pool59": {
+    "spec": {
+      "imports": [
+        "Route59.Pool59"
+      ],
+      "theorem": "Article169.Pool59.pooled",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 2.137241935",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (hb : Article169.Prefix54.Uniform N)",
+        "call": "$target hn he hb",
+        "type": "Article169.Joint.Pooled N 2.137241935"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Pool59.pooled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinabcfc4adba1623c1.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinabcfc4adba1623c1.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "e2c237203b24ff3576d805736deb445566a47da7cd94db9f5237e37781f595cc",
+      "wall_seconds": 6.832205459941179
+    },
+    "source_sha256": "23ba615b33392c609ee453de6c58a7c344187e8a26208a42419b09a610439b62",
+    "spec_sha256": "abcfc4adba1623c180b37bee3373231ce99b6603aa8a34f660618ba736272258"
+  },
+  "price59": {
+    "spec": {
+      "imports": [
+        "Route59.Pool59"
+      ],
+      "theorem": "Article169.Pool59.lower",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → 55.87604445293 * Article169.H N < Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (hb : Article169.Prefix54.Uniform N)",
+        "call": "$target hn he hb",
+        "type": "55.87604445293 * Article169.H N < Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Pool59.lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoine420e276f22e9d63.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoine420e276f22e9d63.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "0e173ae5a446a79d470312dcb92f881d0e3cdaf820bb8b9f27fa06caddfc0bc8",
+      "wall_seconds": 6.803365940693766
+    },
+    "source_sha256": "6e68c29ed8ecaf097303b2a11b069bbf2a9c5e2e91e6ad69d7ea18c51f082f03",
+    "spec_sha256": "e420e276f22e9d63ab83f935d9b9374d34598629215992d51f77f0f339edbbe9"
+  },
+  "count59": {
+    "spec": {
+      "imports": [
+        "Route59.Pool59"
+      ],
+      "theorem": "Article169.Pool59.combine",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Pool59.sufficient N → (3439258:ℝ)/10^12 * Article169.H N < (Article169.D Article169.b170 N:ℝ)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (hb : Article169.Prefix54.Uniform N) (hr : Article169.Pool59.sufficient N)",
+        "call": "$target hn he hb hr",
+        "type": "(3439258:ℝ)/10^12 * Article169.H N < (Article169.D Article169.b170 N:ℝ)"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Pool59.combine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinefece8c4ec065e8d.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinefece8c4ec065e8d.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "af30e0dc0bf593bbdeed6d4c47fe665a4e109e482ed0f438d1fdb384604875e7",
+      "wall_seconds": 5.660553495399654
+    },
+    "source_sha256": "91319bd197c8bb1ea08e4eec06c54fcbec9dac65285275fb6b498a908a3d4ffe",
+    "spec_sha256": "efece8c4ec065e8db5140adabbf00dc4554a24c68fe490a44ae806f135d09994"
+  },
+  "total59": {
+    "spec": {
+      "imports": [
+        "Route59.Shift59"
+      ],
+      "theorem": "Article169.Shift59.many",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → 1.2636213472 * Article169.H N < ((Article169.Shift59.retained N).card:ℝ)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N) (hb : Article169.Prefix54.Uniform N)",
+        "call": "$target hn he hb",
+        "type": "1.2636213472 * Article169.H N < ((Article169.Shift59.retained N).card:ℝ)"
+      }
+    },
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Shift59.many": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin76daa258c808ec26.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin76daa258c808ec26.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "9ce954a7bd41c636e03c46fd09494e4b8be92f8b21aceff813ea6f56b3b8d9f7",
+      "wall_seconds": 5.763072762172669
+    },
+    "source_sha256": "72975ac411553a67ddf686fbc72e4e92d3213729a48f474b2d89f5072d6077bf",
+    "spec_sha256": "76daa258c808ec262fd167be9b963dac67005546b4be7f05779a94b013367e34"
+  }
+}

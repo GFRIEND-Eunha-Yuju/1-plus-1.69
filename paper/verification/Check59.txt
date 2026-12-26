@@ -1,0 +1,736 @@
+Article169.Band59.cut {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Base57.clean N) : 1 - 1 / 18384000 < V04.size N (N - p)
+'Article169.Band59.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.structure_short {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Band59.short N) :
+  ∃ r q,
+    Nat.Prime r ∧
+      Nat.Prime q ∧
+        N - p = r * q ∧
+          Anchor57.start N p = {r} ∧
+            100 / 1149 ≤ V04.size N r ∧
+              V04.size N r < 0.105 ∧ 1 - 1 / 18384000 - 0.105 < V04.size N q ∧ BM19.boosted N p = 0.178 + V04.size N r
+'Article169.Band59.structure_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.price {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Band59.short N) :
+  0.178 + 100 / 1149 ≤ BM19.boosted N p ∧ BM19.boosted N p < 0.283
+'Article169.Band59.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.strict {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Band59.short N) :
+  ∃ r q, Nat.Prime r ∧ Nat.Prime q ∧ N = p + r * q ∧ r < q ∧ ↑r < ↑q ^ Band59.index
+'Article169.Band59.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.lower_count {N : ℕ} (hn : threshold ≤ N) {b : ℝ} (hb : Band59.index ≤ b) :
+  (Band59.short N).card ≤ D b N
+'Article169.Band59.lower_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.signed_identity (N : ℕ) : Base59.pureMass N = Band59.take N + Base59.net N
+'Article169.Band59.signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Band59.bounds {N : ℕ} (hn : threshold ≤ N) :
+  (0.178 + 100 / 1149) * ↑(Band59.short N).card ≤ Band59.take N ∧ Band59.take N ≤ 0.283 * ↑(Band59.short N).card
+'Article169.Band59.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.inside (N : ℕ) : Merged59.subregion N ⊆ Merged59.region N
+'Article169.Merged59.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.disjoint {N : ℕ} {x : ℕ × ℕ} (hn : threshold ≤ N) (hx : x ∈ Merged59.region N) :
+  Disjoint (Merged59.third N x) (Merged59.fourth N x)
+'Article169.Merged59.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.dominated (N : ℕ) (x : ℕ × ℕ) : ↑(Merged59.selected N x).card ≤ Anchor57.actual N x
+'Article169.Merged59.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.four (N : ℕ) :
+  Single58.part N 4 + Merged59.refund N = Merged59.cost N fun x => ↑(Merged59.fourth N x).card
+'Article169.Merged59.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.exact_cost {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 + Single58.part N 4 + Merged59.refund N = Merged59.cost N fun x => ↑(Merged59.selected N x).card
+'Article169.Merged59.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Merged59.upper {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 + Single58.part N 4 + Merged59.refund N ≤ Merged59.cost N (Anchor57.actual N)
+'Article169.Merged59.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.bonus {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.200595723791 * H N < Base58.bonus N
+'Article169.Net59.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.multi_bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Base59.multi N ≤ 37260742201e-12 * H N
+'Article169.Net59.multi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.163334981589 * H N < Base59.pureMass N
+'Article169.Net59.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.residual {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.163334981589 * H N < 0.283 * ↑(Band59.short N).card + Base59.net N
+'Article169.Net59.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.tail {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.163334981589 * H N + 0.2945 * ↑{p ∈ Base59.single N | 6 ≤ (N - p).primeFactorsList.length}.card <
+    0.283 * ↑(Band59.short N).card + Single58.part N 3 + Single58.part N 4
+'Article169.Net59.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      0.163334981589 * H N < 0.283 * ↑(Band59.short N).card + Base59.net N ∧
+        (Band59.short N).card ≤ D Band59.index N ∧
+          ∀ p ∈ Band59.short N, ∃ r q, Nat.Prime r ∧ Nat.Prime q ∧ N = p + r * q ∧ r < q ∧ ↑r < ↑q ^ Band59.index
+'Article169.Net59.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.short_count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Base59.net N ≤ 0.16333400827 * H N) : 3439258 / 10 ^ 12 * H N < ↑(Band59.short N).card
+'Article169.Net59.short_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Base59.net N ≤ 0.16333400827 * H N) {b : ℝ} (hb' : Band59.index ≤ b) : 3439258 / 10 ^ 12 * H N < ↑(D b N)
+'Article169.Net59.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.narrow {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Single58.part N 3 + Single58.part N 4 ≤ 0.15162451054 * H N) : 3439258 / 10 ^ 12 * H N < ↑(D Band59.index N)
+'Article169.Net59.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.count_eventually :
+  ∀ᶠ (N : ℕ) in atTop, Even N → Base59.net N ≤ 0.16333400827 * H N → 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Net59.count_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Net59.article
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → Prefix54.Uniform N ∧ Base59.net N ≤ 0.16333400827 * H N) : Statement312
+'Article169.Net59.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.active_data {N p j : ℕ} (hp : p ∈ Base59.active N j) :
+  p < N ∧ Squarefree (N - p) ∧ (Anchor57.start N p).card = 1
+'Article169.BP01.active_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.rest_card {N p j : ℕ} (hp : p ∈ Base59.active N j) : (Base59.rest N p).card = j - 1
+'Article169.BP01.rest_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.prime_of_mem_rest {N p q : ℕ} (hq : q ∈ Base59.rest N p) : Nat.Prime q
+'Article169.BP01.prime_of_mem_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.active_anchor {N p j : ℕ} (hp : p ∈ Base59.active N j) :
+  ∃ r, Anchor57.start N p = {r} ∧ Nat.Prime r ∧ N - p = r * ∏ q ∈ Base59.rest N p, q
+'Article169.BP01.active_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.ordered_three {F : Finset ℕ} (hF : F.card = 3) : ∃ s t u, F = {s, t, u} ∧ s < t ∧ t < u
+'Article169.BP01.ordered_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP01.ordered_factorization {N p : ℕ} (hp : p ∈ Base59.active N 4) :
+  ∃ r s t u,
+    Anchor57.start N p = {r} ∧
+      Base59.rest N p = {s, t, u} ∧
+        s < t ∧ t < u ∧ Nat.Prime r ∧ Nat.Prime s ∧ Nat.Prime t ∧ Nat.Prime u ∧ N - p = r * s * t * u
+'Article169.BP01.ordered_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.rest_lower {N p s : ℕ} (hp : p ∈ Base59.active N 4) (hs : s ∈ Base59.rest N p) :
+  Sift.shifted ≤ V04.size N s
+'Article169.BP02.rest_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.sum_factors {N p r s t u : ℕ} (hp : p ∈ Base59.active N 4) (hr : Anchor57.start N p = {r})
+  (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) (f : ℕ → ℝ) :
+  ∑ q ∈ (N - p).primeFactors, f q = f r + f s + f t + f u
+'Article169.BP02.sum_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.pointwise {N p r s t u : ℕ} (hp : p ∈ Base59.active N 4) (hr : Anchor57.start N p = {r})
+  (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) :
+  Sift.shifted ≤ V04.size N s ∧
+    V04.size N s ≤ V04.size N t ∧
+      V04.size N t ≤ V04.size N u ∧
+        BM19.boosted N p = 0.178 + V04.size N r - Base57.pay N s - Base57.pay N t - Base57.pay N u
+'Article169.BP02.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.sum_sizes {N p r s t u : ℕ} (hp : p ∈ Base59.active N 4) (hr : Anchor57.start N p = {r})
+  (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) :
+  V04.size N r + V04.size N s + V04.size N t + V04.size N u = V04.size N (N - p)
+'Article169.BP02.sum_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.bounds {N p r s t u : ℕ} (hp : p ∈ Base59.active N 4) (hr : Anchor57.start N p = {r})
+  (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) :
+  V04.size N s < 0.30433 ∧
+    0.153 < V04.size N t ∧
+      V04.size N t < 0.404 ∧ 0.411 < V04.size N r + V04.size N s + V04.size N t ∧ V04.size N u < 0.589
+'Article169.BP02.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.last_free {N p r s t u : ℕ} (hn : threshold ≤ N) (hp : p ∈ Base59.active N 4)
+  (hr : Anchor57.start N p = {r}) (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) :
+  0.29833 < V04.size N u ∧ Base57.pay N u = 0
+'Article169.BP02.last_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.price_eq {N p r s t u : ℕ} (hn : threshold ≤ N) (hp : p ∈ Base59.active N 4)
+  (hr : Anchor57.start N p = {r}) (he : Base59.rest N p = {s, t, u}) (hst : s < t) (htu : t < u) :
+  BM19.boosted N p = BN11.price N (r, s) - Base57.pay N t
+'Article169.BP02.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP02.part_four {N : ℕ} (hn : threshold ≤ N) (R S T U : ℕ → ℕ)
+  (h :
+    ∀ p ∈ Base59.active N 4, Anchor57.start N p = {R p} ∧ Base59.rest N p = {S p, T p, U p} ∧ S p < T p ∧ T p < U p) :
+  Single58.part N 4 = ∑ p ∈ Base59.active N 4, BN11.price N (R p, S p) - ∑ p ∈ Base59.active N 4, Base57.pay N (T p)
+'Article169.BP02.part_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.orderedActual_le_primeActual (N : ℕ) (x : ℕ × ℕ) : BP03.orderedActual N x ≤ BP03.primeActual N x
+'Article169.BP03.orderedActual_le_primeActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.primeActual_le_actual (N : ℕ) (x : ℕ × ℕ) : BP03.primeActual N x ≤ Anchor57.actual N x
+'Article169.BP03.primeActual_le_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.price_nonneg {N : ℕ} {x : ℕ × ℕ} (hx : x ∈ BM11.region N Sift.shifted 0.45649) : 0 ≤ BN11.price N x
+'Article169.BP03.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.part_three_eq {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 =
+    ∑ x ∈ BM11.region N Sift.shifted 0.45649, BN11.price N x * ↑(BP03.orderedHits N x ∩ Base57.clean N).card
+'Article169.BP03.part_three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.part_three_le_orderedActual {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.45649, BN11.price N x * BP03.orderedActual N x
+'Article169.BP03.part_three_le_orderedActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.part_three_le_primeActual {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.45649, BN11.price N x * BP03.primeActual N x
+'Article169.BP03.part_three_le_primeActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP03.part_three_le_actual {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 3 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.45649, BN11.price N x * Anchor57.actual N x
+'Article169.BP03.part_three_le_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.Selected.unique {N p : ℕ} {x z : ℕ × ℕ} (hx : BP04.Selected N p x) (hz : BP04.Selected N p z) : x = z
+'Article169.BP04.Selected.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.select_pair {N p : ℕ} (hp : p ∈ Base59.active N 4) (h : BP04.Factors N p) :
+  ∃ x ∈ BM11.region N Sift.shifted 0.30433, BP04.Selected N p x
+'Article169.BP04.select_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.partition {N : ℕ} (h : ∀ p ∈ Base59.active N 4, BP04.Factors N p) (f : ℕ → ℝ) :
+  ∑ p ∈ Base59.active N 4, f p = ∑ x ∈ BM11.region N Sift.shifted 0.30433, ∑ p ∈ BP04.fiber N x, f p
+'Article169.BP04.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.fiber_le_actual (N : ℕ) (x : ℕ × ℕ) : ↑(BP04.fiber N x).card ≤ Anchor57.actual N x
+'Article169.BP04.fiber_le_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.price_eq {N p : ℕ} {x : ℕ × ℕ} (hp : p ∈ BP04.fiber N x) :
+  BM19.boosted N p + ∑ q ∈ (Base59.rest N p).erase x.2, Base57.pay N q = BN11.price N x
+'Article169.BP04.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.price_nonneg {N : ℕ} {x : ℕ × ℕ} (hx : x ∈ BM11.region N Sift.shifted 0.30433) : 0 ≤ BN11.price N x
+'Article169.BP04.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.restricted_transfer {N : ℕ} (h : ∀ p ∈ Base59.active N 4, BP04.Factors N p) :
+  Single58.part N 4 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.30433, BN11.price N x * ↑(BP04.fiber N x).card
+'Article169.BP04.restricted_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.transfer {N : ℕ} (h : ∀ p ∈ Base59.active N 4, BP04.Factors N p) :
+  Single58.part N 4 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.30433, BN11.price N x * Anchor57.actual N x
+'Article169.BP04.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.factors {N p : ℕ} (hp : p ∈ Base59.active N 4) : BP04.Factors N p
+'Article169.BP04.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP04.part_four (N : ℕ) :
+  Single58.part N 4 ≤ ∑ x ∈ BM11.region N Sift.shifted 0.30433, BN11.price N x * Anchor57.actual N x
+'Article169.BP04.part_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP05.weighted_strong {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ∑ x ∈ Anchor57.pairs N 0, (V04.size N x.1 + V04.size N x.2 - 0.1165) * Anchor57.actual N x ≤ 37260742201e-12 * H N
+'Article169.BP05.weighted_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP05.weighted {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ∑ x ∈ Anchor57.pairs N 0, (V04.size N x.1 + V04.size N x.2 - 0.1165) * Anchor57.actual N x ≤ 38e-3 * H N
+'Article169.BP05.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP06.combined {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : ∀ r ∈ U15.rows N, BG06.Uniform (N / r + 1)) :
+  ↑(OffDiagonal.count N) + ↑(Q06.diagonal N).card ≤ 5.25675948 * H N
+'Article169.BP06.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP06.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : ∀ r ∈ U15.rows N, BG06.Uniform (N / r + 1)) :
+  ↑(OffDiagonal.count N) ≤ 5.25675948 * H N
+'Article169.BP06.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP06.highB_upper {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (hb : ∀ r ∈ U15.rows N, BG06.Uniform (N / r + 1)) : ↑(Sector.highB N) ≤ 5.25675948 * H N
+'Article169.BP06.highB_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP06.eventual :
+  ∀ᶠ (N : ℕ) in atTop, Even N → ↑(OffDiagonal.count N) ≤ 5.25675948 * H N ∧ ↑(Sector.highB N) ≤ 5.25675948 * H N
+'Article169.BP06.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP07.multi {N : ℕ} (hn : threshold ≤ N) :
+  Base59.multi N ≤ ∑ x ∈ Anchor57.pairs N 0, (V04.size N x.1 + V04.size N x.2 - 0.1165) * Anchor57.actual N x
+'Article169.BP07.multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP08.main00 {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  0.21307395496 * H N ≤
+    ∑ t ∈ Finset.powersetCard 2 (J12a.band N 0),
+      Ideal53.price false N (Sift.modulus t) Sift.ordinary (BE07.radius N t) (T09.X N)
+'Article169.BP08.main00' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP08.explicit_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  0.21307395496 * H N - 3 * Charge55.totalErr N ≤ ∑ p ∈ V20.survivors N, ↑((Anchor57.start N p).card.choose 2)
+'Article169.BP08.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP08.lower_strong {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.21307395495 * H N < ∑ p ∈ V20.survivors N, ↑((Anchor57.start N p).card.choose 2)
+'Article169.BP08.lower_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP08.eventual :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 0.21307395495 * H N < ∑ p ∈ V20.survivors N, ↑((Anchor57.start N p).card.choose 2)
+'Article169.BP08.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP09.clean {N : ℕ} (hn : threshold ≤ N) :
+  Base58.bonus N ≤ Base59.pureMass N + Base59.multi N + 0.566 * (H N / 10 ^ 150)
+'Article169.BP09.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP09.account {N : ℕ} (hn : threshold ≤ N) : Base59.pureMass N ≤ 0.283 * ↑(D b170 N) + Base59.net N
+'Article169.BP09.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP10.full_factor {N r : ℕ} (hn : threshold ≤ N) (hr : r ∈ J12a.band N 0) :
+  GoldbachBelowTwo.Sieve.buchstabf GoldbachBelowTwo.Sieve.cBuchstab ((0.499899 - V04.size N r) * 11.49) -
+      25000 * Mertens52.eps ≤
+    Kernel53.factor false N Sift.ordinary (BL18.radius N r)
+'Article169.BP10.full_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP10.credit_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  BE11.base N * 5113845832e-11 - 0.849 * Charge55.totalErr N ≤
+    ∑ r ∈ J12a.band N 0, (0.178 + V04.size N r) * S14.count N r
+'Article169.BP10.credit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP10.bonus_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.19771071 * H N < Base58.bonus N
+'Article169.BP10.bonus_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP10.eventual : ∀ᶠ (N : ℕ) in atTop, Even N → 0.19771071 * H N < Base58.bonus N
+'Article169.BP10.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.below_iff {N p r s q : ℕ} {b : ℝ} (hp : p ∈ Base59.active N 3) (h : BM11.Split N p r s q)
+  (hb : b ≤ Base57.y) : BP11.below N p b ↔ V04.size N s < b
+'Article169.BP11.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.price_low {N r s : ℕ} (hs : V04.size N s < Base57.y) :
+  BN11.price N (r, s) = V04.size N r + V04.size N s - 0.1165
+'Article169.BP11.price_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.split (N : ℕ) : Single58.part N 3 = BP11.contribution N + BP11.middle N + BP11.upper N
+'Article169.BP11.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.witness {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP11.strip N) :
+  ∃ r s q,
+    BM11.Split N p r s q ∧
+      0.105 ≤ V04.size N s ∧
+        V04.size N s < 0.1165 ∧ (r, s) ∈ Anchor57.pairs N 1 ∧ BM19.boosted N p = BN11.price N (r, s)
+'Article169.BP11.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.price_lt {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP11.strip N) : BM19.boosted N p < 0.105
+'Article169.BP11.price_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.cap_block {N : ℕ} {c : ℝ} (hn : threshold ≤ N) (hc : 0 ≤ c) : BP11.capped N c ≤ c * Anchor57.block N 1
+'Article169.BP11.cap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.strip_block {N : ℕ} (hn : threshold ≤ N) : BP11.contribution N ≤ 0.105 * Anchor57.block N 1
+'Article169.BP11.strip_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.of_estimate {N : ℕ} (hn : threshold ≤ N) (h : Anchor57.block N 1 ≤ 0.2 * H N) :
+  BP11.contribution N ≤ 21e-3 * H N
+'Article169.BP11.of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.block_bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Anchor57.block N 1 ≤ 0.371983176 * H N
+'Article169.BP11.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.card_bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ↑(BP11.strip N).card ≤ 0.298869389 * H N
+'Article169.BP11.card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.cap_bound {N : ℕ} {c : ℝ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) (hc : 0 ≤ c) :
+  BP11.capped N c ≤ c * (0.298869389 * H N)
+'Article169.BP11.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.capped_target {N : ℕ} {c : ℝ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) (hc : 0 ≤ c)
+  (hu : c ≤ 7026e-5) : BP11.capped N c ≤ 21e-3 * H N
+'Article169.BP11.capped_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.explicit_error {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  BP11.contribution N ≤ 26864074e-9 * H N + 6 * Charge55.totalErr N
+'Article169.BP11.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  BP11.contribution N ≤ 26864075e-9 * H N
+'Article169.BP11.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.residual {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.124761408853 * H N < 0.283 * ↑(D b170 N) + BP11.middle N + BP11.upper N + Single58.part N 4
+'Article169.BP11.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : BP11.middle N + BP11.upper N + Single58.part N 4 ≤ 0.12476043554 * H N) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP11.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP11.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N → BP11.contribution N ≤ 26864075e-9 * H N ∧ ∀ (c : ℝ), 0 ≤ c → c ≤ 7026e-5 → BP11.capped N c ≤ 21e-3 * H N
+'Article169.BP11.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.mixed {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  BP12.third N (BP12.middle N) ≤ 7642e-5 * H N + 3 * Charge55.totalErr N
+'Article169.BP12.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.pure {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  BP12.third N (J12a.band N 2) ≤ 97533e-7 * H N + 3 * Charge55.totalErr N
+'Article169.BP12.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.joint_error {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Top.total N + 18 * ↑(OffDiagonal.count N) ≤ 196.023922 * H N + 65.116 * Charge55.totalErr N
+'Article169.BP12.joint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.joint_sharp {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Top.total N + 18 * ↑(OffDiagonal.count N) ≤ 196.023923 * H N
+'Article169.BP12.joint_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.gap {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Top.total N + 18 * ↑(OffDiagonal.count N) + 5.3207547 * Third58.refund N -
+      Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) <
+    146.07144725639 * H N
+'Article169.BP12.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP12.eventual : ∀ᶠ (N : ℕ) in atTop, Even N → Top.total N + 18 * ↑(OffDiagonal.count N) ≤ 196.023923 * H N
+'Article169.BP12.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.once_eq (N : ℕ) :
+  Single58.once N = {p ∈ {p ∈ Base59.single N | 3 ≤ (N - p).primeFactorsList.length} | 0 < BM19.boosted N p}
+'Article169.BP13.once_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.net_add_shortfall {N : ℕ} (hn : threshold ≤ N) :
+  Base59.net N + ∑ p ∈ Base59.single N with 3 ≤ (N - p).primeFactorsList.length, max (-BM19.boosted N p) 0 =
+    Single58.part N 3 + Single58.part N 4
+'Article169.BP13.net_add_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.rank_bound {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Base59.single N) :
+  BM19.boosted N p < 0.2945 * (5 - ↑(N - p).primeFactorsList.length)
+'Article169.BP13.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.comparison_weighted {N : ℕ} (hn : threshold ≤ N) :
+  Base59.net N +
+      0.2945 * ∑ p ∈ Base59.single N with 6 ≤ (N - p).primeFactorsList.length, ↑((N - p).primeFactorsList.length - 5) ≤
+    Single58.part N 3 + Single58.part N 4
+'Article169.BP13.comparison_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.comparison_gain {N : ℕ} (hn : threshold ≤ N) :
+  Base59.net N + 0.2945 * ↑{p ∈ Base59.single N | 6 ≤ (N - p).primeFactorsList.length}.card ≤
+    Single58.part N 3 + Single58.part N 4
+'Article169.BP13.comparison_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.comparison {N : ℕ} (hn : threshold ≤ N) : Base59.net N ≤ Single58.part N 3 + Single58.part N 4
+'Article169.BP13.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.no_active {N : ℕ} (hn : threshold ≤ N) (h₃ : Base59.active N 3 = ∅) (h₄ : Base59.active N 4 = ∅) :
+  Base59.net N + 0.2945 * ↑{p ∈ Base59.single N | 6 ≤ (N - p).primeFactorsList.length}.card ≤ 0
+'Article169.BP13.no_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP13.net_decomposition {N : ℕ} (hn : threshold ≤ N) : Base59.net N = ∑ j ∈ Finset.Icc 3 11, Base59.loss N j
+'Article169.BP13.net_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP14.triple_bounds (N : ℕ) :
+  ↑(BP14.many N).card ≤ BP14.cleanTriples N ∧ BP14.cleanTriples N ≤ Base58.triples N
+'Article169.BP14.triple_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP14.rebate_third {N : ℕ} (hn : threshold ≤ N) :
+  Base59.multi N + 0.849 * ↑(BP14.many N).card + 28.873 / 164 * (BP14.cleanTriples N - ↑(BP14.many N).card) +
+      0.187 / 3 * (Base58.triples N - BP14.cleanTriples N) ≤
+    935e-4 * Anchor57.block N 0
+'Article169.BP14.rebate_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP14.rebate_pool {N : ℕ} (hn : threshold ≤ N) :
+  Base59.multi N + 0.849 * ↑(BP14.many N).card + 0.187 / 3 * (Base58.triples N - ↑(BP14.many N).card) ≤
+    935e-4 * Anchor57.block N 0
+'Article169.BP14.rebate_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP14.rebate_sharp {N : ℕ} (hn : threshold ≤ N) :
+  Base59.multi N + 0.849 * ↑{p ∈ Base57.clean N | 3 ≤ (Anchor57.start N p).card}.card ≤ 935e-4 * Anchor57.block N 0
+'Article169.BP14.rebate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP14.rebate {N : ℕ} (hn : threshold ≤ N) :
+  Base59.multi N + 0.288 * ↑{p ∈ Base57.clean N | 3 ≤ (Anchor57.start N p).card}.card ≤ 935e-4 * Anchor57.block N 0
+'Article169.BP14.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.gamma_ceiling (m : ℕ) : eulerMascheroniConstant ≤ eulerMascheroniSeq m + 1 / (2 * ↑m + 1)
+'Article169.BP15.gamma_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.constant_upper : GoldbachBelowTwo.Sieve.cBuchstab ≤ 3.5621452
+'Article169.BP15.constant_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.secant {s t u : ℝ} (hs : 1 ≤ s) (hst : s < t) (hw : t - s ≤ 1) (hu : 0 ≤ u) (hu' : u ≤ 1) :
+  GoldbachBelowTwo.Sieve.buchstabF GoldbachBelowTwo.Sieve.cBuchstab (s + u * (t - s)) ≤
+    u * GoldbachBelowTwo.Sieve.buchstabF GoldbachBelowTwo.Sieve.cBuchstab t +
+      (1 - u) * GoldbachBelowTwo.Sieve.buchstabF GoldbachBelowTwo.Sieve.cBuchstab s
+'Article169.BP15.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.integrated {N : ℕ} (hn : threshold ≤ N) :
+  ∑ i ∈ Finset.range 16, ∑ z ∈ Anchor57.pairs N i, BN15.term N z ≤ 355911818e-10
+'Article169.BP15.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.explicit_error {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  ∑ i ∈ Finset.range 16, Anchor57.paid N i ≤ 0.4592099913 * H N + 19.916928 * Charge55.totalErr N
+'Article169.BP15.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ∑ i ∈ Finset.range 16, Anchor57.paid N i < 0.45920999131 * H N
+'Article169.BP15.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.first {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.17874417682 * H N < Anchor57.mass N
+'Article169.BP15.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.bonus {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.19977318235 * H N < Base58.bonus N
+'Article169.BP15.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.residual {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.15451049553 * H N < 0.283 * ↑(D b170 N) + Single58.part N 3 + Single58.part N 4
+'Article169.BP15.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP15.eventual :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 0.15451049553 * H N < 0.283 * ↑(D b170 N) + Single58.part N 3 + Single58.part N 4
+'Article169.BP15.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.dominates {N p : ℕ} (hp : p ∈ V20.survivors N) :
+  have s := V20.low N (N - p);
+  ↑(BN16.credit s) ≤ BP16.credit s
+'Article169.BP16.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.refund_ge (N : ℕ) : BN16.refund N ≤ BP16.refund N
+'Article169.BP16.refund_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.ledger {N : ℕ} (hn : threshold ≤ N) :
+  18 * Book52.sift N Sift.ordinary - Duo55.singles N - Base58.weighted N - 5.3207547 * Base58.triples N +
+        5.3207547 * Third58.refund N +
+      BP16.refund N =
+    Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.BP16.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.point {N p : ℕ} (hp : p ∈ V20.survivors N) :
+  have s := V20.low N (N - p);
+  BP16.gain (Duo55.hits s) (List.count 0 s) ≤ BP16.credit s
+'Article169.BP16.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.moments {N : ℕ} (hn : threshold ≤ N) :
+  9.4572329 * Duo55.moments N + 7.5238993 * ∑ p ∈ V20.survivors N, ↑((Anchor57.start N p).card.choose 2) -
+        7.4553785 * ∑ p ∈ V20.survivors N, ↑((Duo55.hits (V20.low N (N - p))).choose 3) -
+      13.5534728 * Base58.triples N ≤
+    BP16.refund N
+'Article169.BP16.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.refund_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  6.5859993881769 * H N < BP16.refund N
+'Article169.BP16.refund_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.full {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  55.7618313031846 * H N + 5.3207547 * Third58.refund N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.BP16.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  55.7618313031846 * H N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.BP16.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.pooled {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Joint.Pooled N 2.143587109261
+'Article169.BP16.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.gap {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Top.total N + 18 * ↑(OffDiagonal.count N) + BG12.credit N + 5.3207547 * Third58.refund N -
+      Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) <
+    141.7730197158774 * H N
+'Article169.BP16.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Sharp54.bill N - 5.3207547 * Third58.refund N ≤ 55.76176939654 * H N) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP16.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP16.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      6.5859993881769 * H N < BP16.refund N ∧
+        55.7618313031846 * H N + 5.3207547 * Third58.refund N <
+            Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) ∧
+          Joint.Pooled N 2.143587109261
+'Article169.BP16.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.main000 {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  ∑ t ∈ Finset.powersetCard 3 (J12a.band N 0), BG17.main N t ≤
+    160976443311e-14 * (T09.X N * Q11.density (Sift.small N Sift.ordinary))
+'Article169.BP17.main000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.main_all {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  ∑ t ∈ Finset.powersetCard 3 (Duo55.early N), BG17.main N t ≤
+    2518028205982e-14 * (T09.X N * Q11.density (Sift.small N Sift.ordinary))
+'Article169.BP17.main_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.explicit000 {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Base58.triples N ≤ 20769748806e-12 * H N + 3 * Charge55.totalErr N
+'Article169.BP17.explicit000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.explicit_all {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  ∑ p ∈ V20.survivors N, ↑((Duo55.hits (V20.low N (N - p))).choose 3) ≤ 0.324884885317 * H N + 3 * Charge55.totalErr N
+'Article169.BP17.explicit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.bound000 {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Base58.triples N ≤ 20769748807e-12 * H N
+'Article169.BP17.bound000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.bound {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ∑ p ∈ V20.survivors N, ↑((Duo55.hits (V20.low N (N - p))).choose 3) ≤ 0.324884885318 * H N
+'Article169.BP17.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.refund_explicit {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  0.78212368719 * H N - 70.836792705 * Charge55.totalErr N < BN16.refund N
+'Article169.BP17.refund_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.refund_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.78212368718 * H N < BN16.refund N
+'Article169.BP17.refund_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.full {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  49.95831222726 * H N + 5.3207547 * Third58.refund N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.BP17.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.pooled {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) : Joint.Pooled N 2.466004836
+'Article169.BP17.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP17.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      Base58.triples N ≤ 20769748807e-12 * H N ∧
+        ∑ p ∈ V20.survivors N, ↑((Duo55.hits (V20.low N (N - p))).choose 3) ≤ 0.324884885318 * H N ∧
+          0.78212368718 * H N < BN16.refund N ∧
+            49.95831222726 * H N + 5.3207547 * Third58.refund N <
+                Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) ∧
+              Joint.Pooled N 2.466004836
+'Article169.BP17.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.mem_active {N p : ℕ} : p ∈ Base59.active N 4 ↔ p ∈ BP18.four N ∧ 0 < BM19.boosted N p
+'Article169.BP18.mem_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.mem_cell {N p k : ℕ} : p ∈ BP18.cell N k ↔ p ∈ BP18.row N k ∧ 0 < BM19.boosted N p
+'Article169.BP18.mem_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.clean_four {N p : ℕ} (hp : p ∈ BP18.four N) : p ∈ Base57.clean N
+'Article169.BP18.clean_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.one {N p : ℕ} (hp : p ∈ BP18.four N) : (Anchor57.start N p).card = 1
+'Article169.BP18.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.live {N p : ℕ} (hp : p ∈ BP18.four N) : p ∈ Angle.live N
+'Article169.BP18.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.anchor_bounds {N p : ℕ} (hp : p ∈ BP18.four N) :
+  100 / 1149 ≤ BN19.anchorSum N p ∧ BN19.anchorSum N p < 0.105
+'Article169.BP18.anchor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.side_lower {N p q : ℕ} (hp : p ∈ BP18.four N) (hq : q ∈ Base59.rest N p) : 0.105 ≤ V04.size N q
+'Article169.BP18.side_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.cut {N : ℕ} (hn : threshold ≤ N) (p : ℕ) : BP18.low N p = {q ∈ Base59.rest N p | q < Thin.highStart N}
+'Article169.BP18.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.count_low {N p : ℕ} (hp : p ∈ BP18.four N) : Thin.smallCount N p = (BP18.low N p).card + 1
+'Article169.BP18.count_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.row_eq (N k : ℕ) :
+  BP18.row N k =
+    {p ∈ Angle.live N | Thin.rank N p = 4 ∧ List.count 0 (V20.low N (N - p)) = 1 ∧ Thin.smallCount N p = k + 1}
+'Article169.BP18.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.sides {N p : ℕ} (hp : p ∈ BP18.four N) :
+  (Base59.rest N p).card = 3 ∧ ∑ q ∈ Base59.rest N p, V04.size N q = V04.size N (N - p) - BN19.anchorSum N p
+'Article169.BP18.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.high_card {N p : ℕ} (hp : p ∈ BP18.four N) : (BP18.high N p).card = 3 - (BP18.low N p).card
+'Article169.BP18.high_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.budget {N p : ℕ} (hp : p ∈ BP18.four N) :
+  BP18.highSum N p = V04.size N (N - p) - BN19.anchorSum N p - BP18.lowSum N p
+'Article169.BP18.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.total_bounds {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP18.four N) :
+  0.9999999 < V04.size N (N - p) ∧ V04.size N (N - p) < 1
+'Article169.BP18.total_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.at_most_two {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP18.four N) : (BP18.low N p).card ≤ 2
+'Article169.BP18.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.side_payment (N p : ℕ) :
+  ∑ q ∈ Base59.rest N p, Base57.pay N q = ↑(BP18.low N p).card * 0.2945 - BP18.lowSum N p
+'Article169.BP18.side_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.signed {N p k : ℕ} (hp : p ∈ BP18.row N k) :
+  BM19.boosted N p = 0.178 + BN19.anchorSum N p + BP18.lowSum N p - ↑k * 0.2945
+'Article169.BP18.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.zero_eq {N p : ℕ} (hp : p ∈ BP18.row N 0) : BM19.boosted N p = 0.178 + BN19.anchorSum N p
+'Article169.BP18.zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.one_eq {N p : ℕ} (hp : p ∈ BP18.row N 1) :
+  BM19.boosted N p = BN19.anchorSum N p + BP18.lowSum N p - 0.1165
+'Article169.BP18.one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.two_eq {N p : ℕ} (hp : p ∈ BP18.row N 2) :
+  BM19.boosted N p = BN19.anchorSum N p + BP18.lowSum N p - 0.411 ∧
+    BM19.boosted N p = V04.size N (N - p) - 0.411 - BP18.highSum N p
+'Article169.BP18.two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.cell_zero (N : ℕ) : BP18.cell N 0 = BP18.row N 0
+'Article169.BP18.cell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.cell_one (N : ℕ) : BP18.cell N 1 = BP18.row N 1
+'Article169.BP18.cell_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.cell_two (N : ℕ) : BP18.cell N 2 = BP18.supported N
+'Article169.BP18.cell_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.support_low (N : ℕ) :
+  BP18.supported N = {p ∈ BP18.row N 2 | 0.411 < BN19.anchorSum N p + BP18.lowSum N p}
+'Article169.BP18.support_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.row_three {N : ℕ} (hn : threshold ≤ N) : BP18.row N 3 = ∅
+'Article169.BP18.row_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.cell_three {N : ℕ} (hn : threshold ≤ N) : BP18.cell N 3 = ∅
+'Article169.BP18.cell_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.split (N : ℕ) : Single58.part N 4 = BP18.price N 0 + BP18.price N 1 + BP18.price N 2 + BP18.price N 3
+'Article169.BP18.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.reduced {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 4 =
+    ∑ p ∈ BP18.row N 0, (0.178 + BN19.anchorSum N p) +
+        ∑ p ∈ BP18.row N 1, (BN19.anchorSum N p + BP18.lowSum N p - 0.1165) +
+      ∑ p ∈ BP18.supported N, (V04.size N (N - p) - 0.411 - BP18.highSum N p)
+'Article169.BP18.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.signed_reduction {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 4 =
+    Base59.loss N 4 +
+      ∑ p ∈ BP18.row N 2 with V04.size N (N - p) - 0.411 ≤ BP18.highSum N p,
+        (BP18.highSum N p - (V04.size N (N - p) - 0.411))
+'Article169.BP18.signed_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.integral (N k : ℕ) :
+  ∫ (t : ℝ) in 0..0.2945, BP18.layer N k t = ∑ p ∈ BP18.cell N k, ∑ q ∈ Base59.rest N p, Base57.pay N q
+'Article169.BP18.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.price_integral (N k : ℕ) :
+  BP18.price N k = ∑ p ∈ BP18.cell N k, (0.178 + BN19.anchorSum N p) - ∫ (t : ℝ) in 0..0.2945, BP18.layer N k t
+'Article169.BP18.price_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.high_window {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP18.supported N) :
+  (BP18.high N p).card = 1 ∧ 0.3059999 < BP18.highSum N p ∧ BP18.highSum N p < 0.589 ∧ 0.306 < BP18.lowSum N p
+'Article169.BP18.high_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.transpose (N : ℕ) (s t : Finset ℕ) (f : ℕ → ℝ) :
+  BP18.billed N s t f = ∑ p ∈ s, ∑ q ∈ t with q ∣ N - p, f q
+'Article169.BP18.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.one_band {N p : ℕ} (hp : p ∈ BP18.row N 1) : {q ∈ V04.band N 0.105 0.2945 | q ∣ N - p} = BP18.low N p
+'Article169.BP18.one_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.two_band {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ BP18.supported N) :
+  {q ∈ V04.band N 0.3059999 0.589 | q ∣ N - p} = BP18.high N p
+'Article169.BP18.two_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.zero_price (N : ℕ) : BP18.price N 0 = BP18.quoteZero N
+'Article169.BP18.zero_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.one_price (N : ℕ) : BP18.price N 1 + BP18.savingOne N = BP18.quoteOne N
+'Article169.BP18.one_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.two_price {N : ℕ} (hn : threshold ≤ N) : BP18.price N 2 + BP18.savingTwo N = BP18.quoteTwo N
+'Article169.BP18.two_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.progression_eq {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 4 + BP18.savingOne N + BP18.savingTwo N = BP18.quoteZero N + BP18.quoteOne N + BP18.quoteTwo N
+'Article169.BP18.progression_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.progression_bound {N : ℕ} (hn : threshold ≤ N) :
+  Single58.part N 4 ≤ BP18.quoteZero N + BP18.quoteOne N + BP18.quoteTwo N
+'Article169.BP18.progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP18.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h :
+    Single58.part N 3 + BP18.quoteZero N + BP18.quoteOne N + BP18.quoteTwo N ≤
+      0.15162451054 * H N + BP18.savingOne N + BP18.savingTwo N) :
+  3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP18.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.excess_nonneg (N p : ℕ) : 0 ≤ BP19.excess N p
+'Article169.BP19.excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.point {N p : ℕ} (hp : p ∈ Base59.single N) :
+  BM19.boosted N p = 0.4725 - ↑(N - p).primeFactorsList.length * 0.2945 + V04.size N (N - p) - BP19.excess N p
+'Article169.BP19.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.size_lt_one {N p : ℕ} (hp : p ∈ Base59.single N) : V04.size N (N - p) < 1
+'Article169.BP19.size_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.high_exact {N p : ℕ} (hp : p ∈ Base59.single N) (hk : 5 ≤ (N - p).primeFactorsList.length) :
+  -BM19.boosted N p = BP19.excess N p + (1 - V04.size N (N - p)) + 0.2945 * ↑((N - p).primeFactorsList.length - 5)
+'Article169.BP19.high_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.high_lt {N p : ℕ} (hp : p ∈ Base59.single N) (hk : 5 ≤ (N - p).primeFactorsList.length) :
+  BM19.boosted N p < -BP19.excess N p - 0.2945 * ↑((N - p).primeFactorsList.length - 5)
+'Article169.BP19.high_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.factor_lt {N p q : ℕ} (hp : p ∈ Base59.single N) (hk : 5 ≤ (N - p).primeFactorsList.length)
+  (hq : q ∈ (N - p).primeFactors) :
+  BM19.boosted N p < 0.2945 - V04.size N q - 0.2945 * ↑((N - p).primeFactorsList.length - 5)
+'Article169.BP19.factor_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.tailLoss_nonneg (N : ℕ) : 0 ≤ BP19.tailLoss N
+'Article169.BP19.tailLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.tailLoss_pos {N : ℕ} (h : (BP19.high N).Nonempty) : 0 < BP19.tailLoss N
+'Article169.BP19.tailLoss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.net_exact (N : ℕ) : Base59.net N + BP19.tailLoss N = Base59.loss N 3 + Base59.loss N 4
+'Article169.BP19.net_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.clippedLoss_nonneg (N j : ℕ) : 0 ≤ BP19.clippedLoss N j
+'Article169.BP19.clippedLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.part_exact {j : ℕ} (N : ℕ) (hj : 3 ≤ j) : Base59.loss N j + BP19.clippedLoss N j = Single58.part N j
+'Article169.BP19.part_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.single_exact (N : ℕ) :
+  Base59.net N + BP19.tailLoss N + BP19.clippedLoss N 3 + BP19.clippedLoss N 4 = Single58.part N 3 + Single58.part N 4
+'Article169.BP19.single_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.net_le (N : ℕ) : Base59.net N ≤ Single58.part N 3 + Single58.part N 4
+'Article169.BP19.net_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.net_lt {N : ℕ} (h : (BP19.high N).Nonempty) : Base59.net N < Single58.part N 3 + Single58.part N 4
+'Article169.BP19.net_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.balance {N : ℕ} (hn : threshold ≤ N) :
+  Base58.bonus N ≤ 0.283 * ↑(D b170 N) + Base59.net N + 935e-4 * Anchor57.block N 0 + 0.566 * (H N / 10 ^ 150)
+'Article169.BP19.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.explicit_error {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  0.15162553367070644 * H N < 0.283 * ↑(D b170 N) + Base59.net N + 21.326928 * Charge55.totalErr N
+'Article169.BP19.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.residual {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.1516255336707064 * H N < 0.283 * ↑(D b170 N) + Base59.net N
+'Article169.BP19.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.strengthened {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.1516255336707064 * H N + BP19.tailLoss N + BP19.clippedLoss N 3 + BP19.clippedLoss N 4 <
+    0.283 * ↑(D b170 N) + Single58.part N 3 + Single58.part N 4
+'Article169.BP19.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Base59.net N ≤ 0.1516245603606924 * H N) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP19.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.count_of_losses {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Base59.loss N 3 + Base59.loss N 4 ≤ 0.1516245603606924 * H N + BP19.tailLoss N) :
+  3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP19.count_of_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.eventual : ∀ᶠ (N : ℕ) in atTop, Even N → 0.1516255336707064 * H N < 0.283 * ↑(D b170 N) + Base59.net N
+'Article169.BP19.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.eventual_count :
+  ∀ᶠ (N : ℕ) in atTop, Even N → Base59.net N ≤ 0.1516245603606924 * H N → 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.BP19.eventual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.BP19.article
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → Prefix54.Uniform N ∧ Base59.net N ≤ 0.1516245603606924 * H N) : Statement312
+'Article169.BP19.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.rebate {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  6.699855912831 * H N < BP16.refund N
+'Article169.Pool59.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.full {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  55.87604445293 * H N + 5.3207547 * Third58.refund N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.Pool59.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  55.87604445293 * H N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.Pool59.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.pooled {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Joint.Pooled N 2.137241935
+'Article169.Pool59.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.gap {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Top.total N + 18 * ↑(OffDiagonal.count N) + 5.3207547 * Third58.refund N -
+      Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) <
+    140.14787854707 * H N
+'Article169.Pool59.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      55.87604445293 * H N < Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) ∧
+        Joint.Pooled N 2.137241935 ∧
+          ↑(OffDiagonal.count N) ≤ 5.25675948 * H N ∧ Top.total N + 18 * ↑(OffDiagonal.count N) ≤ 196.023923 * H N
+'Article169.Pool59.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Sharp54.bill N - 5.3207547 * Third58.refund N ≤ 55.87598254628 * H N) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Pool59.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.combine {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Pool59.sufficient N) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Pool59.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.eventual_count :
+  ∀ᶠ (N : ℕ) in atTop, Even N → Pool59.sufficient N → 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Pool59.eventual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pool59.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → Prefix54.Uniform N ∧ Pool59.sufficient N) :
+  Statement312
+'Article169.Pool59.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.card {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  1.92328131229 * H N < ↑(Base59.single N).card
+'Article169.Shift59.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.identity (N : ℕ) (v : ℝ) :
+  Base59.pureMass N + v * ↑(Base59.single N).card = Band59.take N + v * ↑(Band59.short N).card + Shift59.shiftedNet N v
+'Article169.Shift59.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.adjustable {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) {v : ℝ}
+  (hv : 0 ≤ v) :
+  (0.163334981589 + 1.92328131229 * v) * H N < (0.283 + v) * ↑(Band59.short N).card + Shift59.shiftedNet N v
+'Article169.Shift59.adjustable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.residual {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.729741328058 * H N < 0.5775 * ↑(Band59.short N).card + Shift59.shiftedNet N 0.2945
+'Article169.Shift59.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.rank {N p : ℕ} (hn : threshold ≤ N) (hp : p ∈ Shift59.retained N) :
+  2 ≤ (N - p).primeFactorsList.length ∧ (N - p).primeFactorsList.length ≤ 5
+'Article169.Shift59.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.many {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  1.2636213472 * H N < ↑(Shift59.retained N).card
+'Article169.Shift59.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.truncation {N : ℕ} (hn : threshold ≤ N) :
+  Shift59.shiftedNet N 0.2945 ≤ Shift59.expense N 3 + Shift59.expense N 4 + Shift59.expense N 5
+'Article169.Shift59.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      1.92328131229 * H N < ↑(Base59.single N).card ∧
+        1.2636213472 * H N < ↑(Shift59.retained N).card ∧
+          0.729741328058 * H N < 0.5775 * ↑(Band59.short N).card + Shift59.shiftedNet N 0.2945
+'Article169.Shift59.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.count {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)
+  (h : Shift59.shiftedNet N 0.2945 ≤ 0.72973934188 * H N) {b : ℝ} (hb' : Band59.index ≤ b) :
+  3439258 / 10 ^ 12 * H N < ↑(D b N)
+'Article169.Shift59.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Shift59.article
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → Prefix54.Uniform N ∧ Shift59.shiftedNet N 0.2945 ≤ 0.72973934188 * H N) :
+  Statement312
+'Article169.Shift59.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Window59.upper_first {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  J12a.bandCount N 0 ≤ 2.433071199945 * H N + 3 * Charge55.totalErr N
+'Article169.Window59.upper_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Window59.isolate {N : ℕ} (hn : threshold ≤ N) :
+  ↑(Base59.single N).card + 2 * ∑ p ∈ V20.survivors N, ↑((Anchor57.start N p).card.choose 2) ≤
+    J12a.bandCount N 0 + 3 * Base58.triples N
+'Article169.Window59.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Window59.upper {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  ↑(Base59.single N).card < 2.0692325365 * H N
+'Article169.Window59.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Window59.charge {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  0.5775 * ↑(Band59.short N).card + Shift59.shiftedNet N 0.2945 < 1.19498178983 * H N
+'Article169.Window59.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Window59.eventual :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      (1.92328131229 * H N < ↑(Base59.single N).card ∧ ↑(Base59.single N).card < 2.0692325365 * H N) ∧
+        0.729741328058 * H N < 0.5775 * ↑(Band59.short N).card + Shift59.shiftedNet N 0.2945 ∧
+          0.5775 * ↑(Band59.short N).card + Shift59.shiftedNet N 0.2945 < 1.19498178983 * H N
+'Article169.Window59.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
