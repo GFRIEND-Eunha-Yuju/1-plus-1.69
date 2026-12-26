@@ -10,3 +10,9 @@ Net.main_bound le_rfl tower_facts.left
 'Article169.rough_at_threshold49' depends on axioms: [propext, Classical.choice, Quot.sound]
 theorem Article169.rough_at_threshold49 : Early.total threshold ≤ 64001 * H threshold :=
 Early.total_upper le_rfl tower_facts.left
+'Article169.strict_at_threshold50' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.strict_at_threshold50 : ↑(OffDiagonal.count threshold) ≤ (93 + 3 / 10 ^ 100) * H threshold :=
+Counts.strict_pairs le_rfl tower_facts.left
+'Article169.price_at_threshold50' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.price_at_threshold50 : 2.385 * H threshold ≤ Selberg.price threshold (Level.cap threshold) :=
+Obstruction.price_floor le_rfl tower_facts.left (Level.pos le_rfl) le_rfl

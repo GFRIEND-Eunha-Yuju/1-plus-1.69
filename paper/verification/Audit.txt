@@ -532,4 +532,158 @@ fun N =>
     Article169.Z19.bill N (Article169.J19.U N)
 def Article169.Level.cap : ℕ → ℕ :=
 fun N => ⌊↑N ^ (249 / 1000)⌋₊
-PASS Article169 dependency traversal 51022
+Article169.Layer.prime_moments {N : ℕ} (hn : Article169.threshold ≤ N) (j : ℕ) :
+  |Article169.M50.W N (j + 1) - 2 / (↑j + 1)| ≤ 1e-4
+Article169.Layer.local_bounds {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  1.999 ≤ Article169.M50.mu N (Article169.M50.S N) ∧
+    Article169.M50.V N (Article169.M50.S N) ≤ 1.001 ∧
+      0.66 ≤ Article169.M50.C N (Article169.M50.S N) ∧ Article169.M50.K N (Article169.M50.S N) ≤ 0.51
+Article169.Centered.moments {N : ℕ} {s : Finset ℕ} (he : Even N) (hs : ∀ p ∈ s, Nat.Prime p) :
+  Article169.M50.M N s 1 = 0 ∧
+    Article169.M50.M N s 2 = Article169.M50.A N s * Article169.M50.V N s ∧
+      Article169.M50.M N s 3 = Article169.M50.A N s * Article169.M50.C N s ∧
+        Article169.M50.M N s 4 ≤ Article169.M50.A N s * (3 * Article169.M50.V N s ^ 2 + Article169.M50.K N s)
+Article169.Obstruction.truncated {N D : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) (hd : 1 ≤ D)
+  (hu : D ≤ Article169.Level.cap N) (r : ℕ) :
+  Article169.Selberg.G N r D ≤ 0.46 * Article169.M50.A N (Article169.M50.S N)
+Article169.Obstruction.price_floor {N D : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) (hd : 1 ≤ D)
+  (hu : D ≤ Article169.Level.cap N) : 2.385 * Article169.H N ≤ Article169.Selberg.price N D
+Article169.Obstruction.gap {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (w : (r : ℕ) → Article169.Quadratic.Plan r)
+  (hw : ∀ r ∈ Article169.U15.rows N, (w r).family ⊆ Article169.Y15.family r (Article169.Level.cap N)) {e : ℝ}
+  (he' : e ≤ 1 / 25000) :
+  (Article169.Pricing.adjusted * Real.log (500000 / 349999) + e + 15e-3) * Article169.H N <
+    ∑ r ∈ Article169.U15.rows N, Article169.X05.main N (w r)
+Article169.Obstruction.compensation {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (w : (r : ℕ) → Article169.Quadratic.Plan r)
+  (hw : ∀ r ∈ Article169.U15.rows N, (w r).family ⊆ Article169.Y15.family r (Article169.Level.cap N)) {er ea eb : ℝ}
+  (hpay :
+    ∑ r ∈ Article169.U15.rows N, Article169.X05.main N (w r) ≤
+      (Article169.Pricing.adjusted * Real.log (500000 / 349999) + eb) * Article169.H N)
+  (hbudget : er + ea + eb ≤ 1 / 25000) : er + ea < -15e-3
+Article169.Obstruction.necessary {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (h :
+    0 <
+      (Article169.Net.score N - Article169.Five.total N) / 18 - Article169.Selberg.price N (Article169.Level.cap N) -
+        13 * Article169.H N / 10 ^ 100) :
+  42.93 * Article169.H N < Article169.Net.score N - Article169.Five.total N
+Article169.M68.total_upper {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Early.total N ≤ 8300 * Article169.H N
+Article169.M68.variation {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ∑ q ∈ Article169.Early.late N, |Article169.Early.delta N q| ≤ 257300 * Article169.H N
+Article169.M70.early_lower (N : ℕ) {D : ℕ} {w : ℕ → Finset ℕ → ℝ} (hD : 1 ≤ D)
+  (hw : ∀ q ∈ Article169.M70.initial N, w q ∅ = 1) :
+  ↑(Article169.Sift.pool N).card * Article169.Q11.density (Article169.M70.initial N) - Article169.M70.adverse N D w ≤
+    Article169.Early.total N
+Article169.M70.pooled_of_adverse {N D : ℕ} {w : ℕ → Finset ℕ → ℝ} {er : ℝ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (hD : 1 ≤ D) (hw : ∀ q ∈ Article169.M70.initial N, w q ∅ = 1)
+  (h :
+    18 *
+          (Article169.M70.adverse N D w * Article169.Transfer.tail N (Article169.Late.prev N) +
+            ∑ q ∈ Article169.Early.late N, Article169.Early.delta N q * Article169.Transfer.tail N q) +
+        Article169.Credit.debit N ≤
+      (9753407 / 100000 + 18 * er) * Article169.H N) :
+  Article169.Joint.Pooled N er
+Article169.Counts.score_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  -76165 * Article169.H N ≤ Article169.Net.score N
+Article169.Counts.survivors {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.V20.survivors N).card ≤ (170 + 2 / 10 ^ 100) * Article169.H N
+Article169.Counts.strict_pairs {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.OffDiagonal.count N) ≤ (93 + 3 / 10 ^ 100) * Article169.H N
+Article169.Counts.excluded {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.B Article169.b170 N) ≤ (93 + 4 / 10 ^ 100) * Article169.H N
+Article169.Shared.joint {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Five.total N + 74.0377358 * ↑(Article169.OffDiagonal.count N) ≤ 12587 * Article169.H N
+Article169.Shared.angle {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  0 ≤ Article169.Five.total N ∧ Article169.Five.total N ≤ 12587 * Article169.H N
+Article169.Removed.remainder_bound {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  -76165 * Article169.H N ≤ Article169.Cut.remainder N
+Article169.R57.sumAP_cut (N : ℕ) :
+  (Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) fun p =>
+      if Article169.Sector.high (N - p) N then 0 else Article169.Joint.combined N p) =
+    Article169.Cut.remainder N
+Article169.R59.firstLoss_kept {N q : ℕ} (hq : q ∈ Article169.Sift.small N Article169.Sift.ordinary) :
+  Article169.U07.firstLoss N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.R59.kept N) q =
+    Article169.U07.firstLoss N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) q
+Article169.R59.remainder_first (N : ℕ) :
+  Article169.Cut.remainder N =
+    ∑ p ∈ Article169.Cut.keep N, Article169.Joint.combined N p -
+      ∑ q ∈ Article169.Sift.small N Article169.Sift.ordinary,
+        Article169.U07.firstLoss N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) q
+Article169.R59.accuracy {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  |Article169.Cut.remainder N - (Article169.Net.score N - 18 * ↑(Article169.Cut.dead N).card)| ≤
+    Article169.H N / 10 ^ 106
+Article169.R60.adjusted_margin :
+  3439258746544 / 10 ^ 18 <
+      (Article169.R - Article169.P - Article169.A) / 18 - 1 / 25000 -
+        Article169.Pricing.adjusted * Real.log (500000 / 349999) ∧
+    (Article169.R - Article169.P - Article169.A) / 18 - 1 / 25000 -
+        Article169.Pricing.adjusted * Real.log (500000 / 349999) <
+      3439258746545 / 10 ^ 18
+Article169.finite50 {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Cut.remainder N / 18 - Article169.angular49 N / 18 - Article169.H N / 10 ^ 99 <
+    ↑(Article169.D Article169.b170 N)
+Article169.from49 (h : Article169.Analytic49) : Article169.Analytic50
+Article169.count50_sharp (h : Article169.Analytic50) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  3439258746544 / 10 ^ 18 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.count50 (h : Article169.Analytic50) : Article169.Statement312
+Article169.exponent50 (h : Article169.Analytic50) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+Article169.M70.entry_split {q d : ℕ} {s : Finset ℕ} (hq : Nat.Prime q) (hc : q.Coprime d)
+  (hs : ∀ r ∈ s, Nat.Prime r ∧ r < q) (N : ℕ) (M : ℝ) :
+  Article169.M70.entry N s q d =
+    Article169.M70.rate q * (1 - Article169.M70.rate q) * ∑ r ∈ s, M / ↑(r.lcm d).totient +
+      (Article169.M70.remainderAP N (q * d) M - Article169.M70.rate q * Article169.M70.remainderAP N d M +
+        Article169.M70.rate q *
+          ∑ r ∈ s, (Article169.M70.remainderAP N (r.lcm d) M - Article169.M70.remainderAP N (q * r.lcm d) M))
+Article169.M70.level_bound {N D q a b : ℕ} {t u s : Finset ℕ} (hn : 0 < N) (hq : q ∈ Article169.M70.initial N)
+  (ha : a ≤ q) (hb : b ≤ q) (hD : ↑D ≤ ↑N ^ (239 / 1000)) (ht : t ∈ Article169.M70.family s D)
+  (hu : u ∈ Article169.M70.family s D) :
+  ↑(a.lcm (b.lcm ((Article169.Sift.modulus t).lcm (Article169.Sift.modulus u)))) ≤ ↑N ^ (498 / 1000)
+Article169.M67.units_lower {N m : ℕ} (hm : m < N) (hr : Article169.Tables.rough N m) :
+  -4480270755 ≤ Article169.Tables.units (Article169.Tables.marks N m)
+Article169.M69.total_le_live (N : ℕ) : Article169.Five.total N ≤ 74.0377358 * ↑(Article169.Angle.live N).card
+Article169.R57.pool_split {N : ℕ} (hn : Article169.threshold ≤ N) :
+  ∑ p ∈ Article169.Sift.pool N, Article169.Tables.W N (N - p) =
+    Article169.Cut.remainder N + 18 * ↑(Article169.Cut.dead N).card
+Article169.R58.of_pooled {N : ℕ} (hn : Article169.threshold ≤ N) {er eb : ℝ} (hr : Article169.Joint.Pooled N er)
+  (hb : Article169.Pricing.Upper N eb) : Article169.R58.RemainderPooled N (er + eb + 1 / 10 ^ 98)
+Article169.Removed.from_score {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) {er eb : ℝ}
+  (hr : (Article169.R - 18 * er) * Article169.H N ≤ Article169.Net.score N) (hb : Article169.Pricing.Upper N eb) :
+  Article169.R58.RemainderPooled N (er + eb + 1 / 10 ^ 99)
+Article169.Shared.union_le {N : ℕ} (hn : Article169.threshold ≤ N) :
+  (Article169.Angle.live N).card + (Article169.Cut.dead N).card ≤ (Article169.V20.survivors N).card
+Article169.R60.count_sharp {N : ℕ} {er ea : ℝ} (hn : Article169.threshold ≤ N) (hf : er + ea + 3 / 10 ^ 99 ≤ 1 / 25000)
+  (hr :
+    (Article169.R - 18 * Article169.Pricing.adjusted * Real.log (500000 / 349999) - 18 * er) * Article169.H N ≤
+      Article169.Cut.remainder N)
+  (ha : Article169.Five.total N ≤ (Article169.P + Article169.A + 18 * ea) * Article169.H N)
+  (hd :
+    Article169.Cut.remainder N / 18 - Article169.Five.total N / 18 - 2 * Article169.H N / 10 ^ 99 <
+      ↑(Article169.D Article169.b170 N)) :
+  3439258746544 / 10 ^ 18 * Article169.H N < ↑(Article169.D Article169.b170 N)
+def Article169.Analytic50 : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ er ea,
+        Article169.R58.RemainderPooled N er ∧
+          Article169.angular49 N ≤ (Article169.P + Article169.A + 18 * ea) * Article169.H N ∧
+            er + ea + 1 / 10 ^ 99 ≤ 1 / 25000
+def Article169.Cut.keep : ℕ → Finset ℕ :=
+fun N => {p ∈ Article169.Sift.pool N | ¬Article169.Sector.high (N - p) N}
+def Article169.Cut.dead : ℕ → Finset ℕ :=
+fun N => {p ∈ Article169.Sift.pool N | Article169.Sector.high (N - p) N}
+def Article169.Cut.remainder : ℕ → ℝ :=
+fun N => ∑ p ∈ Article169.Cut.keep N, Article169.Tables.W N (N - p)
+def Article169.R58.RemainderPooled : ℕ → ℝ → Prop :=
+fun N e =>
+  (Article169.R - 18 * Article169.Pricing.adjusted * Real.log (500000 / 349999) - 18 * e) * Article169.H N ≤
+    Article169.Cut.remainder N
+def Article169.M50.Q : ℝ → ℝ :=
+fun x => (0.301 - 0.55 * x + 0.15 * x ^ 2) ^ 2
+def Article169.M50.S : ℕ → Finset ℕ :=
+fun N => insert 2 (Article169.M50.box N)
+def Article169.M68.limit : ℕ → ℕ :=
+fun N => ⌊↑N ^ 0.49⌋₊
+PASS Article169 dependency traversal 51525

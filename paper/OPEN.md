@@ -2,7 +2,7 @@
 
 ## 定理 3.12 的合并筛方案
 
-[现行入口](NET.md) 为 [Analytic49](Article169.lean)。from48 已证明 Analytic48 蕴含 Analytic49。仍须对同一偶数给出 Net.score 的下界、angular49 的上界和严格排除对数的上界，并满足共同误差预算。finite49 已无条件证明，但其中给出的下界可能为负。
+[现行入口](CUT.md) 为 [Analytic50](Article169.lean#L319)。from49 已证明 Analytic49 蕴含 Analytic50。高窗的计数代价已并入筛和下界。仍需对同一偶数证明 Cut.remainder 下界、angular49 上界和共同预算。finite50 已无条件证明，但其中的下界可能为负。
 
 [较早的合并方案](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
 

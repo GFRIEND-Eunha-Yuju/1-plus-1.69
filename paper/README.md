@@ -2,16 +2,16 @@
 
 [原文与补充材料](https://zenodo.org/records/24739367)由 Zihao Guo、Nero Ziyu Li、Zhengwang Luo、Zihao Shen 和 Ziang Yan 提供。本目录给出可单独编译的 Lean 4 计数推导、有限证书与仍缺的解析估计。**没有证明无条件版定理 3.12 或 4.1。** 论文和补充材料用于定义目标、提取有理数和检查计算，不把待证明的解析结论登记为公理。
 
-[合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
+[高窗扣除与二次筛的限制](CUT.md) · [合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
 
 ## 结论与证据
 
 |内容|当前 Lean 证据|
 |---|---|
 |§1 计数|[定义](Article169/Basic.lean)、[素因子分拆](Article169/P01.lean)、[表示等价](Article169/P02.lean)。每个符合条件的素数 p 只计一次。|
-|主项与实际筛和|[Net.main_bound](Article169/Net.lean) 给出主项 > 191.88047 Hₙ。[Net.accuracy](Article169/Net.lean) 控制合并筛和与 Net.score 的差，Net.score 本身的下界待证。|
-|角域与排除对|[Z16.total_split](Article169/Z16.lean) 单独处理重复标签 24。[Level.upper](Article169/Level.lean) 给出提高层级后的 Selberg 上界。[Barrier.price_floor](Article169/Barrier.lean) 量化旧层级的局限。|
-|§3.12 现行入口|[finite49、from48、count49、exponent49](Article169.lean) 分别给出无条件有限不等式、从旧条件到新条件的推导，以及带条件的计数和指数结论。|
+|主项与实际筛和|[Net.main_bound](Article169/Net.lean) 给出常数权 18 的主项 > 191.88047 Hₙ。[R59.remainder_first](Article169/R59.lean) 保留原有的每个首次剔除量，改为估计高窗外的带符号和。|
+|角域与排除对|[Shared.joint](Article169/Shared.lean) 同时控制角域与严格排除对。[Obstruction.compensation](Article169/Obstruction.lean) 量化支撑上限 N^0.249 下二次筛主项所需的额外节省。|
+|§3.12 现行入口|[finite50、from49、count50_sharp、count50、exponent50](Article169.lean) 给出无条件有限下界、从旧条件到新条件的推导，以及带条件的计数和指数结论。|
 |逐偶数有限下界|[Joint.finite_joint](Article169/Joint.lean) 对任意自然数深度成立。对全部 191 个行权合并后，剔除例外的绝对误差至多 Hₙ/10¹⁰⁰。仍需证明解析估计，才能推出正的计数下界。|
 |§3.12 合并筛|[joint_count 和 joint_exponent](Article169.lean) 保留 Joint46 参数。逐行方案 Analytic46 已经推出 Joint46。|
 |§3.12 显式目标|[explicit_count](Article169.lean) 对每个偶数 N ≥ E₇(14000) 给出 D₀.₆₉₉₉₉₈(N) > (3439258/10¹²) Hₙ，参数为 HighEstimates。|
@@ -36,7 +36,7 @@ lake env lean Endpoint.lean
 sha256sum -c verification/sources.sha256
 ```
 
-两份独立构建记录为 [clean1](verification/clean1.txt) 和 [clean3](verification/clean3.txt)。两次均由空项目输出目录开始，按导入顺序直接调用 Lean，复用已构建的 Mathlib 依赖。217 个模块的输入清单相同。审计同时检查常量类型、证明体、归纳构造器和公理。三条标准公理的输出只说明内核依赖，定理参数另见 [Audit](Audit.lean)。可选的 [Nero 桥接](bridges/Identity45.lean) 和旧条件路线不在默认构建目标内。
+两份独立构建记录为 [clean1](verification/clean1.txt) 和 [clean3](verification/clean3.txt)。两次均由空项目输出目录开始，按导入顺序直接调用 Lean，复用已构建的 Mathlib 依赖。256 个模块的输入清单相同。审计同时检查常量类型、证明体、归纳构造器和公理。三条标准公理的输出只说明内核依赖，定理参数另见 [Audit](Audit.lean)。可选的 [Nero 桥接](bridges/Identity45.lean) 和旧条件路线不在默认构建目标内。
 
 ## 数表复现
 

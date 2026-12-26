@@ -31,4 +31,16 @@ theorem rough_at_threshold49 :
 #print principal_at_threshold49
 #print axioms rough_at_threshold49
 #print rough_at_threshold49
+theorem strict_at_threshold50 :
+    (OffDiagonal.count threshold:ℝ) ≤ (93+3/10^100)*H threshold :=
+  Counts.strict_pairs (N := threshold) le_rfl tower_facts.1
+
+theorem price_at_threshold50 :
+    2.385 * H threshold ≤ Selberg.price threshold (Level.cap threshold) :=
+  Obstruction.price_floor (N := threshold) le_rfl tower_facts.1 (Level.pos le_rfl) le_rfl
+
+#print axioms strict_at_threshold50
+#print strict_at_threshold50
+#print axioms price_at_threshold50
+#print price_at_threshold50
 end Article169

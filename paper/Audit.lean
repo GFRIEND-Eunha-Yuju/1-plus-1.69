@@ -137,10 +137,95 @@ set_option maxHeartbeats 0
 #print Article169.angular49
 #print Article169.Level.cap
 
+#check Article169.Layer.prime_moments
+#check Article169.Layer.local_bounds
+#check Article169.Centered.moments
+#check Article169.Obstruction.truncated
+#check Article169.Obstruction.price_floor
+#check Article169.Obstruction.gap
+#check Article169.Obstruction.compensation
+#check Article169.Obstruction.necessary
+#check Article169.M68.total_upper
+#check Article169.M68.variation
+#check Article169.M70.early_lower
+#check Article169.M70.pooled_of_adverse
+#check Article169.Counts.score_lower
+#check Article169.Counts.survivors
+#check Article169.Counts.strict_pairs
+#check Article169.Counts.excluded
+#check Article169.Shared.joint
+#check Article169.Shared.angle
+#check Article169.Removed.remainder_bound
+#check Article169.R57.sumAP_cut
+#check Article169.R59.firstLoss_kept
+#check Article169.R59.remainder_first
+#check Article169.R59.accuracy
+#check Article169.R60.adjusted_margin
+#check Article169.finite50
+#check Article169.from49
+#check Article169.count50_sharp
+#check Article169.count50
+#check Article169.exponent50
+#check Article169.M70.entry_split
+#check Article169.M70.level_bound
+#check Article169.M67.units_lower
+#check Article169.M69.total_le_live
+#check Article169.R57.pool_split
+#check Article169.R58.of_pooled
+#check Article169.Removed.from_score
+#check Article169.Shared.union_le
+#check Article169.R60.count_sharp
+#print Article169.Analytic50
+#print Article169.Cut.keep
+#print Article169.Cut.dead
+#print Article169.Cut.remainder
+#print Article169.R58.RemainderPooled
+#print Article169.M50.Q
+#print Article169.M50.S
+#print Article169.M68.limit
+
 run_cmd liftCoreM do
   let env ← getEnv
   let mut visited : NameSet := {}
-  let mut todo := [``Article169.Net.main_bound,
+  let mut todo := [``Article169.Layer.prime_moments,
+    ``Article169.Layer.local_bounds,
+    ``Article169.Centered.moments,
+    ``Article169.Obstruction.truncated,
+    ``Article169.Obstruction.price_floor,
+    ``Article169.Obstruction.gap,
+    ``Article169.Obstruction.compensation,
+    ``Article169.Obstruction.necessary,
+    ``Article169.M68.total_upper,
+    ``Article169.M68.variation,
+    ``Article169.M70.early_lower,
+    ``Article169.M70.pooled_of_adverse,
+    ``Article169.Counts.score_lower,
+    ``Article169.Counts.survivors,
+    ``Article169.Counts.strict_pairs,
+    ``Article169.Counts.excluded,
+    ``Article169.Shared.joint,
+    ``Article169.Shared.angle,
+    ``Article169.Removed.remainder_bound,
+    ``Article169.R57.sumAP_cut,
+    ``Article169.R59.firstLoss_kept,
+    ``Article169.R59.remainder_first,
+    ``Article169.R59.accuracy,
+    ``Article169.R60.adjusted_margin,
+    ``Article169.finite50,
+    ``Article169.from49,
+    ``Article169.count50_sharp,
+    ``Article169.count50,
+    ``Article169.exponent50,
+    ``Article169.M70.entry_split,
+    ``Article169.M70.level_bound,
+    ``Article169.M67.units_lower,
+    ``Article169.M69.total_le_live,
+    ``Article169.R57.pool_split,
+    ``Article169.R58.of_pooled,
+    ``Article169.Removed.from_score,
+    ``Article169.Shared.union_le,
+    ``Article169.R60.count_sharp,
+    ``Article169.Net.main_bound,
     ``Article169.Net.pooled_of_deficit,
     ``Article169.Window.comparison,
     ``Article169.Transfer.exact_interval,
@@ -249,7 +334,37 @@ run_cmd liftCoreM do
       if v.hasSorry then throwError "placeholder at {n}"
       for child in v.getUsedConstants do
         unless visited.contains child do todo := child :: todo
-  for n in [``Article169.Z03.pred_lower,
+  for n in [``Article169.M51.M_insert,
+    ``Article169.M52.raw_four,
+    ``Article169.M53.M_zero,
+    ``Article169.M54.sum_Q_le,
+    ``Article169.M55.G_le,
+    ``Article169.M56.factor_bound,
+    ``Article169.M57.A_bound,
+    ``Article169.M58.price_lower,
+    ``Article169.M59.F_bounds,
+    ``Article169.M60.layer_integral,
+    ``Article169.M61.weighted_integral_bound,
+    ``Article169.M62.F_eq_sum,
+    ``Article169.M63.divisor_bound,
+    ``Article169.M64.sum_t_div_sq_le,
+    ``Article169.M65.bounds,
+    ``Article169.M66.C_lower,
+    ``Article169.R51.log_z,
+    ``Article169.R52.density_bound_div,
+    ``Article169.R53.scalar,
+    ``Article169.R54.base_upper,
+    ``Article169.R55.live_subset,
+    ``Article169.R56.highB_le,
+    ``Article169.R57.pool_split,
+    ``Article169.R58.highB_le,
+    ``Article169.R59.firstLoss_kept,
+    ``Article169.R60.adjusted_margin,
+    ``Article169.M67.pooled_lower,
+    ``Article169.M68.product_lower,
+    ``Article169.M69.total_le_live,
+    ``Article169.M70.early_lower,
+    ``Article169.Z03.pred_lower,
     ``Article169.Z12.pool_lower,
     ``Article169.Window.weighted,
     ``Article169.K06.test_le,

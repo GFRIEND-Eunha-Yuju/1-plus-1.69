@@ -71,16 +71,25 @@ if __name__=='__main__':
     check_files()
     check_records()
     for n in ['clean1','clean3']:
-        require('STATS 217 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
+        require('STATS 256 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
         require(line in (ROOT / 'paper/verification' / (n+'.txt')).read_text(),n)
     paper=ROOT/'paper'
     sources=pins('paper/verification/sources.sha256')
-    require(len(sources)==217 and {p for _,p in sources} ==
+    require(len(sources)==256 and {p for _,p in sources} ==
             {Path("Article169.lean")} | {p.relative_to(paper) for p in (paper/'Article169').glob('*.lean')},
             'sieve source list')
     for digest,p in sources:
         require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    modules={str(p).removesuffix('.lean').replace('/', '.') for _,p in sources}
+    for n in ('clean1','clean3'):
+        log=(paper/'verification'/(n+'.txt')).read_text().splitlines()
+        passed=re.findall(r'Article169(?:[.][a-zA-Z0-9]+?)?(?=PASS|Article169|[ \t\n]|$)',"\n".join(log))
+        require(sum(line.count('PASS') for line in log)==len(modules), n+' pass count')
+        require(len(passed)==len(modules) and set(passed)==modules,n+' module coverage')
+    objects=pins('paper/verification/objects50.sha256')
+    require(len(objects)==256 and {p.with_suffix('.lean') for _,p in objects}==
+            {p for _,p in sources},'object manifest')
     audit=(paper/'verification/Audit.txt').read_text()
     names=['Joint.finite_joint','Joint.Pooled','Joint.Groups','Pricing.Upper','Joint46','joint_count','joint_exponent']
     require(all('Article169.'+name in audit for name in names),'sieve audit')
@@ -99,8 +108,14 @@ if __name__=='__main__':
     require(all('Article169.'+name in audit for name in
                 ['Analytic49', 'Net.score', 'Late.estimate', 'angular49', 'finite49',
                  'Net.accuracy', 'Level.upper', 'Barrier.price_floor']), 'net audit')
-    require('PASS Article169 dependency traversal 51022' in audit,'closure size')
+    require('PASS Article169 dependency traversal 51525' in audit,'closure size')
     require('sorryAx' not in audit,'audit axioms')
+    for name in ['count50', 'count50_sharp', 'exponent50']:
+        require('Article169.' + name + ' (h : Article169.Analytic50)' in audit, name)
+    require(all('Article169.'+name in audit for name in
+                ['Analytic50', 'R58.RemainderPooled', 'Cut.remainder', 'finite50',
+                 'R59.remainder_first', 'Obstruction.compensation', 'Shared.joint']),
+            'high sector audit')
     records=(paper/'verification/Article169.txt').read_text()
     require('sorryAx' not in records and 'Article169.joint_exponent' in records,'root axioms')
     for name in ['Moment.sharp_density','Moment.main_bound','Moment.criterion',
@@ -111,7 +126,15 @@ if __name__=='__main__':
                  'Net.main_bound','Window.comparison','Early.total_upper','Early.variation',
                  'Late.approximation','Net.accuracy','Net.pooled','Net.signed_accuracy',
                  'Barrier.price_floor','Level.no_small_plan','Level.better','Level.upper',
-                 'angular49_eq','finite49','from48','count49','exponent49']:
+                 'angular49_eq','finite49','from48','count49','exponent49',
+                 'Layer.prime_moments','Layer.local_bounds','Centered.moments','Obstruction.truncated',
+                 'Obstruction.price_floor','Obstruction.gap','Obstruction.compensation','Obstruction.necessary',
+                 'M68.total_upper','M68.variation','M70.early_lower','M70.pooled_of_adverse',
+                 'Counts.score_lower','Counts.survivors','Counts.strict_pairs','Counts.excluded',
+                 'Shared.joint','Shared.angle','Removed.remainder_bound','R57.sumAP_cut',
+                 'R59.firstLoss_kept','R59.remainder_first','R59.accuracy','R60.adjusted_margin',
+                 'finite50','from49','count50_sharp','count50',
+                 'exponent50']:
         require("'Article169."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in records,name)
     endpoint=(paper/'verification/Endpoint.txt').read_text()
     require("Article169.principal_at_threshold" in endpoint and
@@ -119,6 +142,8 @@ if __name__=='__main__':
             'Dilate.main_bound le_rfl tower_facts.left' in endpoint and
             'Net.main_bound le_rfl tower_facts.left' in endpoint and
             'Early.total_upper le_rfl tower_facts.left' in endpoint and
+            'Counts.strict_pairs le_rfl tower_facts.left' in endpoint and
+            'Obstruction.price_floor le_rfl tower_facts.left' in endpoint and
             'sorryAx' not in endpoint,'principal term endpoint')
     expected=(paper/'rows.tsv').read_text().splitlines()[1:]
     require(len(expected)==191 and sum(x.endswith('NONNEGATIVE') for x in expected)==1,'row sheet')

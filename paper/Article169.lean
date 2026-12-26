@@ -1,3 +1,6 @@
+import Article169.M70
+import Article169.Obstruction
+import Article169.Shared
 import Article169.J01
 import Article169.Net
 import Article169.Z04
@@ -303,5 +306,70 @@ theorem exponent49 (h : Analytic49) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ 
 #print axioms from48
 #print axioms count49
 #print axioms exponent49
+
+/-- After exact removal of the high sector no separately priced
+off-diagonal count occurs in the finite lower bound. -/
+theorem finite50 {N : ℕ} (hn : threshold ≤ N) :
+    Cut.remainder N / 18 - angular49 N / 18 - H N / 10^99 < (D b170 N:ℝ) := by
+  rw [angular49_eq]
+  exact Removed.finite hn
+
+/-- Both bounds still require proof. The first includes the exclusion
+of the high sector and must be estimated on that restricted pool. -/
+def Analytic50 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea : ℝ,
+    R58.RemainderPooled N er ∧ angular49 N ≤ (P+A+18*ea)*H N ∧
+    er + ea + 1/10^99 ≤ 1/25000
+
+theorem from49 (h : Analytic49) : Analytic50 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,hf⟩ := h N he hn
+  exact ⟨er+eb+1/10^99,ea,Removed.from_score hn he hr hb,ha,by linarith only [hf]⟩
+
+theorem count50_sharp (h : Analytic50) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    (3439258746544:ℝ)/10^18 * H N < (D b170 N:ℝ) := by
+  obtain ⟨er,ea,hr,ha,hf⟩ := h N he hn
+  rw [angular49_eq] at ha
+  exact Removed.count hn hr ha hf
+
+theorem count50 (h : Analytic50) : Statement312 := by
+  intro N he hn
+  exact lt_trans (mul_lt_mul_of_pos_right (by norm_num)
+    (P13.hpos (above hn))) (count50_sharp h N he hn)
+
+theorem exponent50 (h : Analytic50) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (count50 h) N he hn
+
+#print axioms Layer.prime_moments
+#print axioms Layer.local_bounds
+#print axioms Centered.moments
+#print axioms Obstruction.truncated
+#print axioms Obstruction.price_floor
+#print axioms Obstruction.gap
+#print axioms Obstruction.compensation
+#print axioms Obstruction.necessary
+#print axioms M68.total_upper
+#print axioms M68.variation
+#print axioms M70.early_lower
+#print axioms M70.pooled_of_adverse
+#print axioms Counts.score_lower
+#print axioms Counts.survivors
+#print axioms Counts.strict_pairs
+#print axioms Counts.excluded
+#print axioms Shared.joint
+#print axioms Shared.angle
+#print axioms Removed.remainder_bound
+#print axioms R57.sumAP_cut
+#print axioms R59.firstLoss_kept
+#print axioms R59.remainder_first
+#print axioms R59.accuracy
+#print axioms R60.adjusted_margin
+#print axioms finite50
+#print axioms from49
+#print axioms count50_sharp
+#print axioms count50
+#print axioms exponent50
 
 end Article169
