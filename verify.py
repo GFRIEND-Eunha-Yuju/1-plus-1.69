@@ -219,8 +219,39 @@ if __name__=='__main__':
     print('Checked the signed sieve source set and its 48 recorded declarations.')
 
 
+    route54=pins('paper/verification/rows54.sha256')
+    expected54={p.relative_to(paper) for p in (paper/'Route54').glob('*.lean')} | {Path('Check54.lean')}
+    require(len(route54)==48 and {p for _,p in route54}==expected54,'combined module set')
+    for digest,p in route54:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    obj=pins('paper/verification/objects54.sha256')
+    require(len(obj)==48 and {p.with_suffix('.lean') for _,p in obj}==expected54,'combined objects')
+    prog=(paper/'verification/rows54.txt').read_text().splitlines()
+    require(prog[-1]=='PASS 48 modules' and len(prog)==49 and
+            set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in expected54},'rows54')
+    rec54=(paper/'verification/Check54.txt').read_text()
+    decl54=re.findall(r'^#print axioms (\S+)$',(paper/'Check54.lean').read_text(),re.M)
+    require(len(decl54)==len(set(decl54))==358 and not re.search(r'sorryAx|error:|warning:',rec54),'54 declarations')
+    records=[l for l in rec54.splitlines() if l.startswith("'Article169.") and 'axioms' in l]
+    require(len(records)==len(decl54),'54 axiom records')
+    allowed=[' does not depend on any axioms',' depends on axioms: [propext]',
+             ' depends on axioms: [propext, Quot.sound]',
+             ' depends on axioms: [propext, Classical.choice, Quot.sound]']
+    for name in decl54:
+        require(any("'"+name+"'"+suffix in records for suffix in allowed),name)
+    for phrase in ('Four54.article','Four54.eventual_count','Four54.roots','185.07293','90.72695','10.50845431',
+                   'Joint.Pooled N 125.8','Ux16.obstruction','Net54.removed','Ux17.uniform_sign'):
+        require(phrase in rec54,phrase)
+    probes54=json.loads((paper/'verification/Nero54.json').read_text())
+    require(len(probes54)==4 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl54
+             for v in probes54.values()),'Nero 54')
+    require(subprocess.check_output([sys.executable,'-B',str(paper/'tools/balance54.py')])==
+            (paper/'balance54.tsv').read_bytes(),'187-row comparison')
+    print('Checked the retained four terms, the 187-row comparison and 358 recorded declarations.')
+
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')
