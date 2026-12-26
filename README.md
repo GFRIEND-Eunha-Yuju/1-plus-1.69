@@ -14,7 +14,9 @@ $$
 
 [单独的 Mathlib 项目](paper/README.md) 对照 Zenodo 24739367 现有 336 个 Lean 模块，覆盖计数拆分、显式幂塔、190 行总和、1,904 格覆盖和从筛估计到主结论的推导。**无条件定理仍未闭合。** [原文路线的剩余输入](paper/OPEN.md) 和下文的七项文献输入加 GRH 分开核验。
 
-[最新验证](paper/THIN.md) 已证明统一截断模型的正下界。另在[可选模块](paper/External51.lean)中，无条件的 Bombieri–Vinogradov 定理给出充分大时的分布误差界。变截断后的净余量以及原文阈值上的分布误差仍需证明。[count51 和 exponent51](paper/Article169.lean#L431) 保留 Analytic51 参数。
+[新增的 0.4999 分布估计](paper/WIDER.md) 对充分大的偶数无条件成立。只求一个表示时仍需证明 Surplus，原文的计数界还需要更强的 Margin。
+
+[统一截断证明](paper/THIN.md) 已证明统一截断模型的正下界。另在[可选模块](paper/External51.lean)中，无条件的 Bombieri–Vinogradov 定理给出充分大时的分布误差界。变截断后的净余量以及原文阈值上的分布误差仍需证明。[count51 和 exponent51](paper/Article169.lean#L431) 保留 Analytic51 参数。
 
 [逐偶数筛和预算](paper/SIEVE.md) 给出合并全部行权后的无条件有限下界。它可能为负。要得到原文计数常数，还需对每个达到阈值的偶数证明合并筛下界、角域上界和严格排除对上界。可在 [逐行清单](paper/rows.tsv) 查看另一方案中每行的精确目标。
 

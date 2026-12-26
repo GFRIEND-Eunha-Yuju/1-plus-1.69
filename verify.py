@@ -149,8 +149,14 @@ if __name__=='__main__':
                  'count_of_margin','exponent_of_margin'):
         require("'Article169.External51."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in ext,name)
     require(ext.count('(hm : Margin)')==2 and 'sorryAx' not in ext,'external assumptions')
+    wider=(paper/'verification/Wider51.txt').read_text()
+    for name in ('surplus_of_margin','exponent_of_surplus','eventual','all_coefficients',
+                 'score_error','comparison','net_bound','count_of_margin'):
+        require("'Article169.Wider51."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in wider,name)
+    require('exponent_of_surplus (hs : Surplus)' in wider and
+            'count_of_margin (hm : Margin)' in wider and 'sorryAx' not in wider,'wider conditions')
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+[Path('External51.lean')]
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+[Path('External51.lean'),Path('Wider51.lean')]
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')

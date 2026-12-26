@@ -1,4 +1,4 @@
-"""Build the recorded external BV dependency from source and check External51.
+"""Build the recorded external BV dependency from source and check both BV applications.
 
 From paper/ after lake build Article169:
     lake env python3 tools/external51.py /path/to/sx349 /new/workdir --jobs 4
@@ -69,11 +69,12 @@ with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             n = job.result()
             graph.done(n)
             print("PASS",n,flush=True)
-cmd = [lean,"-j2","-DautoImplicit=false","-DrelaxedAutoImplicit=false","--tstack=1048576",
-       str(root/"External51.lean")]
-r = subprocess.run(cmd,env=env,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-(work/"External51.log").write_text(r.stdout)
-if r.returncode or r.stdout != (root/"verification/External51.txt").read_text():
-    raise SystemExit("Check declarations and diagnostics in " + str(work/"External51.log"))
-print("PASS 114 dependency modules and External51")
-
+for name in ('External51','Wider51'):
+    cmd = [lean,"-j2","-DautoImplicit=false","-DrelaxedAutoImplicit=false","--tstack=1048576",
+           str(root/(name+".lean"))]
+    r = subprocess.run(cmd,env=env,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    (work/(name+".log")).write_text(r.stdout)
+    if r.returncode or r.stdout != (root/("verification/"+name+".txt")).read_text():
+        raise SystemExit("Check declarations and diagnostics in " + str(work/(name+".log")))
+    print("PASS",name)
+print("PASS 114 dependency modules and both BV applications")

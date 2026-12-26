@@ -1,0 +1,37 @@
+Article169.Wider51.eventual : ∀ᶠ (N : ℕ) in atTop, BVSlice N
+Article169.Wider51.all_coefficients :
+  ∀ᶠ (N : ℕ) in atTop,
+    ∀ (c : ℕ → ℝ),
+      (∀ q ∈ Icc 1 (capN N), |c q| ≤ 54 * tau q ^ 3) →
+        |∑ q ∈ Icc 1 (capN N), c q * (logAP N q - density N q)| ≤ (1 / 10 ^ 140 + 1 / 10 ^ 150) * H N
+Article169.Wider51.score_error :
+  ∀ᶠ (N : ℕ) in atTop,
+    ∀ (D : ℕ) (d : ℕ → ℕ) (w : Weights) (v : ℕ → Weights),
+      F12.level (Cut.low N) D ≤ capN N →
+        (∀ q ∈ latePrimes N, q * d q ^ 2 ≤ capN N) →
+          (∀ s ∈ Y15.family (Cut.low N) D, |w s| ≤ 1) →
+            (∀ q ∈ latePrimes N, ∀ s ∈ Y15.family (Cut.low N) (d q), |v q s| ≤ 1) →
+              |score N D w d v - (earlyForm N D w (density N) - lateForm N d v (density N))| ≤
+                (1 / 10 ^ 140 + 1 / 10 ^ 150) * H N
+Article169.Wider51.comparison :
+  ∀ᶠ (N : ℕ) in atTop, Even N → |actual N - mainTerm N| ≤ (1 / 10 ^ 140 + 1 / 10 ^ 150) * H N
+Article169.Wider51.net_bound :
+  ∀ᶠ (N : ℕ) in atTop, Even N → net N - Assembly51.tolerance N ≤ log ↑N * (18 * ↑(Article169.D b170 N))
+def Article169.Wider51.Margin : Prop :=
+∀ᶠ (N : ℕ) in atTop, Even N → log ↑N * (target51 * H N) + Assembly51.tolerance N ≤ net N
+Article169.Wider51.count_of_margin (hm : Margin) :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 3439258746544 / 10 ^ 18 * H N < ↑(Article169.D b170 N)
+def Article169.Wider51.Surplus : Prop :=
+∀ᶠ (N : ℕ) in atTop, Even N → Assembly51.tolerance N < net N
+Article169.Wider51.surplus_of_margin (hm : Margin) : Surplus
+Article169.Wider51.exponent_of_surplus (hs : Surplus) :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N → ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+'Article169.Wider51.surplus_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.exponent_of_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.all_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.score_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.net_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Wider51.count_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
