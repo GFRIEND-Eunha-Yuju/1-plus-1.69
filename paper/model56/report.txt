@@ -1,0 +1,4 @@
+K [12.902338932367, 12.902338932368]
+budget  support 154  minimum probability > 4624/10^9  score/H [79.9464244122, 79.9464244123]
+restricted  support 154  minimum probability > 778/10^9  score/H [79.9508581771, 79.9508581772]
+PASS  dual checks on 44542 and 24013 words  both model optima < 80 H

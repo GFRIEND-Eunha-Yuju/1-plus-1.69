@@ -278,8 +278,39 @@ if __name__=='__main__':
              for v in probes55.values()),'Nero 55')
     print('Checked the full signed lower bound and 330 recorded declarations.')
 
+    route56=pins('paper/verification/rows56.sha256')
+    expected56={p.relative_to(paper) for p in (paper/'Route56').glob('*.lean')} | {Path('Check56.lean')}
+    require(len(route56)==32 and {p for _,p in route56}==expected56,'combined module set')
+    for digest,p in route56:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    obj=pins('paper/verification/objects56.sha256')
+    require(len(obj)==32 and {p.with_suffix('.lean') for _,p in obj}==expected56,'combined objects')
+    prog=(paper/'verification/rows56.txt').read_text().splitlines()
+    require(prog[-1]=='PASS 32 modules' and len(prog)==33 and
+            set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in expected56},'rows56')
+    rec56=(paper/'verification/Check56.txt').read_text()
+    decl56=re.findall(r'^#print axioms (\S+)$',(paper/'Check56.lean').read_text(),re.M)
+    require(len(decl56)==len(set(decl56))==220 and not re.search(r'sorryAx|error:|warning:',rec56),'56 declarations')
+    records=[l for l in rec56.splitlines() if l.startswith("'Article169.") and 'axioms' in l]
+    require(len(records)==len(decl56),'56 axiom records')
+    allowed=[' does not depend on any axioms',' depends on axioms: [propext]',
+             ' depends on axioms: [propext, Quot.sound]',
+             ' depends on axioms: [propext, Classical.choice, Quot.sound]']
+    for name in decl56:
+        require(any("'"+name+"'"+suffix in records for suffix in allowed),name)
+    for phrase in ('Balance56.eventual','Balance56.article','Balance56.eventual_count','BE16.difference','48.91130681',
+                   'Joint.Pooled N 2.524172','48.9112449','8.002621','206.301666267234','1040.58147434'):
+        require(phrase in rec56,phrase)
+    probes56=json.loads((paper/'verification/Nero56.json').read_text())
+    require(len(probes56)==4 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl56
+             for v in probes56.values()),'Nero 56')
+    model=paper/'model56'
+    require(subprocess.check_output([sys.executable,'-B',str(model/'verify.py'),str(paper/'rows.tsv')])==
+            (model/'report.txt').read_bytes(),'finite moment witnesses')
+    print('Checked 220 recorded declarations and recomputed the two finite moment certificates.')
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)+sorted(expected55)
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)+sorted(expected55)+sorted(expected56)
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')
