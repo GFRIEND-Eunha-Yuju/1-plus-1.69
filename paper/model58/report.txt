@@ -1,0 +1,12 @@
+zero minimum cross sum [0.4131096287, 0.4131096288]
+zero support 188 score/H [94.2774230604, 94.2774230605]
+tail150 minimum cross sum [0.4129999999, 0.4130000000]
+tail150 support 231 score/H [94.2710585616, 94.2710585617]
+tail175 minimum cross sum [0.4131096287, 0.4131096288]
+tail175 support 214 score/H [93.8734965127, 93.8734965128]
+tail200 minimum cross sum [0.4129985300, 0.4129985301]
+tail200 support 206 score/H [93.6890693802, 93.6890693803]
+complete21 support 209 score/H [94.4034562449, 94.4034562450]
+complete22 support 210 score/H [94.4567047078, 94.4567047079]
+complete41 support 229 score/H [95.2421828881, 95.2421828882]
+PASS  simultaneous partial-support obstructions and full-row comparisons

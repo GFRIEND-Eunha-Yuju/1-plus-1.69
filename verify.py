@@ -341,8 +341,40 @@ if __name__=='__main__':
             (model/'report.txt').read_bytes(),'finite moment witnesses')
     print('Checked 335 recorded declarations and recomputed the ten third-order model certificates.')
 
+    route58=pins('paper/verification/rows58.sha256')
+    expected58={p.relative_to(paper) for p in (paper/'Route58').glob('*.lean')} | {Path('Check58.lean')}
+    require(len(route58)==25 and {p for _,p in route58}==expected58,'combined module set')
+    for digest,p in route58:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    obj=pins('paper/verification/objects58.sha256')
+    require(len(obj)==25 and {p.with_suffix('.lean') for _,p in obj}==expected58,'combined objects')
+    prog=(paper/'verification/rows58.txt').read_text().splitlines()
+    require(prog[-1]=='PASS 25 modules' and len(prog)==26 and
+            set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in expected58},'rows58')
+    rec58=(paper/'verification/Check58.txt').read_text()
+    decl58=re.findall(r'^#print axioms (\S+)$',(paper/'Check58.lean').read_text(),re.M)
+    require(len(decl58)==len(set(decl58))==154 and not re.search(r'sorryAx|error:|warning:',rec58),'58 declarations')
+    records=[l for l in rec58.splitlines() if l.startswith("'Article169.") and 'axioms' in l]
+    require(len(records)==len(decl58),'58 axiom records')
+    allowed=[' does not depend on any axioms',' depends on axioms: [propext]',
+             ' depends on axioms: [propext, Quot.sound]',
+             ' depends on axioms: [propext, Classical.choice, Quot.sound]']
+    for name in decl58:
+        require(any("'"+name+"'"+suffix in records for suffix in allowed),name)
+    for phrase in ('Pool58.eventual','Single58.article','Boost58.eventual','Boost58.article','Boost58.eventual_count',
+                   '49.95247574361','Joint.Pooled N 2.466329085','49.95241383696','2.2039959345',
+                   '0.151625483853','0.15162451054','0.19688719735','5.71652','197.534851019062','829.154612902'):
+        require(phrase in rec58,phrase)
+    probes58=json.loads((paper/'verification/Nero58.json').read_text())
+    require(len(probes58)==4 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl58
+             for v in probes58.values()),'Nero 58')
+    model=paper/'model58'
+    require(subprocess.check_output([sys.executable,'-B',str(model/'verify.py'),str(paper/'rows.tsv')])==
+            (model/'report.txt').read_bytes(),'finite moment witnesses')
+    print('Checked 154 recorded declarations and recomputed the seven crossing-triple model certificates.')
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)+sorted(expected55)+sorted(expected56)+sorted(expected57)
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]+sorted(expected53)+sorted(expected54)+sorted(expected55)+sorted(expected56)+sorted(expected57)+sorted(expected58)
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')
