@@ -4,3 +4,9 @@ Moment.main_bound le_rfl tower_facts.left
 'Article169.principal_at_threshold48' depends on axioms: [propext, Classical.choice, Quot.sound]
 theorem Article169.principal_at_threshold48 : 1884019 / 10000 * H threshold < Moment.principal threshold :=
 Dilate.main_bound le_rfl tower_facts.left
+'Article169.principal_at_threshold49' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.principal_at_threshold49 : 19188047 / 100000 * H threshold < Moment.principal threshold :=
+Net.main_bound le_rfl tower_facts.left
+'Article169.rough_at_threshold49' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.rough_at_threshold49 : Early.total threshold ≤ 64001 * H threshold :=
+Early.total_upper le_rfl tower_facts.left

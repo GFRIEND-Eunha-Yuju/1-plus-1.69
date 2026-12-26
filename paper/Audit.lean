@@ -88,10 +88,100 @@ set_option maxHeartbeats 0
 #print Article169.Five.total
 #print Article169.Selberg.price
 
+#check Article169.Net.main_bound
+#check Article169.Net.pooled_of_deficit
+#check Article169.Window.comparison
+#check Article169.Transfer.exact_interval
+#check Article169.Transfer.error
+#check Article169.Early.total_upper
+#check Article169.Early.variation
+#check Article169.Late.approximation
+#check Article169.Net.accuracy
+#check Article169.Net.pooled
+#check Article169.Net.signed_accuracy
+#check Article169.Net.split
+#check Article169.Barrier.price_floor
+#check Article169.Level.no_small_plan
+#check Article169.Level.better
+#check Article169.Level.upper
+#check Article169.Level.optimum
+#check Article169.J15.price_antitone
+#check Article169.J14.norm_bound
+#check Article169.angular49_eq
+#check Article169.finite49
+#check Article169.from48
+#check Article169.count49
+#check Article169.exponent49
+#check Article169.Z01.terms_bounds
+#check Article169.Z02.pooled
+#check Article169.Z04.logarithmic
+#check Article169.Z07.pooled_of_bv
+#check Article169.Z08.pooled
+#check Article169.Z10.pooled_of_blocks
+#check Article169.Z11.pooled_of_l1
+#check Article169.Z13.pooled_of_l1
+#check Article169.Z16.rank_four
+#check Article169.Z17.total_le_triples
+#check Article169.Z18.total_eq
+#check Article169.Z19.total_eq
+#check Article169.Z20.weightBins_card
+#check Article169.Z20.pooled_iff_sparse
+#check Article169.J01.odd_relative
+#check Article169.J19.total_eq_three
+#check Article169.K09.zero_counterexample
+#print Article169.Analytic49
+#print Article169.Net.score
+#print Article169.Late.estimate
+#print Article169.Early.delta
+#print Article169.Transfer.model
+#print Article169.angular49
+#print Article169.Level.cap
+
 run_cmd liftCoreM do
   let env ← getEnv
   let mut visited : NameSet := {}
-  let mut todo := [``Article169.Dilate.density,
+  let mut todo := [``Article169.Net.main_bound,
+    ``Article169.Net.pooled_of_deficit,
+    ``Article169.Window.comparison,
+    ``Article169.Transfer.exact_interval,
+    ``Article169.Transfer.error,
+    ``Article169.Early.total_upper,
+    ``Article169.Early.variation,
+    ``Article169.Late.approximation,
+    ``Article169.Net.accuracy,
+    ``Article169.Net.pooled,
+    ``Article169.Net.signed_accuracy,
+    ``Article169.Net.split,
+    ``Article169.Barrier.price_floor,
+    ``Article169.Level.no_small_plan,
+    ``Article169.Level.better,
+    ``Article169.Level.upper,
+    ``Article169.Level.optimum,
+    ``Article169.J15.price_antitone,
+    ``Article169.J14.norm_bound,
+    ``Article169.angular49_eq,
+    ``Article169.finite49,
+    ``Article169.from48,
+    ``Article169.count49,
+    ``Article169.exponent49,
+    ``Article169.Z01.terms_bounds,
+    ``Article169.Z02.pooled,
+    ``Article169.Z04.logarithmic,
+    ``Article169.Z07.pooled_of_bv,
+    ``Article169.Z08.pooled,
+    ``Article169.Z10.pooled_of_blocks,
+    ``Article169.Z11.pooled_of_l1,
+    ``Article169.Z13.pooled_of_l1,
+    ``Article169.Z16.rank_four,
+    ``Article169.Z17.total_le_triples,
+    ``Article169.Z18.total_eq,
+    ``Article169.Z19.total_eq,
+    ``Article169.Z20.weightBins_card,
+    ``Article169.Z20.pooled_iff_sparse,
+    ``Article169.J01.odd_relative,
+    ``Article169.J19.total_eq_three,
+    ``Article169.K09.zero_counterexample,
+    ``Article169.Dilate.density,
     ``Article169.Dilate.main_bound,
     ``Article169.Credit.suffix_lower,
     ``Article169.Credit.deficit_le,
@@ -159,7 +249,27 @@ run_cmd liftCoreM do
       if v.hasSorry then throwError "placeholder at {n}"
       for child in v.getUsedConstants do
         unless visited.contains child do todo := child :: todo
-  for n in [``Article169.X03.inj,
+  for n in [``Article169.Z03.pred_lower,
+    ``Article169.Z12.pool_lower,
+    ``Article169.Window.weighted,
+    ``Article169.K06.test_le,
+    ``Article169.K13.trunc,
+    ``Article169.K03.cn_sqrt,
+    ``Article169.K04.late_error,
+    ``Article169.K07.late_sum,
+    ``Article169.K08.prefix_eq,
+    ``Article169.K14.quarter_le,
+    ``Article169.K15.huge,
+    ``Article169.J06.price_le,
+    ``Article169.J05.upper,
+    ``Article169.Width.strip_mass,
+    ``Article169.Z09.cancel,
+    ``Article169.Z05.box_mass,
+    ``Article169.Z14.length_lower,
+    ``Article169.Z15.prime_interval,
+    ``Article169.Z16.total_split,
+    ``Article169.J19.fees_sub_bill,
+    ``Article169.X03.inj,
     ``Article169.X07.gain,
     ``Article169.V12.pool_lower,
     ``Article169.Pattern.freq_eq,

@@ -19,4 +19,16 @@ theorem principal_at_threshold48 :
 
 #print axioms principal_at_threshold48
 #print principal_at_threshold48
+theorem principal_at_threshold49 :
+    (19188047:ℝ)/100000 * H threshold < Moment.principal threshold :=
+  Net.main_bound (N := threshold) le_rfl tower_facts.1
+
+theorem rough_at_threshold49 :
+    Early.total threshold ≤ 64001 * H threshold :=
+  Early.total_upper (N := threshold) le_rfl tower_facts.1
+
+#print axioms principal_at_threshold49
+#print principal_at_threshold49
+#print axioms rough_at_threshold49
+#print rough_at_threshold49
 end Article169

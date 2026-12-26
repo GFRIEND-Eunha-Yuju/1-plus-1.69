@@ -1,3 +1,14 @@
+import Article169.J01
+import Article169.Net
+import Article169.Z04
+import Article169.Z07
+import Article169.Z08
+import Article169.Z10
+import Article169.Z11
+import Article169.Z13
+import Article169.Z16
+import Article169.Z17
+import Article169.Z18
 import Article169.Balance
 import Article169.V03
 import Article169.V04
@@ -232,5 +243,65 @@ theorem exponent48 (h : Analytic48) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ 
 #print axioms from47
 #print axioms count48
 #print axioms exponent48
+
+/-- The two-label-24 cases are evaluated separately. The bill is the
+actual capped payment on the three nonzero cumulative tariff prefixes. -/
+def angular49 (N : ℕ) :=
+  (∑ k ∈ Finset.Ico 3 8, Z16.remaining N k) + Z16.tripleMass N + Z19.bill N (J19.U N)
+
+theorem angular49_eq (N : ℕ) : angular49 N = Five.total N := by
+  rw [angular49,Z16.total_split,← J19.fees_sub_bill]
+  ring
+
+/-- The new unconditional finite estimate uses the enlarged level.
+The right hand side is not known to be positive. -/
+theorem finite49 {N : ℕ} (he : Even N) (hn : threshold ≤ N) :
+    (Net.score N - angular49 N)/18 -
+      Selberg.price N (Level.cap N) - 13 * H N / 10^100 < (D b170 N:ℝ) := by
+  rw [angular49_eq]
+  linarith only [Net.lower hn he, Level.upper hn he]
+
+/-- The logarithmic statistic has an effective two-sided error on the whole
+range. Angular charges use the same N. Strict pairs can be estimated by
+any valid method, without imposing an inefficient quadratic price. -/
+def Analytic49 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea eb : ℝ,
+    (R-18*er)*H N ≤ Net.score N ∧ angular49 N ≤ (P+A+18*ea)*H N ∧
+    Pricing.Upper N eb ∧ er + ea + eb + 2/10^99 ≤ 1/25000
+
+theorem from48 (h : Analytic48) : Analytic49 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,hf⟩ := h N he hn
+  exact ⟨er+1/10^107,ea,eb,Net.of_pooled hn he hr,by rwa [angular49_eq],hb,
+    by linarith only [hf]⟩
+
+theorem count49 (h : Analytic49) : Statement312 := by
+  intro N he hn
+  obtain ⟨er,ea,eb,hr,ha,hb,hf⟩ := h N he hn
+  rw [angular49_eq] at ha
+  exact Net.count hn he hr ha hb hf
+
+theorem exponent49 (h : Analytic49) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (count49 h) N he hn
+
+#print axioms Net.main_bound
+#print axioms Window.comparison
+#print axioms Early.total_upper
+#print axioms Early.variation
+#print axioms Late.approximation
+#print axioms Net.accuracy
+#print axioms Net.pooled
+#print axioms Net.signed_accuracy
+#print axioms Barrier.price_floor
+#print axioms Level.no_small_plan
+#print axioms Level.better
+#print axioms Level.upper
+#print axioms angular49_eq
+#print axioms finite49
+#print axioms from48
+#print axioms count49
+#print axioms exponent49
 
 end Article169

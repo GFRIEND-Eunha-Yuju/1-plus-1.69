@@ -71,12 +71,12 @@ if __name__=='__main__':
     check_files()
     check_records()
     for n in ['clean1','clean3']:
-        require('STATS 171 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
+        require('STATS 217 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
         require(line in (ROOT / 'paper/verification' / (n+'.txt')).read_text(),n)
     paper=ROOT/'paper'
     sources=pins('paper/verification/sources.sha256')
-    require(len(sources)==171 and {p for _,p in sources} ==
+    require(len(sources)==217 and {p for _,p in sources} ==
             {Path("Article169.lean")} | {p.relative_to(paper) for p in (paper/'Article169').glob('*.lean')},
             'sieve source list')
     for digest,p in sources:
@@ -94,18 +94,31 @@ if __name__=='__main__':
     require(all('Article169.'+name in audit for name in
                 ['Analytic48','Five.total','Credit.bound','Credit.envelope','Selberg.price']),
             'signed estimate audit')
+    for name in ['count49', 'exponent49']:
+        require('Article169.' + name + ' (h : Article169.Analytic49)' in audit, name)
+    require(all('Article169.'+name in audit for name in
+                ['Analytic49', 'Net.score', 'Late.estimate', 'angular49', 'finite49',
+                 'Net.accuracy', 'Level.upper', 'Barrier.price_floor']), 'net audit')
+    require('PASS Article169 dependency traversal 51022' in audit,'closure size')
+    require('sorryAx' not in audit,'audit axioms')
     records=(paper/'verification/Article169.txt').read_text()
     require('sorryAx' not in records and 'Article169.joint_exponent' in records,'root axioms')
     for name in ['Moment.sharp_density','Moment.main_bound','Moment.criterion',
                  'Top.rank11','Quadratic.upper','finite47','exact47','count47','exponent47',
                  'Dilate.density','Dilate.main_bound','Credit.suffix_lower','Credit.deficit_le',
                  'Credit.pooled','Five.vanish','Five.total_bound','Selberg.upper',
-                 'Balance.count_groups','finite48','sufficient48','from47','count48','exponent48']:
+                 'Balance.count_groups','finite48','sufficient48','from47','count48','exponent48',
+                 'Net.main_bound','Window.comparison','Early.total_upper','Early.variation',
+                 'Late.approximation','Net.accuracy','Net.pooled','Net.signed_accuracy',
+                 'Barrier.price_floor','Level.no_small_plan','Level.better','Level.upper',
+                 'angular49_eq','finite49','from48','count49','exponent49']:
         require("'Article169."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in records,name)
     endpoint=(paper/'verification/Endpoint.txt').read_text()
     require("Article169.principal_at_threshold" in endpoint and
             "Moment.main_bound le_rfl tower_facts.left" in endpoint and
             'Dilate.main_bound le_rfl tower_facts.left' in endpoint and
+            'Net.main_bound le_rfl tower_facts.left' in endpoint and
+            'Early.total_upper le_rfl tower_facts.left' in endpoint and
             'sorryAx' not in endpoint,'principal term endpoint')
     expected=(paper/'rows.tsv').read_text().splitlines()[1:]
     require(len(expected)==191 and sum(x.endswith('NONNEGATIVE') for x in expected)==1,'row sheet')
