@@ -1,0 +1,14 @@
+K [12.902338932367, 12.902338932368] triples 34 + 41 + 11
+safe_budget  support 188  score/H [96.3972263983, 96.3972263984]
+  uniform triple upper factor 1.579  guaranteed score/H > 9434932105 / 10^8
+caps_budget  support 187  score/H [93.7396166114, 93.7396166115]
+cross_budget  support 229  score/H [100.2912501856, 100.2912501857]
+all_budget  support 240  score/H [100.6522969660, 100.6522969661]
+all_budget_eq  support 241  score/H [100.6578414376, 100.6578414377]
+safe_restricted  support 188  score/H [96.4748063312, 96.4748063313]
+  uniform triple upper factor 1.579  guaranteed score/H > 9440337363 / 10^8
+caps_restricted  support 187  score/H [93.8272890303, 93.8272890304]
+cross_restricted  support 229  score/H [100.2923233569, 100.2923233570]
+all_restricted  support 240  score/H [100.6522969660, 100.6522969661]
+all_restricted_eq  support 241  score/H [100.6578414376, 100.6578414377]
+PASS  exact primal and dual certificates on both word domains
