@@ -2,7 +2,7 @@
 
 [原文与补充材料](https://zenodo.org/records/24739367)由 Zihao Guo、Nero Ziyu Li、Zhengwang Luo、Zihao Shen 和 Ziang Yan 提供。本目录给出可单独编译的 Lean 4 计数推导、有限证书与仍缺的解析估计。**没有证明无条件版定理 3.12 或 4.1。** 论文和补充材料用于定义目标、提取有理数和检查计算，不把待证明的解析结论登记为公理。
 
-[0.4999 分布与模型复核](WIDER.md) · [统一截断的正下界和变截断误差](THIN.md) · [高窗扣除与二次筛的限制](CUT.md) · [合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
+[最新估计与两项路线反证](BARRIER.md) · [0.4999 分布与模型复核](WIDER.md) · [统一截断的正下界和变截断误差](THIN.md) · [高窗扣除与二次筛的限制](CUT.md) · [合并筛和的双向误差](NET.md) · [前一版主项和净损失](MOMENT.md) · [有限筛与三组剩余估计](SIEVE.md) · [逐行目标](rows.tsv) · [最终声明](Article169.lean) · [原文命题与剩余输入](OPEN.md) · [公理与依赖审计](verification/Audit.txt) · [旧条件路线的证明源码](article73/Article73.lean)
 
 ## 结论与证据
 
@@ -10,8 +10,9 @@
 |---|---|
 |§1 计数|[定义](Article169/Basic.lean)、[素因子分拆](Article169/P01.lean)、[表示等价](Article169/P02.lean)。每个符合条件的素数 p 只计一次。|
 |主项与实际筛和|[Reserve51.common_lower](Article169/Reserve51.lean#L45) 给出统一截断时的主项下界。[Diagonal51.approximation](Article169/Diagonal51.lean) 对变截断保留有符号的素数分布误差。|
-|角域与排除对|[Assembly51.angle](Article169/Assembly51.lean) 将角域损失限制在三项换序和与显式误差内。[Concentration.pairs](Article169/Concentration.lean) 把严格排除对的上界降至 50.654 Hₙ。|
-|§3.12 现行入口|[finite51](Article169.lean#L382) 无条件，差值可为零。[from50](Article169.lean#L414) 从上版输入推出新版条件。[count51 与 exponent51](Article169.lean#L431) 保留该条件。可选的[充分大情形](THIN.md) 仍需净余量下界。|
+|角域与排除对|[Assembly51.angle](Article169/Assembly51.lean) 将角域损失限制在三项换序和与显式误差内。[Concentration.pairs](Article169/Concentration.lean) 给出排除对上界。[J18a](Route52/J18a.lean) 将非对角计数上界降至 12.571214 Hₙ。|
+|§3.12 有符号筛|[逐行四组方案](targets52.tsv) 与 [从三组输入到计数](Route52/Transfer52.lean) 已验证。[实际筛和下界](Route52/Checkpoint52.lean) 仍不足以证明正性。|
+|§3.12 清理后的入口|[finite51](Article169.lean#L382) 无条件，差值可为零。[from50](Article169.lean#L414) 从上版输入推出新版条件。[count51 与 exponent51](Article169.lean#L431) 保留该条件。可选的[充分大情形](THIN.md) 仍需净余量下界。|
 |逐偶数有限下界|[Joint.finite_joint](Article169/Joint.lean) 对任意自然数深度成立。对全部 191 个行权合并后，剔除例外的绝对误差至多 Hₙ/10¹⁰⁰。仍需证明解析估计，才能推出正的计数下界。|
 |§3.12 合并筛|[joint_count 和 joint_exponent](Article169.lean) 保留 Joint46 参数。逐行方案 Analytic46 已经推出 Joint46。|
 |§3.12 显式目标|[explicit_count](Article169.lean) 对每个偶数 N ≥ E₇(14000) 给出 D₀.₆₉₉₉₉₈(N) > (3439258/10¹²) Hₙ，参数为 HighEstimates。|

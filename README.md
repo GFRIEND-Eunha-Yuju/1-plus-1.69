@@ -14,7 +14,7 @@ $$
 
 [单独的 Mathlib 项目](paper/README.md) 对照 Zenodo 24739367 现有 336 个 Lean 模块，覆盖计数拆分、显式幂塔、190 行总和、1,904 格覆盖和从筛估计到主结论的推导。**无条件定理仍未闭合。** [原文路线的剩余输入](paper/OPEN.md) 和下文的七项文献输入加 GRH 分开核验。
 
-[新增的 0.4999 分布估计](paper/WIDER.md) 对充分大的偶数无条件成立。只求一个表示时仍需证明 Surplus，原文的计数界还需要更强的 Margin。
+**两套变截断方案的充分条件已被反驳。** [反例族与新估计](paper/BARRIER.md) 给出幂为 0.499 和 0.4999 时的反证。原文的 §3.12 仍然开放。另有[更新的逐行预算](paper/targets52.tsv)，七项价格改进已足够推出条件计数定理。所有方案都还缺解析估计。
 
 [统一截断证明](paper/THIN.md) 已证明统一截断模型的正下界。另在[可选模块](paper/External51.lean)中，无条件的 Bombieri–Vinogradov 定理给出充分大时的分布误差界。变截断后的净余量以及原文阈值上的分布误差仍需证明。[count51 和 exponent51](paper/Article169.lean#L431) 保留 Analytic51 参数。
 

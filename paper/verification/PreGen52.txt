@@ -1,0 +1,3 @@
+'Article169.PreGen52.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.PreGen52.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.PreGen52.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

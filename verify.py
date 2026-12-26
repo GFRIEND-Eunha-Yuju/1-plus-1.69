@@ -155,8 +155,46 @@ if __name__=='__main__':
         require("'Article169.Wider51."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in wider,name)
     require('exponent_of_surplus (hs : Surplus)' in wider and
             'count_of_margin (hm : Margin)' in wider and 'sorryAx' not in wider,'wider conditions')
+    route=pins('paper/verification/route52.sha256')
+    expected52={p.relative_to(paper) for p in (paper/'Route52').glob('*.lean')} | {
+        Path('Check52.lean'),Path('External51.lean'),Path('Wider51.lean')}
+    require(len(route)==62 and {p for _,p in route}==expected52,'route set')
+    for digest,p in route:
+        require(sha256((paper/p).read_bytes()).hexdigest()==digest,p)
+    linear=pins('paper/verification/linear52.sha256')
+    require(len(linear)==85 and all(p.parts[0]=='GoldbachBelowTwo' for _,p in linear),'linear sieve input set')
+    for nm,fs in [('objects52',expected52),('linearObjects52',{p for _,p in linear}|{Path('PreGen52.lean')})]:
+        obj=pins('paper/verification/'+nm+'.sha256')
+        require({p.with_suffix('.lean') for _,p in obj}==fs,nm)
+    for nm,fs in [('route52',expected52),('linear52',{p for _,p in linear}|{Path('PreGen52.lean')})]:
+        prog=(paper/('verification/'+nm+'.txt')).read_text().splitlines()
+        require(prog[-1]=='PASS '+str(len(fs))+' modules' and len(prog)==len(fs)+1 and
+                set(prog[:-1])=={'PASS '+str(p.with_suffix('')).replace('/','.') for p in fs},nm)
+    rec52=(paper/'verification/Check52.txt').read_text()
+    decl52=re.findall(r'^#print axioms (\S+)$',(paper/'Check52.lean').read_text(),re.M)
+    require(len(decl52)==len(set(decl52))==51 and 'sorryAx' not in rec52,'52 declarations')
+    for name in decl52:
+        require("'"+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in rec52,name)
+    for phrase in ('Barrier52.not_surplus : ¬Wider51.Surplus','Barrier52.not_margin : ¬Wider51.Margin',
+                   'J17a.not_margin : ¬External51.Margin','J17a.not_signed_margin :',
+                   'J17a.threshold_incompatible :','Joint.Pooled N 188.922148',
+                   'Pricing.Upper N 10.205094','Transfer52.seven_improved','Relax52.Bounds',
+                   'Checkpoint52.reduction','Mertens52.presieve'):
+        require(phrase in rec52,phrase)
+    pre=(paper/'verification/PreGen52.txt').read_text()
+    for name in ('condition','lower','upper'):
+        require("'Article169.PreGen52."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in pre,name)
+    probes52=json.loads((paper/'verification/Nero52.json').read_text())
+    require(len(probes52)==8 and all(v['audit']['join_passed'] and v['spec']['theorem'] in decl52
+             for v in probes52.values()),'Nero 52')
+    import subprocess, sys
+    require(subprocess.check_output([sys.executable,'-B',str(paper/'tools/book52.py')])==
+            (paper/'targets52.tsv').read_bytes(),'row budgets')
+    print('Checked the recorded route exclusions, signed budgets and presieve applications.')
+
+
     diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
-    hits=[(str(f),i,s) for f in [p for _,p in sources]+[Path('External51.lean'),Path('Wider51.lean')]
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+sorted(expected52)+[Path('PreGen52.lean')]
           for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
     require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
             'token scan including mathematical prose')

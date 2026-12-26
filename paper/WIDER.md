@@ -1,6 +1,6 @@
 # 把模数范围推到 $N^{0.4999}$
 
-**充分大时的分布估计已接通，表示定理仍有一个未证明的充分条件。** 这份补充将 [上一版](THIN.md) 的分布幂次从 0.499 改为 0.4999，并将早段支撑半径改为 $d_0=\lfloor N^{(0.4999-100/1149)/2}\rfloor$。晚段用 $Q=\lfloor N^{0.4999}\rfloor$ 和 $d_q=\lfloor\sqrt{\lfloor Q/q\rfloor}\rfloor$。所有对数均为自然对数。
+**充分大时的分布估计成立。下述两个净余量条件均已被[反驳](BARRIER.md)。** 这份补充将 [上一版](THIN.md) 的分布幂次从 0.499 改为 0.4999，并将早段支撑半径改为 $d_0=\lfloor N^{(0.4999-100/1149)/2}\rfloor$。晚段用 $Q=\lfloor N^{0.4999}\rfloor$ 和 $d_q=\lfloor\sqrt{\lfloor Q/q\rfloor}\rfloor$。所有对数均为自然对数。
 
 ## 在 Lean 中已经证明的内容
 
@@ -16,14 +16,14 @@ $$
 \text{net}-T\le18\,(\log N)D_{0.699998}(N).
 $$
 
-这里 $\text{net}=\text{mainTerm}+\text{rebate}-(\log N)\,\text{switched}$，$T$ 是 [Assembly51](Article169/Assembly51.lean) 的误差总额。[Lean 签名与公理](verification/Wider51.txt) 中有两项不同的剩余条件。
+这里 $\text{net}=\text{mainTerm}+\text{rebate}-(\log N)\,\text{switched}$，$T$ 是 [Assembly51](Article169/Assembly51.lean) 的误差总额。[Lean 签名与公理](verification/Wider51.txt) 中保留了当时提出的两项条件。
 
-|希望得到的结论|尚需证明的充分条件|
+|希望得到的结论|已反驳的充分条件|
 |---|---|
 |[exponent_of_surplus](Wider51.lean#L373) 的整数指数结论|对所有充分大的偶数证明 $\text{net}>T$|
 |[count_of_margin](Wider51.lean#L353) 的定量下界|对所有充分大的偶数证明 $\text{net}\ge T+(\log N)\,\text{target51}\,H_N$|
 
-没有证明这两个条件。上述分布估计也没有给出原文的显式起点。复核方式见 [THIN 的复现说明](THIN.md#核验与复现)，同一个外部重编译脚本会依次检查两个应用文件。
+[Barrier52.not_surplus 与 not_margin](Route52/Barrier52.lean) 证明两者均不成立，所列条件蕴含式无法给出表示或计数。上述分布估计也没有给出原文的显式起点。复核方式见 [THIN 的复现说明](THIN.md#核验与复现)，同一个外部重编译脚本会依次检查两个应用文件。
 
 ## 参数选择的连续模型
 
@@ -47,4 +47,4 @@ $$
 |0.499|$(0.499-z)/2$|[−0.022930, −0.022647]|[−0.022880, −0.022690]|
 |0.4999|$(0.4999-z)/2$|[0.013260, 0.013574]|[0.013320, 0.013510]|
 
-这解释了为何需要检查更大的分布范围。第三行的正值没有证明离散模型的正性，更不能单凭该值判断净余量是否足够。
+这解释了为何需要检查更大的分布范围。第三行只反映所列主项模型。扣除 switched 后，实际净余量在充分大的二的幂上严格低于门槛。

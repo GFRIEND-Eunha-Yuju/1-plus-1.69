@@ -1,12 +1,10 @@
 # 证明边界与下一步
 
-## 较宽模数范围
+## 定理 3.12 的有符号筛
 
-[Wider51](WIDER.md) 在 0.4999 的分布幂次下已经证明充分大时的误差估计。Surplus 与 Margin 均未证明。
+[最新结果与复核命令](BARRIER.md) 给出三组输入的实际进度。可选 [Transfer52.article](Route52/Transfer52.lean) 的七项改进方案，或用 [Relax52.article](Route52/Relax52.lean) 在不同容差之间选择。两种都还需要对每个达阈值的偶数证明相应的逐行下界、五个秩与十九个收费区间上界、严格非对角排除对上界。
 
-## 定理 3.12 的合并筛方案
-
-[现行方案](THIN.md) 的 [Analytic51](Article169.lean#L391) 要求清理后主和与角域扣分的差达到指定下界。对充分大的偶数，已接入无条件分布定理，仍需证明 [External51.Margin](External51.lean)。在原文明确阈值上使用 [explicit51](Article169.lean#L468)，还需要该区间内的分布估计。统一截断的正主项已证明，不能直接替代实际变截断的筛和。
+[清理后的解析条件](Article169.lean#L391) 本身仍然开放。采用 [0.499](THIN.md) 和 [0.4999](WIDER.md) 变截断并整项扣除 switched 的两种充分条件均已被反驳。请勿再把 External51.Margin、Wider51.Surplus 或 Wider51.Margin 作为待证输入。两种方案的充分大分布估计仍成立。
 
 [较早的合并方案](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
 

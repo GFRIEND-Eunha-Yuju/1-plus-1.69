@@ -1,0 +1,208 @@
+Article169.Radii52.poly_bound {N : ℕ} (he : Even N) (r D : ℕ) : Selberg.G N r D ≤ Radii52.poly D
+'Article169.Radii52.poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Radii52.convolution_bound {N : ℕ} (he : Even N) (r D : ℕ) : Selberg.G N r D ≤ Radii52.poly D
+'Article169.Radii52.convolution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.RowsFloor52.volume_lower {N : ℕ} (hn : threshold ≤ N) : 2.7368 ≤ RowsFloor52.volume N
+'Article169.RowsFloor52.volume_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Radii52.price_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) (d : ℕ → ℕ → ℕ) (hd : ∀ (r q : ℕ), 1 ≤ d r q)
+  (hu : ∀ r ∈ Thin.latePrimes N, ∀ q ∈ RowsFloor52.segment N r, ↑(d r q) ≤ ↑N ^ 0.225) :
+  118 * ↑N / log ↑N ^ 2 ≤ Radii52.price N d
+'Article169.Radii52.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Radii52.marked {N : ℕ} (hn : threshold ≤ N) (he : Even N) : 277 * ↑N / log ↑N ^ 2 ≤ Assembly51.triple1 N
+'Article169.Radii52.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.L08.G_two_pow {D : ℕ} (k : ℕ) (hD : Cut.low (2 ^ k) - 1 ≤ D) :
+  1 / 2 * log ↑(Cut.low (2 ^ k)) ≤ Z13.G (G19.support (2 ^ k) D)
+'Article169.L08.G_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.L12.coefficient_upper {N : ℕ} (hn : threshold ≤ N) : G19.coefficient N (Band.tariff N) < 4.069265925
+'Article169.L12.coefficient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.L18.damped_finite {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Assembly51.net N + L18.densitySaving N + L18.discrepancy N +
+          L18.lateSaving N (Separated.adaptive N) (Diagonal51.v N) +
+        L18.logSaving N -
+      log ↑N * ((2 / 10 ^ 100 + 37 / 10 ^ 150) * H N) ≤
+    log ↑N * (Thin.main N - Thin.cost N)
+'Article169.L18.damped_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pay52.mainTerm_add_rebate_le :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      Wider51.mainTerm N + Diagonal51.rebate N ≤
+        (G19.coefficient N (Band.tariff N) + 0.927) * Reserve51.unitMass N (Wider51.cutD N) +
+          (1 / 10 ^ 140 + 1 / 10 ^ 150) * H N
+'Article169.Pay52.mainTerm_add_rebate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.charge {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  277 * (↑N / log ↑N) ≤ log ↑N * Assembly51.switched N
+'Article169.Barrier52.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.paid :
+  ∀ᶠ (k : ℕ) in atTop,
+    Wider51.mainTerm (2 ^ k) + Diagonal51.rebate (2 ^ k) ≤
+      115 * (↑(2 ^ k) / log ↑(2 ^ k)) + Assembly51.tolerance (2 ^ k)
+'Article169.Barrier52.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.deficit :
+  ∀ᶠ (k : ℕ) in atTop, Wider51.net (2 ^ k) + 162 * (↑(2 ^ k) / log ↑(2 ^ k)) ≤ Assembly51.tolerance (2 ^ k)
+'Article169.Barrier52.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.negative : ∀ᶠ (k : ℕ) in atTop, Wider51.net (2 ^ k) < Assembly51.tolerance (2 ^ k)
+'Article169.Barrier52.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.not_surplus : ¬Wider51.Surplus
+'Article169.Barrier52.not_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Barrier52.not_margin : ¬Wider51.Margin
+'Article169.Barrier52.not_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Uniform52.obstruction :
+  ∀ᶠ (k : ℕ) in atTop,
+    ∀ (d : ℕ → ℕ → ℕ),
+      (∀ (r q : ℕ), 1 ≤ d r q) →
+        (∀ r ∈ Thin.latePrimes (2 ^ k), ∀ q ∈ RowsFloor52.segment (2 ^ k) r, ↑(d r q) ≤ ↑(2 ^ k) ^ 0.225) →
+          Wider51.mainTerm (2 ^ k) + Diagonal51.rebate (2 ^ k) - log ↑(2 ^ k) * Radii52.price (2 ^ k) d +
+              3 * (↑(2 ^ k) / log ↑(2 ^ k)) ≤
+            Assembly51.tolerance (2 ^ k)
+'Article169.Uniform52.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Book52.ledger (N : ℕ) :
+  Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N) =
+    12.6792453 * Book52.sift N Sift.ordinary + 5.3207547 * Book52.sift N Sift.shifted +
+      Book52.total (Book52.obs N) Book52.marked / 10 ^ 7
+'Article169.Book52.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J04a.pairs_buchstab {N i j : ℕ} (hij : i ≠ j) (w : ℕ → ℝ) {lo : ℝ} (hlo : lo ≤ Sift.ordinary)
+  (u : ℕ → ℕ → ℕ → ℝ)
+  (hu :
+    ∀ a ∈ J04a.bandPrimes N i, ∀ b ∈ J04a.bandPrimes N j, ∀ q ∈ V04.band N lo Sift.ordinary, u a b q ≤ V04.size N q) :
+  (∑ p ∈ Sift.pool N,
+      if Tables.rough N (N - p) then
+        ↑(List.count i (Tables.marks N (N - p))) * ↑(List.count j (Tables.marks N (N - p))) * w p
+      else 0) =
+    ∑ a ∈ J04a.bandPrimes N i,
+      ∑ b ∈ J04a.bandPrimes N j,
+        (V04.restricted N lo w (a * b) - ∑ q ∈ V04.band N lo Sift.ordinary, V04.restricted N (u a b q) w (a * b * q) +
+          ∑ q ∈ V04.band N lo Sift.ordinary,
+            ∑ ℓ ∈ V04.band N (u a b q) (V04.size N q), V04.restricted N (V04.size N ℓ) w (a * b * q * ℓ))
+'Article169.J04a.pairs_buchstab' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Pair52.buchstab {i j : ℕ} {r : Tables.Row} (N : ℕ) (hr : r ∈ Tables.rows) (hij : i ≤ j) (hj : j < 16)
+  (hk : r.key = [i, j]) {lo : ℝ} (hl : lo ≤ Sift.ordinary) (u : ℕ → ℕ → ℕ → ℝ)
+  (hu :
+    ∀ a ∈ J04a.bandPrimes N i,
+      ∀ b ∈ (J04a.bandPrimes N j).erase a, ∀ q ∈ V04.band N lo Sift.ordinary, u a b q ≤ V04.size N q) :
+  Pair52.multiplicity i j * Book52.obs N r =
+    ∑ a ∈ J04a.bandPrimes N i, ∑ b ∈ (J04a.bandPrimes N j).erase a, Pair52.price N lo u a b
+'Article169.Pair52.buchstab' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J07a.groups_iff (N : ℕ) (e : ℝ) :
+  Joint.Groups N e ↔
+    0 ≤ e * H N ∧
+      (∀ (i : ℕ), 3 ≤ i → i < 8 → Angle.reduced N (Pricing.charge N) i ≤ (Angle.p i + 16 / 25 * e) * H N) ∧
+        ∀ i < 19, ∑ q ∈ Angle.live N, Pricing.charge N i (N - q) ≤ (Angle.a i + 16 / 25 * e) * H N
+'Article169.J07a.groups_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J07a.credit_rank10 (N : ℕ) :
+  51.0418868 * ↑{q ∈ Angle.live N | (N - q).primeFactorsList.length = 10}.card ≤ J07a.credit N
+'Article169.J07a.credit_rank10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J11a.rough_eventually :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 9.74131903 * H N < Sift.sumAP N (Sift.small N Sift.ordinary) fun x => 1
+'Article169.J11a.rough_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J11a.raw_eventually :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 175.3437425 * H N < 18 * Sift.sumAP N (Sift.small N Sift.ordinary) fun x => 1
+'Article169.J11a.raw_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J14a.original_lower {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  max (-3347.13 * H N) (18 * ↑(V20.survivors N).card - 3481.596 * H N) ≤
+    Sift.sumAP N (Sift.small N Sift.ordinary) (Joint.combined N)
+'Article169.J14a.original_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J14a.pooled {N : ℕ} (hn : threshold ≤ N) (he : Even N) : Joint.Pooled N 191.2
+'Article169.J14a.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J15a.count_upper {N : ℕ} (hn : threshold ≤ N) (he : Even N) : ↑(OffDiagonal.count N) ≤ 12.68 * H N
+'Article169.J15a.count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J18a.count_upper {N : ℕ} (hn : threshold ≤ N) (he : Even N) : ↑(OffDiagonal.count N) ≤ 12.571214 * H N
+'Article169.J18a.count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J18a.upper {N : ℕ} (hn : threshold ≤ N) (he : Even N) : Pricing.Upper N 10.205094
+'Article169.J18a.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.deficit_two_pow :
+  ∀ᶠ (k : ℕ) in atTop, Assembly51.net (2 ^ k) + 163.51808 * (↑(2 ^ k) / log ↑(2 ^ k)) ≤ Assembly51.tolerance (2 ^ k)
+'Article169.J17a.deficit_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.not_margin : ¬External51.Margin
+'Article169.J17a.not_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.not_signed_margin :
+  ¬∀ᶠ (N : ℕ) in atTop,
+      Even N →
+        log ↑N * (target51 * H N) + (Assembly51.tolerance N - H N / 10 ^ 140) ≤ Assembly51.net N + Diagonal51.error N
+'Article169.J17a.not_signed_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.threshold_incompatible :
+  ¬(I19.BVSlice threshold ∧
+      log ↑threshold * (target51 * H threshold) + Assembly51.tolerance threshold ≤ Assembly51.net threshold)
+'Article169.J17a.threshold_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.uniform_obstruction :
+  ∀ᶠ (k : ℕ) in atTop,
+    ∀ (d : ℕ → ℕ → ℕ),
+      (∀ (r q : ℕ), 1 ≤ d r q) →
+        (∀ r ∈ Thin.latePrimes (2 ^ k), ∀ q ∈ RowsFloor52.segment (2 ^ k) r, ↑(d r q) ≤ ↑(2 ^ k) ^ 0.22888) →
+          Diagonal51.mainTerm (2 ^ k) + Diagonal51.rebate (2 ^ k) - log ↑(2 ^ k) * Radii52.price (2 ^ k) d +
+              216e-6 * (↑(2 ^ k) / log ↑(2 ^ k)) ≤
+            Assembly51.tolerance (2 ^ k)
+'Article169.J17a.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.J17a.actual_two_pow :
+  ∀ᶠ (k : ℕ) in atTop,
+    Diagonal51.actual (2 ^ k) + ∑ p ∈ Sift.pool (2 ^ k), log ↑p * G09.gap (2 ^ k) p -
+          log ↑(2 ^ k) * Assembly51.switched (2 ^ k) +
+        163.51807 * (↑(2 ^ k) / log ↑(2 ^ k)) <
+      0
+'Article169.J17a.actual_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Density52.comparison {P : Finset ℕ} (hp : ∀ p ∈ P, Nat.Prime p) {w z : ℝ} (hw : 4 ≤ w) (hz : w ≤ z) :
+  Density52.sectionV P w * (log w - 6.5) ≤ Density52.sectionV P z * log z
+'Article169.Density52.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Tower52.below : Article169.E 2 10000 < threshold
+'Article169.Tower52.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Mertens52.presieve {P : Finset ℕ} (hp : ∀ p ∈ P, Nat.Prime p) (w z : ℝ) (hw : 1 < w) (hz : w ≤ z) :
+  Q11.density ({p ∈ {p ∈ P | ¬p < Mertens52.start} | ↑p < w}) ≤
+    (1 + Mertens52.eps) * (log z / log w) * Q11.density ({p ∈ {p ∈ P | ¬p < Mertens52.start} | ↑p < z})
+'Article169.Mertens52.presieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Range52.grid_all_indices {i j : ℕ} {a d v r : ℝ} (h : (i, j) ∈ Range52.pairs) (ha : Range52.InBand i a)
+  (hd : Range52.InBand j d) (hv : v ≤ 87033e-6) (hr : r ≤ 3e-2) :
+  Range52.Ranges (Range52.marks a d v r) (Range52.rowFloor j) (Range52.rowLevel j) ∧
+    ∀ k ∈ Range52.indices,
+      Range52.B + ∑ i ∈ Finset.Ico 1 k \ Range52.I, Range52.marks a d v r i + 2 * Range52.marks a d v r k <
+        Range52.rowLevel j
+'Article169.Range52.grid_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Relax52.cert (s : Relax52.Strategy) : Book52.unitsAt (Relax52.units s) Book52.marked = Relax52.amount s
+'Article169.Relax52.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Relax52.budget (s : Relax52.Strategy) :
+  R - 18 * Relax52.feeR s ≤
+    12.6792453 * Relax52.main s + 5.3207547 * Relax52.next s +
+      ↑(Book52.unitsAt (Relax52.units s) Book52.marked) / Budget.den / 10 ^ 7
+'Article169.Relax52.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Relax52.count {N : ℕ} (s : Relax52.Strategy) (hn : threshold ≤ N) (hr : Relax52.Bounds s N)
+  (ha : Transfer52.Active N (5 / 10 ^ 6)) (hu : Pricing.Upper N (1 / 10 ^ 5)) :
+  Relax52.coef s * H N + (J07a.credit N + V17.saving N) / 18 < ↑(D b170 N)
+'Article169.Relax52.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Relax52.article (s : Relax52.Strategy)
+  (h :
+    ∀ (N : ℕ),
+      Even N → threshold ≤ N → Relax52.Bounds s N ∧ Transfer52.Active N (5 / 10 ^ 6) ∧ Pricing.Upper N (1 / 10 ^ 5)) :
+  Statement312
+'Article169.Relax52.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Seven52.seven {N : ℕ} (hn : threshold ≤ N) (h : Seven52.Input Seven52.Plan.seven N)
+  (ha : Joint.Groups N (1 / 10 ^ 5)) (hb : Pricing.Upper N (1 / 10 ^ 5)) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Seven52.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Seven52.waive {N : ℕ} (hn : threshold ≤ N) (h : Seven52.Input Seven52.Plan.waive N)
+  (ha : Joint.Groups N (3 / 10 ^ 7)) (hb : Pricing.Upper N (3 / 10 ^ 7)) : 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Seven52.waive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Seven52.two_diagonals {N : ℕ} (hn : threshold ≤ N) (h : Seven52.Input Seven52.Plan.double N)
+  (ha : Joint.Groups N (8 / 10 ^ 7)) (hb : Pricing.Upper N (8 / 10 ^ 7)) : 98 / 10 ^ 9 * H N < ↑(D b170 N)
+'Article169.Seven52.two_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Transfer52.seven_improved {N : ℕ} (hn : threshold ≤ N) (hr : Seven52.Input Seven52.Plan.loose N)
+  (ha : Transfer52.Active N (5 / 10 ^ 6)) (hu : Pricing.Upper N (1 / 10 ^ 5)) :
+  5086591 / 10 ^ 12 * H N + (J07a.credit N + V17.saving N) / 18 < ↑(D b170 N)
+'Article169.Transfer52.seven_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Transfer52.article
+  (h :
+    ∀ (N : ℕ),
+      Even N →
+        threshold ≤ N →
+          Seven52.Input Seven52.Plan.loose N ∧ Transfer52.Active N (5 / 10 ^ 6) ∧ Pricing.Upper N (1 / 10 ^ 5)) :
+  Statement312
+'Article169.Transfer52.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Checkpoint52.finite {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  -3347.13 * H N ≤ Checkpoint52.score N ∧ Pricing.Upper N 10.205094
+'Article169.Checkpoint52.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Checkpoint52.lower : ∀ᶠ (N : ℕ) in atTop, Even N → -3306.25225746 * H N < Checkpoint52.score N
+'Article169.Checkpoint52.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Checkpoint52.pooled : ∀ᶠ (N : ℕ) in atTop, Even N → Joint.Pooled N 188.922148
+'Article169.Checkpoint52.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Article169.Checkpoint52.reduction :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      Checkpoint52.deductions N ≤ 80.99776326 * H N →
+        Transfer52.Active N (5 / 10 ^ 6) → Pricing.Upper N (1 / 10 ^ 5) → 3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+'Article169.Checkpoint52.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

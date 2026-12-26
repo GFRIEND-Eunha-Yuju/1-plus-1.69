@@ -1,6 +1,6 @@
 # 统一截断的正下界和实际筛和的剩余估计
 
-本文使用 0.499 的分布幂次。更新的 [0.4999 证明与连续模型](WIDER.md) 使用另一组半径。
+本文使用 0.499 的分布幂次。[0.4999 证明与连续模型](WIDER.md) 使用另一组半径。这两种半径的净余量要求均已被[严格反驳](BARRIER.md)。
 
 **原文 §3.12 仍未闭合。** [计数结论](Article169.lean#L431) 和 [整数指数结论](Article169.lean#L436) 依赖 [Analytic51](Article169.lean#L391)。下述主项下界不要求 GRH。所有有限估计中，若未另作说明，$N$ 是达到 $E_7(14000)$ 的偶数。$D$ 表示 $D_{0.699998}(N)$，计数对象是素数 $p$。项目的计数定义见 [Basic](Article169/Basic.lean)。
 
@@ -14,7 +14,7 @@ $$
 3.1698113\,h \le M-C \le 18D .
 $$
 
-[严格正性的充要条件](Article169/CoreFits.lean#L73) 是存在一个已经满足清理、粗糙度和因子条件的表示。不能把这个存在命题当作现成的筛法估计。[原始有符号和的恒等式与下界](Article169/Assembly51.lean) 保留了负权收益。当前直接得到的原始和下界为 $-43756H_N$，没有推出预算内的 Joint.Pooled。
+[严格正性的充要条件](Article169/CoreFits.lean#L73) 是存在一个已经满足清理、粗糙度和因子条件的表示。不能把这个存在命题当作现成的筛法估计。[原始有符号和的恒等式与下界](Article169/Assembly51.lean) 保留了负权收益。[后续证明](Route52/J14a.lean) 将原始和下界从 $-43756H_N$ 提高到 $-3347.13H_N$，没有推出预算内的 Joint.Pooled。
 
 [analytic51_iff](Article169.lean#L396) 消去了两个有符号的实误差参数，剩下 $M-C\ge\text{target51}\,H_N$。[target51](Article169.lean#L386) 严格为正。[from50](Article169.lean#L414) 检验了上一版条件可以推出这一要求。在该要求下 [count51_sharp](Article169.lean#L424) 给出的下界系数是 $3439258746544/10^{18}$，严格大于原文的 $3439258/10^{12}$。这里没有验证该要求对每个 $N$ 成立。
 
@@ -54,13 +54,13 @@ T&=2H_N/10^{140}+LH_N(2/10^{100}+37/10^{150}).
 \end{aligned}
 $$
 
-[External51.net_bound](External51.lean) 无条件给出充分大时 $\mathrm{net}-T\le 18LD$。通过这条路线得到计数下界，还缺一条实质估计
+[External51.net_bound](External51.lean) 无条件给出充分大时 $\mathrm{net}-T\le 18LD$。当时提出的充分条件为
 
 $$
 L\cdot \text{target51}\,H_N + T\le \mathrm{net}.
 $$
 
-这就是可选模块的 Margin。其余量可能不足，当前没有证明它成立。若要在原文阈值上用 [explicit51](Article169.lean#L468)，还需对该范围逐偶数证明 [I19.BVSlice](Article169/I19.lean)。[signed51](Article169.lean#L460) 给出了另一种可用条件，允许直接估计带符号的误差和。上述结果均未闭合全偶数 $1+1.9996$。
+这就是 External51.Margin。[J17a.not_margin](Route52/J17a.lean) 已经反驳此条件。保留带符号分布误差的 [signed51](Article169.lean#L460) 也无法通过同一扣费得到主结论，其前提已被 J17a.not_signed_margin 排除。[explicit51](Article169.lean#L468) 的两个输入在显式起点已不相容，见 J17a.threshold_incompatible。上述结果均未闭合全偶数 $1+1.9996$。
 
 ## 核验与复现
 
