@@ -2,7 +2,7 @@
 
 ## 定理 3.12 的合并筛方案
 
-[现行入口](CUT.md) 为 [Analytic50](Article169.lean#L319)。from49 已证明 Analytic49 蕴含 Analytic50。高窗的计数代价已并入筛和下界。仍需对同一偶数证明 Cut.remainder 下界、angular49 上界和共同预算。finite50 已无条件证明，但其中的下界可能为负。
+[现行方案](THIN.md) 的 [Analytic51](Article169.lean#L391) 要求清理后主和与角域扣分的差达到指定下界。对充分大的偶数，已接入无条件分布定理，仍需证明 [External51.Margin](External51.lean)。在原文明确阈值上使用 [explicit51](Article169.lean#L468)，还需要该区间内的分布估计。统一截断的正主项已证明，不能直接替代实际变截断的筛和。
 
 [较早的合并方案](SIEVE.md) 为 [Joint46](Article169.lean)。未证的三组输入是 Joint.Pooled、Joint.Groups、Pricing.Upper，另有显式预算约束。逐行方案给出了两套满足预算的数值分配和[精确行目标](rows.tsv)。这两种分配的适用性仍有赖于解析估计。下文保留早先的 HighEstimates 方案，供比较。
 

@@ -1,3 +1,8 @@
+import Article169.G11
+import Article169.I10
+import Article169.I12
+import Article169.I17
+import Article169.Reserve51
 import Article169.M70
 import Article169.Obstruction
 import Article169.Shared
@@ -371,5 +376,195 @@ theorem exponent50 (h : Analytic50) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ 
 #print axioms count50_sharp
 #print axioms count50
 #print axioms exponent50
+
+/-- The loss retained after cancelling the multiple-low-prime sector
+against its own angular contribution is nonnegative pointwise. -/
+theorem finite51 {N : ℕ} (hn : threshold ≤ N) :
+    0 ≤ Thin.main N - Thin.cost N ∧ Thin.main N - Thin.cost N ≤ 18 * (D b170 N:ℝ) :=
+  ⟨F06.main_sub_cost_nonneg N,(CoreFits.interval hn).2⟩
+
+def target51 : ℝ := R - P - A - 18 * Pricing.adjusted * Real.log (500000 / 349999)
+  - 18 * (1/25000 - 1/10^100)
+
+/-- The margins er and ea are real, signed and may depend on N.
+These two analytic bounds and their common budget still need proof. -/
+def Analytic51 : Prop :=
+  ∀ N : ℕ, Even N → E 7 14000 ≤ N → ∃ er ea : ℝ,
+    (R - 18 * Pricing.adjusted * Real.log (500000 / 349999) - 18 * er) * H N ≤ Thin.main N ∧
+    Thin.cost N ≤ (P + A + 18 * ea) * H N ∧ er + ea + 1/10^100 ≤ 1/25000
+
+theorem analytic51_iff : Analytic51 ↔
+    ∀ N : ℕ, Even N → E 7 14000 ≤ N → target51 * H N ≤ Thin.main N - Thin.cost N := by
+  constructor
+  · intro h N he hn
+    obtain ⟨er,ea,hr,ha,hb⟩ := h N he hn
+    unfold target51
+    linarith only [hr,ha,mul_le_mul_of_nonneg_right hb (P13.hpos (above hn)).le]
+  intro h N he hn
+  let ea := (Thin.cost N - (P + A) * H N) / (18 * H N)
+  have hp := P13.hpos (above hn)
+  have hc : 18*ea*H N = Thin.cost N - (P+A)*H N := by
+    dsimp [ea]
+    field_simp
+  have hl := h N he hn
+  unfold target51 at hl
+  exact ⟨1/25000 - 1/10^100 - ea, ea, by linarith only [hl,hc],
+    by linarith only [hc], by linarith⟩
+
+theorem from50 (h : Analytic50) : Analytic51 := by
+  refine analytic51_iff.mpr fun N he hn => ?_
+  obtain ⟨er,ea,hr,ha,hb⟩ := h N he hn
+  unfold R58.RemainderPooled at hr
+  rw [angular49_eq] at ha
+  have hp := P13.hpos (above hn)
+  unfold target51
+  linarith only [hr,ha,hp,mul_le_mul_of_nonneg_right hb hp.le,
+    (abs_le.mp (Savings.transfer hn)).1,Savings.gain_nonneg N]
+
+theorem count51_sharp (h : Analytic51) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    (3439258746544:ℝ)/10^18 * H N < (D b170 N:ℝ) := by
+  have hp := P13.hpos (above hn)
+  have h₁ := analytic51_iff.mp h N he hn
+  unfold target51 at h₁
+  linarith only [hp,h₁,(finite51 hn).2,mul_lt_mul_of_pos_right R60.adjusted_margin.1 hp]
+
+theorem count51 (h : Analytic51) : Statement312 := by
+  intro N he hn
+  exact lt_trans (mul_lt_mul_of_pos_right (by norm_num)
+    (P13.hpos (above hn))) (count51_sharp h N he hn)
+
+theorem exponent51 (h : Analytic51) (N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N) :
+    ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r*q ∧ r^500000 ≤ q^349999 :=
+  integer_conclusion (count51 h) N he hn
+
+/-- A sufficient progression estimate at a freely chosen level. No
+distribution estimate is asserted here. -/
+theorem sieve51 {N d : ℕ} {w : Finset ℕ → ℝ} (hn : threshold ≤ N)
+    (hd : (d:ℝ) ≤ (N:ℝ)^(0.102:ℝ)) (hd' : 1 ≤ d) (hw' : w ∅ = 1)
+    (hw : ∀ s ∈ Y15.family (Cut.low N) d, |w s| ≤ 1)
+    (hb : Progression51.BVSlice N d)
+    (hm : Real.log N * (target51 * H N + Thin.cost N + 36 * H N / 10^150) +
+      3 * H N / 10^150 ≤ Progression51.corrected N d w) :
+    target51 * H N ≤ Thin.main N - Thin.cost N := by
+  have hl : 0 < Real.log N := by linarith only [K15.huge hn]
+  apply le_of_mul_le_mul_left _ hl
+  linarith only [hm,(abs_le.mp (Progression51.of_bv hn hd hw hb)).1,
+    Progression51.balance hn hd hd' hw' hw]
+
+theorem target51_pos : 0 < target51 := by
+  unfold target51
+  linarith only [R60.adjusted_margin.1]
+
+/-- Sufficient finite condition with the signed error carried explicitly. -/
+theorem signed51 (h : ∀ N : ℕ, Even N → threshold ≤ N →
+    Real.log N * (target51 * H N) + (Assembly51.tolerance N - H N / 10^140) ≤
+      Assembly51.net N + Diagonal51.error N) : Analytic51 := by
+  refine analytic51_iff.mpr fun N he hn => ?_
+  have hl : 0 < Real.log N := by linarith only [K15.huge hn]
+  apply le_of_mul_le_mul_left _ hl
+  linarith only [Assembly51.finite hn he,h N he hn]
+
+theorem explicit51 (hb : ∀ N : ℕ, Even N → threshold ≤ N → I19.BVSlice N)
+    (hm : ∀ N : ℕ, Even N → threshold ≤ N →
+      Real.log N * (target51 * H N) + Assembly51.tolerance N ≤ Assembly51.net N) :
+    Statement312 := by
+  apply count51
+  refine analytic51_iff.mpr fun N he hn => ?_
+  have hl : 0 < Real.log N := by linarith only [K15.huge hn]
+  apply le_of_mul_le_mul_left _ hl
+  linarith only [Assembly51.of_distribution hn he (hb N he hn),hm N he hn]
+
+theorem point51 {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : I19.BVSlice N)
+    (hm : Real.log N * (target51 * H N) + Assembly51.tolerance N ≤ Assembly51.net N) :
+    (3439258746544:ℝ)/10^18 * H N < (D b170 N:ℝ) := by
+  have hl : 0 < Real.log N := by linarith only [K15.huge hn]
+  have hu : target51 * H N ≤ 18 * (D b170 N:ℝ) := by
+    apply le_of_mul_le_mul_left _ hl
+    linarith only [hm, Assembly51.count_lower hn he hb]
+  have hp := P13.hpos (above hn)
+  unfold target51 at hu
+  linarith only [hp,hu,mul_lt_mul_of_pos_right R60.adjusted_margin.1 hp]
+
+#print axioms CoreFits.interval
+#print axioms CoreFits.positive_iff
+#print axioms Savings.transfer
+#print axioms Savings.three
+#print axioms Savings.cost_le
+#print axioms Savings.price_bounds
+#print axioms Savings.old_balance
+#print axioms Model.precision
+#print axioms Model.nonneg
+#print axioms Model.lower
+#print axioms Model.finite_form
+#print axioms Concentration.survivors
+#print axioms Concentration.wide
+#print axioms Concentration.pairs
+#print axioms Concentration.angular
+#print axioms Concentration.old_joint
+#print axioms Progression51.identity
+#print axioms Progression51.precision
+#print axioms Progression51.lower
+#print axioms Progression51.balance
+#print axioms Progression51.of_bv
+#print axioms F03.main_cells
+#print axioms F07.cost_cells
+#print axioms F18.term_eq
+#print axioms F19.adverse_split
+#print axioms G10.tariff_gap
+#print axioms G11.raw_add_dead_ap
+#print axioms G12.grouped
+#print axioms G14.term_eq
+#print axioms G15.term_eq
+#print axioms G18.fixed_level
+#print axioms G19.form_moment
+#print axioms H03.coeff_le_strong
+#print axioms H06.total_rebate
+#print axioms H07.psiErr_le_bv
+#print axioms H09.weighted_bv
+#print axioms finite51
+#print axioms analytic51_iff
+#print axioms from50
+#print axioms count51_sharp
+#print axioms count51
+#print axioms exponent51
+#print axioms sieve51
+#print axioms Diagonal51.coeff_bound
+#print axioms Diagonal51.exact_main
+#print axioms Diagonal51.approximation
+#print axioms Diagonal51.balance
+#print axioms Distribution51.eventual
+#print axioms Distribution51.transfer
+#print axioms Assembly51.angle
+#print axioms Assembly51.early
+#print axioms Assembly51.initial_positive
+#print axioms Assembly51.original
+#print axioms Assembly51.floor_original
+#print axioms Assembly51.of_budget
+#print axioms Assembly51.finite
+#print axioms Assembly51.of_distribution
+#print axioms Assembly51.count_lower
+#print axioms I10.G_eq
+#print axioms I12.tariff_log_lt
+#print axioms I13.fixed_level
+#print axioms I14.fixed_level
+#print axioms I15.variance_bound
+#print axioms I16.deficit_radius
+#print axioms I17.eligible_lt
+#print axioms I18.weighted_error
+#print axioms I19.of_bv
+#print axioms target51_pos
+#print axioms signed51
+#print axioms explicit51
+#print axioms point51
+#print axioms I11.tail_bound
+#print axioms I11.deficit_bound
+#print axioms Reserve51.margin
+#print axioms Reserve51.early
+#print axioms Reserve51.common_lower
+#print axioms Reserve51.positive
+#print axioms Reserve51.correction
+#print axioms Reserve51.adaptive_lower
+#print axioms Reserve51.net_lower
 
 end Article169

@@ -686,4 +686,356 @@ def Article169.M50.S : ℕ → Finset ℕ :=
 fun N => insert 2 (Article169.M50.box N)
 def Article169.M68.limit : ℕ → ℕ :=
 fun N => ⌊↑N ^ 0.49⌋₊
-PASS Article169 dependency traversal 51525
+Article169.CoreFits.interval {N : ℕ} (hn : Article169.threshold ≤ N) :
+  3.1698113 * ↑(Article169.CoreFits.hits N).card ≤ Article169.Thin.main N - Article169.Thin.cost N ∧
+    Article169.Thin.main N - Article169.Thin.cost N ≤ 18 * ↑(Article169.D Article169.b170 N)
+Article169.CoreFits.positive_iff {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Thin.cost N < Article169.Thin.main N ↔
+    ∃ p ∈ Article169.Exceptions.clean N, Article169.Tables.rough N (N - p) ∧ Article169.Fits Article169.b170 (N - p)
+Article169.Savings.transfer {N : ℕ} (hn : Article169.threshold ≤ N) :
+  |Article169.Thin.main N - Article169.Thin.cost N -
+        (Article169.Cut.remainder N - Article169.Five.total N + Article169.Thin.gain N)| ≤
+    2 * Article169.H N / 10 ^ 143
+Article169.Savings.three {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Thin.cost N = Article169.Thin.term N 3 0 + Article169.Thin.term N 3 1 + Article169.Thin.term N 4 1
+Article169.Savings.cost_le {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Thin.cost N ≤
+    18 * ↑(Article169.Thin.piece N 3 0).card + Article169.Thin.term N 3 1 +
+      3.9622642 * ↑(Article169.Thin.piece N 4 1).card
+Article169.Savings.price_bounds (N : ℕ) :
+  3.1698113 * ↑(Article169.Thin.few N).card ≤ Article169.Thin.main N ∧
+    Article169.Thin.main N ≤ 18 * ↑(Article169.Thin.few N).card
+Article169.Savings.old_balance {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Cut.remainder N - Article169.Five.total N + Article169.Thin.gain N - 2 * Article169.H N / 10 ^ 143 ≤
+    18 * ↑(Article169.D Article169.b170 N)
+Article169.Model.precision {N : ℕ} (hn : Article169.threshold ≤ N) :
+  0 ≤ Article169.Band.raw N - Article169.Thin.main N ∧
+    Article169.Band.raw N - Article169.Thin.main N ≤ 36 * Article169.H N / 10 ^ 150
+Article169.Model.nonneg {N : ℕ} (hn : Article169.threshold ≤ N) : Article169.Thin.cost N ≤ Article169.Band.raw N
+Article169.Model.lower {N : ℕ} (hn : Article169.threshold ≤ N) :
+  Article169.Band.raw N - Article169.Thin.cost N - 36 * Article169.H N / 10 ^ 150 ≤
+    18 * ↑(Article169.D Article169.b170 N)
+Article169.Model.finite_form {N : ℕ} (hn : Article169.threshold ≤ N) {d : ℕ} {w : Finset ℕ → ℝ} (hd : 1 ≤ d)
+  (hw : w ∅ = 1) :
+  Article169.Band.form N d w + ∑ p ∈ Article169.Sift.pool N, Article169.G09.gap N p -
+          18 * ↑(Article169.Cut.dead N).card -
+        Article169.Thin.cost N -
+      36 * Article169.H N / 10 ^ 150 ≤
+    18 * ↑(Article169.D Article169.b170 N)
+Article169.Concentration.survivors {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.V20.survivors N).card ≤ 97.662 * Article169.H N
+Article169.Concentration.wide {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.K05.base N (Article169.Cut.high N)).card ≤ 50.653 * Article169.H N
+Article169.Concentration.pairs {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  ↑(Article169.OffDiagonal.count N) ≤ 50.654 * Article169.H N
+Article169.Concentration.angular {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Thin.cost N + 14.8301887 * ↑(Article169.OffDiagonal.count N) +
+      10.8679245 * ↑(Article169.Thin.piece N 4 1).card ≤
+    1609 * Article169.H N
+Article169.Concentration.old_joint {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Five.total N + 74.0377358 * ↑(Article169.OffDiagonal.count N) ≤ 7231 * Article169.H N
+Article169.Progression51.identity (N d : ℕ) (w : Finset ℕ → ℝ) :
+  Article169.Weighted.model N d w + Article169.Weighted.psiErr N d w - Article169.Weighted.total N d w =
+    ∑ q ∈ Article169.Weighted.coprime N d,
+      Article169.Weighted.coeff N d w q *
+        (Article169.F20.psiAP (Article169.Weighted.x N) q N - Article169.Weighted.logAP N q)
+Article169.Progression51.precision {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102)
+  (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) d, |w s| ≤ 1) :
+  |Article169.Weighted.model N d w + Article169.Weighted.psiErr N d w - Article169.Weighted.total N d w| ≤
+    2 * Article169.H N / 10 ^ 150
+Article169.Progression51.lower {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102)
+  (hd' : 1 ≤ d) (hw' : w ∅ = 1) (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) d, |w s| ≤ 1) :
+  Article169.Progression51.corrected N d w + Article169.Weighted.psiErr N d w - 2 * Article169.H N / 10 ^ 150 ≤
+    Real.log ↑N * Article169.Band.raw N
+Article169.Progression51.balance {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102)
+  (hd' : 1 ≤ d) (hw' : w ∅ = 1) (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) d, |w s| ≤ 1) :
+  Article169.Progression51.corrected N d w + Article169.Weighted.psiErr N d w - 2 * Article169.H N / 10 ^ 150 -
+      Real.log ↑N * (Article169.Thin.cost N + 36 * Article169.H N / 10 ^ 150) ≤
+    Real.log ↑N * (Article169.Thin.main N - Article169.Thin.cost N)
+Article169.Progression51.of_bv {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102)
+  (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) d, |w s| ≤ 1) (hb : Article169.Progression51.BVSlice N d) :
+  |Article169.Weighted.psiErr N d w| ≤ Article169.H N / 10 ^ 150
+Article169.F03.main_cells (N : ℕ) :
+  Article169.Thin.main N =
+    18 * ↑(Article169.Thin.emptyCell N).card +
+      ∑ i ∈ Finset.range 16, (18 - Article169.V20.debit i) * ↑(Article169.Thin.cell N i).card
+Article169.F07.cost_cells {N : ℕ}
+  (h :
+    ∀ p ∈ Article169.Thin.angles N,
+      Article169.Thin.rank N p = 3 ∧ Article169.Thin.smallCount N p = 0 ∨
+        Article169.Thin.rank N p = 3 ∧ Article169.Thin.smallCount N p = 1 ∨
+          Article169.Thin.rank N p = 4 ∧ Article169.Thin.smallCount N p = 1) :
+  Article169.Thin.cost N =
+    18 * ↑(Article169.Thin.piece N 3 0).card +
+      ∑ i ∈ Finset.range 16,
+        (18 - Article169.V20.debit i) *
+          (↑{p ∈ Article169.Thin.cell N i | Article169.Thin.rank N p = 3}.card +
+            ↑{p ∈ Article169.Thin.cell N i | Article169.Thin.rank N p = 4}.card)
+Article169.F18.term_eq (N : ℕ) :
+  Article169.Thin.term N 3 1 =
+    ∑ r ∈ Article169.Thin.latePrimes N,
+      ∑ q ∈ Article169.F18.middle N r, Article169.F18.price N r * ↑(Article169.F18.cleanRow N r q).card
+Article169.F19.adverse_split {N : ℕ} (he : Even N) (D : ℕ) (M : ℝ) :
+  Article169.M70.adverse N D (Article169.F19.weights N D) =
+    Article169.F19.mainCost N D M + Article169.F19.signedError N D M
+Article169.G10.tariff_gap {N : ℕ} (hn : Article169.threshold ≤ N) {s : Finset ℕ}
+  (hs : s ⊆ Article169.Thin.latePrimes N) : 4.06915 < 18 - ∑ q ∈ s, Article169.Band.tariff N q / (↑q - 1)
+Article169.G11.raw_add_dead_ap (N : ℕ) :
+  Article169.Band.raw N + 18 * ↑(Article169.Cut.dead N).card =
+    18 *
+        ∑ t ∈ (Article169.G11.sievePrimes N).powerset,
+          (-1) ^ t.card * Article169.Sift.ap N (fun x => 1) (Article169.Sift.modulus t) +
+      ∑ q ∈ Article169.F11.eligible N (Article169.Thin.latePrimes N),
+        Article169.Band.value N q *
+          ∑ t ∈ ((Article169.G11.sievePrimes N).erase q).powerset,
+            (-1) ^ t.card * Article169.Sift.ap N (fun x => 1) (q * Article169.Sift.modulus t)
+Article169.G12.grouped (N D : ℕ) (w : Finset ℕ → ℝ) :
+  Article169.Band.form N D w =
+    ∑ d ∈ Finset.Icc 1 (Article169.G12.level N D), Article169.G12.coeff N D w d * Article169.Sift.ap N (fun x => 1) d
+Article169.G14.term_eq (N : ℕ) :
+  Article169.Thin.term N 3 0 =
+    ∑ r ∈ Article169.G14.outer N, ∑ q ∈ Article169.G14.middle N r, 18 * ↑(Article169.F18.cleanRow N r q).card
+Article169.G15.term_eq (N : ℕ) :
+  Article169.Thin.term N 4 1 =
+    ∑ r ∈ Article169.G15.first N,
+      ∑ q ∈ Article169.G15.second N r,
+        ∑ s ∈ Article169.G15.third N r q, Article169.Band.value N r * ↑(Article169.G15.cleanRow N r q s).card
+Article169.G18.fixed_level {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Thin.term N 3 1 ≤
+    ∑ r ∈ Article169.Thin.latePrimes N,
+        ∑ q ∈ Article169.G18.rows N r (Article169.Thin.highStart N),
+          Article169.Band.value N r * Article169.G18.main N r q ⌊↑N ^ 0.147⌋₊ +
+      Article169.H N / 10 ^ 100
+Article169.G19.form_moment {N D : ℕ} (hn : 0 < N) (he : Even N) (hd : 1 ≤ D) (M : ℝ) :
+  Article169.Band.form N D (Article169.G19.weights N D) =
+    M / Article169.Z13.G (Article169.G19.support N D) *
+        (Article169.G19.coefficient N (Article169.Band.tariff N) -
+          18 *
+            (∑ q ∈ Article169.G19.early N, Article169.Z13.a q -
+              (∑ u ∈ Article169.G19.support N D, ↑u.card * Article169.Y05.g Article169.Z13.a u) /
+                Article169.Z13.G (Article169.G19.support N D))) +
+      Article169.G19.remainder N D M
+Article169.H03.coeff_le_strong {N D q : ℕ} {w : Finset ℕ → ℝ} (hq : 0 < q)
+  (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) D, |w s| ≤ 1) :
+  |Article169.Weighted.coeff N D w q| ≤ 18 * Article169.Weighted.tau q ^ 3
+Article169.H06.total_rebate {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : 1 ≤ d) (hw : w ∅ = 1) :
+  Article169.Weighted.total N d w + ∑ p ∈ Article169.Sift.pool N, Real.log ↑p * Article169.G09.gap N p +
+      ∑ p ∈ Article169.Sift.pool N, (Real.log ↑N - Real.log ↑p) * Article169.Band.pay N p ≤
+    Real.log ↑N * (Article169.Band.raw N + 18 * ↑(Article169.Cut.dead N).card)
+Article169.H07.psiErr_le_bv {N d : ℕ} {w : Finset ℕ → ℝ} (hn : 1 < N) (hd : Article169.Weighted.smallLevel N d)
+  (hc : ∀ q ∈ Article169.Weighted.coprime N d, |Article169.Weighted.coeff N d w q| ≤ 36 * Article169.Weighted.tau q ^ 3)
+  (B : ℕ) :
+  |Article169.Weighted.psiErr N d w| ≤
+    Real.log ↑N ^ B * ∑ q ∈ Article169.Weighted.interval N d, Article169.H07.bvMax N q +
+      1 / Real.log ↑N ^ B * (2592 * ↑N * (1 + Real.log ↑N) ^ 128)
+Article169.H09.weighted_bv {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102)
+  (hc :
+    ∀ q ∈ Article169.Weighted.interval N d, |Article169.Weighted.coeff N d w q| ≤ 36 * Article169.Weighted.tau q ^ 3)
+  (he :
+    ∀ q ∈ Article169.Weighted.coprime N d,
+      |Article169.F20.psiAP (Article169.Weighted.x N) q N - Article169.Weighted.x N / ↑q.totient| ≤
+        3 * (1 + Real.log ↑N) * Article169.Weighted.tau q * (↑N / ↑q))
+  {k : ℕ} {C : ℝ} (hC : 0 ≤ C)
+  (hbv :
+    ∑ q ∈ Article169.Weighted.coprime N d,
+        |Article169.F20.psiAP (Article169.Weighted.x N) q N - Article169.Weighted.x N / ↑q.totient| ≤
+      C * ↑N / (1 + Real.log ↑N) ^ (129 + 2 * k)) :
+  |Article169.Weighted.psiErr N d w| ≤ √(3888 * C) * ↑N / (1 + Real.log ↑N) ^ k
+Article169.finite51 {N : ℕ} (hn : Article169.threshold ≤ N) :
+  0 ≤ Article169.Thin.main N - Article169.Thin.cost N ∧
+    Article169.Thin.main N - Article169.Thin.cost N ≤ 18 * ↑(Article169.D Article169.b170 N)
+Article169.analytic51_iff :
+  Article169.Analytic51 ↔
+    ∀ (N : ℕ),
+      Even N →
+        Article169.E 7 14000 ≤ N →
+          Article169.target51 * Article169.H N ≤ Article169.Thin.main N - Article169.Thin.cost N
+Article169.from50 (h : Article169.Analytic50) : Article169.Analytic51
+Article169.count51_sharp (h : Article169.Analytic51) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  3439258746544 / 10 ^ 18 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.count51 (h : Article169.Analytic51) : Article169.Statement312
+Article169.exponent51 (h : Article169.Analytic51) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N) :
+  ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+Article169.sieve51 {N d : ℕ} {w : Finset ℕ → ℝ} (hn : Article169.threshold ≤ N) (hd : ↑d ≤ ↑N ^ 0.102) (hd' : 1 ≤ d)
+  (hw' : w ∅ = 1) (hw : ∀ s ∈ Article169.Y15.family (Article169.Cut.low N) d, |w s| ≤ 1)
+  (hb : Article169.Progression51.BVSlice N d)
+  (hm :
+    Real.log ↑N * (Article169.target51 * Article169.H N + Article169.Thin.cost N + 36 * Article169.H N / 10 ^ 150) +
+        3 * Article169.H N / 10 ^ 150 ≤
+      Article169.Progression51.corrected N d w) :
+  Article169.target51 * Article169.H N ≤ Article169.Thin.main N - Article169.Thin.cost N
+Article169.Diagonal51.coeff_bound {N : ℕ} (he : Even N) (q : ℕ) :
+  q ∈ Finset.Icc 1 (Article169.Separated.limit N) → |Article169.Diagonal51.c N q| ≤ 54 * Article169.Weighted.tau q ^ 3
+Article169.Diagonal51.exact_main {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Diagonal51.mainTerm N =
+    ∑ q ∈ Article169.Diagonal51.mods N, Article169.Diagonal51.c N q * (Article169.Weighted.x N / ↑q.totient)
+Article169.Diagonal51.approximation {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  |Article169.Diagonal51.mainTerm N + Article169.Diagonal51.error N - Article169.Diagonal51.actual N| ≤
+    Article169.H N / 10 ^ 140
+Article169.Diagonal51.balance {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Diagonal51.mainTerm N + Article169.Diagonal51.error N + Article169.Diagonal51.rebate N -
+        Article169.H N / 10 ^ 140 -
+      Real.log ↑N * (Article169.Thin.cost N + 36 * Article169.H N / 10 ^ 150) ≤
+    Real.log ↑N * (Article169.Thin.main N - Article169.Thin.cost N)
+Article169.Distribution51.eventual (hm : Article169.Distribution51.Maximal) :
+  ∀ᶠ (N : ℕ) in Filter.atTop, Article169.I19.BVSlice N
+Article169.Distribution51.transfer {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (hb : Article169.I19.BVSlice N) :
+  |Article169.Diagonal51.mainTerm N - Article169.Diagonal51.actual N| ≤ 2 * Article169.H N / 10 ^ 140
+Article169.Assembly51.angle {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Thin.cost N ≤ Article169.Assembly51.switched N + (2 / 10 ^ 100 + 1 / 10 ^ 150) * Article169.H N
+Article169.Assembly51.early {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  4.716 * Article169.Weighted.x N / Article169.Z13.G (Article169.G19.support N (Article169.Separated.radius N)) ≤
+    Article169.Separated.earlyForm N (Article169.Separated.radius N) (Article169.Diagonal51.w N)
+      (Article169.Separated.density N)
+Article169.Assembly51.initial_positive {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  0 <
+    Article169.Separated.earlyForm N (Article169.Separated.radius N) (Article169.Diagonal51.w N)
+      (Article169.Separated.density N)
+Article169.Assembly51.original {N : ℕ} (hn : Article169.threshold ≤ N) :
+  |Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) +
+          Article169.Thin.gain N -
+        (18 * ↑(Article169.Cut.dead N).card + Article169.Five.total N +
+          (Article169.Thin.main N - Article169.Thin.cost N))| ≤
+    2 * Article169.H N / 10 ^ 143
+Article169.Assembly51.floor_original {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  -43756 * Article169.H N ≤
+    Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+Article169.Assembly51.of_budget {N : ℕ} (hn : Article169.threshold ≤ N) {e : ℝ}
+  (hb :
+    (Article169.R - 18 * e) * Article169.H N + Article169.Thin.gain N + 2 * Article169.H N / 10 ^ 143 ≤
+      18 * ↑(Article169.Cut.dead N).card + Article169.Five.total N) :
+  Article169.Joint.Pooled N e
+Article169.Assembly51.finite {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Assembly51.net N + Article169.Diagonal51.error N -
+      (Article169.Assembly51.tolerance N - Article169.H N / 10 ^ 140) ≤
+    Real.log ↑N * (Article169.Thin.main N - Article169.Thin.cost N)
+Article169.Assembly51.of_distribution {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (hb : Article169.I19.BVSlice N) :
+  Article169.Assembly51.net N - Article169.Assembly51.tolerance N ≤
+    Real.log ↑N * (Article169.Thin.main N - Article169.Thin.cost N)
+Article169.Assembly51.count_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N)
+  (hb : Article169.I19.BVSlice N) :
+  Article169.Assembly51.net N - Article169.Assembly51.tolerance N ≤
+    Real.log ↑N * (18 * ↑(Article169.D Article169.b170 N))
+Article169.I10.G_eq (N D : ℕ) :
+  Article169.Z13.G (Article169.G19.support N D) =
+    Article169.Z13.mass (Article169.I10.rate N) (Article169.Y15.family (Article169.Cut.low N) D)
+Article169.I12.tariff_log_lt {N : ℕ} (hn : Article169.threshold ≤ N) :
+  ∑ q ∈ Article169.Thin.latePrimes N, Article169.Band.tariff N q / (↑q - 1) * (Real.log ↑q / Real.log ↑N) <
+    2.219553098773
+Article169.I13.fixed_level {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Thin.term N 3 0 ≤
+    ∑ r ∈ Article169.G14.outer N,
+        ∑ q ∈ Article169.G14.middle N r, 18 * Article169.G18.main N r q ⌊↑N ^ (1 / 6) / (1 + Real.log ↑N) ^ 3⌋₊ +
+      Article169.H N / 10 ^ 100
+Article169.I14.fixed_level {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Thin.term N 4 1 ≤
+    ∑ r ∈ Article169.G15.first N,
+        ∑ q ∈ Article169.G15.second N r,
+          ∑ s ∈ Article169.G15.third N r q,
+            Article169.Band.value N r * Article169.I14.main N r q s ⌊↑N ^ 0.1472499999995⌋₊ +
+      Article169.H N / 10 ^ 150
+Article169.I15.variance_bound {N : ℕ} (hn : Article169.threshold ≤ N) :
+  ∑ p ∈ Article169.G19.early N, Real.log ↑p ^ 2 * Article169.Z13.a p * (1 - Article169.Z13.a p) ≤
+    0.502 * Real.log ↑(Article169.Cut.low N) ^ 2
+Article169.I16.deficit_radius {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  Article169.Separated.deficit N (Article169.Separated.radius N) ≤ 0.738
+Article169.I17.eligible_lt {N : ℕ} (hn : Article169.threshold ≤ N) :
+  ∑ q ∈ Article169.G19.late N, Article169.Band.tariff N q * Article169.Z13.a q * (0.499 - Real.log ↑q / Real.log ↑N)⁻¹ <
+    45.344
+Article169.I18.weighted_error {N : ℕ} {c : ℕ → ℝ} (hn : Article169.threshold ≤ N)
+  (hc : ∀ q ∈ Finset.Icc 1 (Article169.Separated.limit N), |c q| ≤ 54 * Article169.Weighted.tau q ^ 3) :
+  ∑ q ∈ Finset.Icc 1 (Article169.Separated.limit N) with q.Coprime N,
+      |c q| * |Article169.F20.psiAP (Article169.Weighted.x N) q N - Article169.Weighted.logAP N q| ≤
+    Article169.H N / 10 ^ 140
+Article169.I19.of_bv {N : ℕ} {c : ℕ → ℝ} (hn : Article169.threshold ≤ N)
+  (hc : ∀ q ∈ Finset.Icc 1 (Article169.Separated.limit N), |c q| ≤ 54 * Article169.Weighted.tau q ^ 3)
+  (hb : Article169.I19.BVSlice N) :
+  |∑ q ∈ Finset.Icc 1 (Article169.Separated.limit N) with q.Coprime N,
+        c q * (Article169.F20.psiAP (Article169.Weighted.x N) q N - Article169.Weighted.x N / ↑q.totient)| ≤
+    Article169.H N / 10 ^ 140
+Article169.target51_pos : 0 < Article169.target51
+Article169.signed51
+  (h :
+    ∀ (N : ℕ),
+      Even N →
+        Article169.threshold ≤ N →
+          Real.log ↑N * (Article169.target51 * Article169.H N) +
+              (Article169.Assembly51.tolerance N - Article169.H N / 10 ^ 140) ≤
+            Article169.Assembly51.net N + Article169.Diagonal51.error N) :
+  Article169.Analytic51
+Article169.explicit51 (hb : ∀ (N : ℕ), Even N → Article169.threshold ≤ N → Article169.I19.BVSlice N)
+  (hm :
+    ∀ (N : ℕ),
+      Even N →
+        Article169.threshold ≤ N →
+          Real.log ↑N * (Article169.target51 * Article169.H N) + Article169.Assembly51.tolerance N ≤
+            Article169.Assembly51.net N) :
+  Article169.Statement312
+Article169.point51 {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) (hb : Article169.I19.BVSlice N)
+  (hm :
+    Real.log ↑N * (Article169.target51 * Article169.H N) + Article169.Assembly51.tolerance N ≤
+      Article169.Assembly51.net N) :
+  3439258746544 / 10 ^ 18 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.I11.tail_bound {N D : ℕ} (he : Even N) (hd : 1 ≤ D) (hl : 10 ^ 8 ≤ Real.log ↑(Article169.Cut.low N))
+  (hr : 2.35 * Real.log ↑(Article169.Cut.low N) ≤ Real.log ↑D) {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1) :
+  ∑ s ∈ Article169.G19.support N D with
+      Real.log ↑D - Real.log ↑(Article169.Sift.modulus s) < x * Real.log ↑(Article169.Cut.low N),
+      Article169.Y05.g Article169.Z13.a s ≤
+    (0.119 * x + 0.15 * x ^ 2 + 15 / Real.log ↑(Article169.Cut.low N)) * Article169.Z13.G (Article169.G19.support N D)
+Article169.I11.deficit_bound {N D : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) (hd : 1 ≤ D)
+  (hr : 2.35 * Real.log ↑(Article169.Cut.low N) ≤ Real.log ↑D) : Article169.Separated.deficit N D ≤ 0.19401
+Article169.Reserve51.margin {N : ℕ} (hn : Article169.threshold ≤ N) :
+  4.06915 < Article169.G19.coefficient N (Article169.Band.tariff N)
+Article169.Reserve51.early {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  14.50782 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) ≤
+    Article169.Separated.earlyForm N (Article169.Separated.radius N) (Article169.Diagonal51.w N)
+      (Article169.Separated.density N)
+Article169.Reserve51.common_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  0.57697 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) < Article169.Reserve51.common N
+Article169.Reserve51.positive {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) : 0 < Article169.Reserve51.common N
+Article169.Reserve51.correction (N : ℕ) :
+  Article169.Diagonal51.mainTerm N + Article169.Reserve51.change N = Article169.Reserve51.common N
+Article169.Reserve51.adaptive_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  0.57697 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) - Article169.Reserve51.change N <
+    Article169.Diagonal51.mainTerm N
+Article169.Reserve51.net_lower {N : ℕ} (hn : Article169.threshold ≤ N) (he : Even N) :
+  0.57697 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) + Article169.Diagonal51.rebate N -
+      (Article169.Reserve51.change N + Real.log ↑N * Article169.Assembly51.switched N) <
+    Article169.Assembly51.net N
+def Article169.Analytic51 : Prop :=
+∀ (N : ℕ),
+  Even N →
+    Article169.E 7 14000 ≤ N →
+      ∃ er ea,
+        (Article169.R - 18 * Article169.Pricing.adjusted * Real.log (500000 / 349999) - 18 * er) * Article169.H N ≤
+            Article169.Thin.main N ∧
+          Article169.Thin.cost N ≤ (Article169.P + Article169.A + 18 * ea) * Article169.H N ∧
+            er + ea + 1 / 10 ^ 100 ≤ 1 / 25000
+def Article169.target51 : ℝ :=
+Article169.R - Article169.P - Article169.A - 18 * Article169.Pricing.adjusted * Real.log (500000 / 349999) -
+  18 * (1 / 25000 - 1 / 10 ^ 100)
+def Article169.Thin.main : ℕ → ℝ :=
+fun N => ∑ p ∈ Article169.Thin.few N, Article169.Tables.W N (N - p)
+def Article169.Thin.cost : ℕ → ℝ :=
+fun N => ∑ p ∈ Article169.Thin.angles N, Article169.Tables.W N (N - p)
+def Article169.Thin.angles : ℕ → Finset ℕ :=
+fun N => {p ∈ Article169.Angle.live N | Article169.Thin.smallCount N p ≤ 1}
+def Article169.Band.raw : ℕ → ℝ :=
+fun N =>
+  18 * ↑(Article169.Band.whole N).card +
+      ∑ q ∈ Article169.Thin.latePrimes N, Article169.Band.value N q * ↑(Article169.Band.solo N q).card -
+    18 * ↑(Article169.Cut.dead N).card
+def Article169.Progression51.BVSlice : ℕ → ℕ → Prop :=
+fun N d => ∑ q ∈ Article169.Weighted.coprime N d, Article169.H07.error N q ≤ ↑N / (1 + Real.log ↑N) ^ 135
+def Article169.Progression51.corrected : ℕ → ℕ → (Finset ℕ → ℝ) → ℝ :=
+fun N d w =>
+  Article169.Weighted.model N d w + ∑ p ∈ Article169.Sift.pool N, Real.log ↑p * Article169.G09.gap N p -
+    18 * ∑ p ∈ Article169.Cut.dead N, Real.log ↑p
+def Article169.Separated.point : ℕ →
+  ℕ → ℕ → Article169.Separated.Weights → (ℕ → ℕ) → (ℕ → Article169.Separated.Weights) → ℝ :=
+fun N p D w d v =>
+  Article169.Separated.earlyCharge N p * Article169.Band.test N D w p ^ 2 -
+    Article169.Separated.lateCharge N p fun q => Article169.Band.test N (d q) (v q)
+PASS Article169 dependency traversal 52734

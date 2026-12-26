@@ -1,16 +1,18 @@
 # 扣除高窗后的有限下界
 
+本文记录上一版 Analytic50 及当时的构建数据。现行证明与核验入口见 [THIN](THIN.md)。
+
 **无条件主定理尚未闭合。** [原文](https://zenodo.org/records/24739367) §3.12 要求对所有大于等于 $E_7(14000)$ 的偶数 $N$ 证明 $D_b(N)>(3439258/10^{12})H_N$，其中 $b=349999/500000$，$L=\log N$，$H_N=C_NN/L^2$。以下论证不用 GRH，也未将原文的解析估计作为公理。所有小数常数在 Lean 中均为精确有理数。
 
 ## 两个剩余估计
 
-记 $J_N$ 为 [Cut.remainder](Article169/Cut.lean)，即在素数池中剔除高窗点后的带符号筛和，$U_N$ 为 [angular49](Article169.lean#L252)。[finite50](Article169.lean#L312) 已证明，对阈值以上的所有自然数，包括奇数，都有
+记 $J_N$ 为 [Cut.remainder](Article169/Cut.lean)，即在素数池中剔除高窗点后的带符号筛和，$U_N$ 为 [angular49](Article169.lean#L257)。[finite50](Article169.lean#L317) 已证明，对阈值以上的所有自然数，包括奇数，都有
 
 $$
 D_b(N)>\frac{J_N-U_N}{18}-\frac{H_N}{10^{99}}.
 $$
 
-这个下界可能为负。取 $c=\operatorname{Pricing.adjusted}\log(500000/349999)$。[Analytic50](Article169.lean#L319) 要求对每个满足阈值的偶数，找到实数 $e_r,e_a$ 同时满足以下条件。
+这个下界可能为负。取 $c=\operatorname{Pricing.adjusted}\log(500000/349999)$。[Analytic50](Article169.lean#L324) 要求对每个满足阈值的偶数，找到实数 $e_r,e_a$ 同时满足以下条件。
 
 |待证对象|逐偶数要求|本版已证的无条件界|
 |---|---|---|
@@ -19,15 +21,15 @@ $$
 
 共同预算为 $e_r+e_a+10^{-99}\le 1/25000$。零误差时两个目标系数约为 51.75622344 和 51.75544153。表中最后一列距所需精度仍很远。常数定义见 [Signed](Article169/Signed.lean)、[Pricing](Article169/Pricing.lean) 及 [R58](Article169/R58.lean)。
 
-[from49](Article169.lean#L324) 证明旧的 [Analytic49](NET.md) 蕴含新条件，高窗计数已并入第一项。旧的三项上界和下界各自仍缺证明。新条件允许直接在高窗外估计筛和，无需同时证明单独的排除对定价。没有证明新条件严格弱于旧条件。
+[from49](Article169.lean#L329) 证明旧的 [Analytic49](NET.md) 蕴含新条件，高窗计数已并入第一项。旧的三项上界和下界各自仍缺证明。新条件允许直接在高窗外估计筛和，无需同时证明单独的排除对定价。没有证明新条件严格弱于旧条件。
 
-在上述两个估计和共同预算下，[count50_sharp](Article169.lean#L329) 由 [R60.adjusted_margin](Article169/R60.lean) 推出
+在上述两个估计和共同预算下，[count50_sharp](Article169.lean#L334) 由 [R60.adjusted_margin](Article169/R60.lean) 推出
 
 $$
 D_b(N)>\frac{3439258746544}{10^{18}}H_N.
 $$
 
-[count50](Article169.lean#L335) 给出原文要求的系数。[exponent50](Article169.lean#L340) 得到 $N=p+rq$，其中 $p,q$ 是素数，$r=1$ 或 $r$ 是素数，且 $r^{500000}\le q^{349999}$。这三个定理的签名均保留 Analytic50。
+[count50](Article169.lean#L340) 给出原文要求的系数。[exponent50](Article169.lean#L345) 得到 $N=p+rq$，其中 $p,q$ 是素数，$r=1$ 或 $r$ 是素数，且 $r^{500000}\le q^{349999}$。这三个定理的签名均保留 Analytic50。
 
 ## 高窗怎样扣除
 

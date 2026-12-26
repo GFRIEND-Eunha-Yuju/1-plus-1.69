@@ -43,4 +43,17 @@ theorem price_at_threshold50 :
 #print strict_at_threshold50
 #print axioms price_at_threshold50
 #print price_at_threshold50
+theorem strict_at_threshold51 :
+    (OffDiagonal.count threshold:ℝ) ≤ 50.654 * H threshold :=
+  Concentration.pairs (N := threshold) le_rfl tower_facts.1
+
+theorem finite_at_threshold51 :
+    0 ≤ Thin.main threshold - Thin.cost threshold ∧
+    Thin.main threshold - Thin.cost threshold ≤ 18 * (D b170 threshold:ℝ) :=
+  finite51 le_rfl
+
+#print axioms strict_at_threshold51
+#print strict_at_threshold51
+#print axioms finite_at_threshold51
+#print finite_at_threshold51
 end Article169

@@ -16,3 +16,10 @@ Counts.strict_pairs le_rfl tower_facts.left
 'Article169.price_at_threshold50' depends on axioms: [propext, Classical.choice, Quot.sound]
 theorem Article169.price_at_threshold50 : 2.385 * H threshold ≤ Selberg.price threshold (Level.cap threshold) :=
 Obstruction.price_floor le_rfl tower_facts.left (Level.pos le_rfl) le_rfl
+'Article169.strict_at_threshold51' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.strict_at_threshold51 : ↑(OffDiagonal.count threshold) ≤ 50.654 * H threshold :=
+Concentration.pairs le_rfl tower_facts.left
+'Article169.finite_at_threshold51' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Article169.finite_at_threshold51 : 0 ≤ Thin.main threshold - Thin.cost threshold ∧
+  Thin.main threshold - Thin.cost threshold ≤ 18 * ↑(D b170 threshold) :=
+finite51 le_rfl

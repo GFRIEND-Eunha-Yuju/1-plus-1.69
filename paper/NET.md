@@ -5,17 +5,17 @@
 [原文](https://zenodo.org/records/24739367) §3.12 的目标为，对每个 $N\ge E_7(14000)$ 的偶数，都有
 $D_b(N)>(3439258/10^{12})H_N$，其中 $b=349999/500000$，$L=\log N$，$H_N=C_NN/L^2$。以下是本仓库的推导，未把原文结论当作前提。
 
-**目标仍未闭合。** [finite49](Article169.lean#L261) 无条件给出
+**目标仍未闭合。** [finite49](Article169.lean#L266) 无条件给出
 
 $$
 D_b(N) > \frac{T_N-U_N}{18}-\operatorname{price}(N,\lfloor N^{0.249}\rfloor)-13H_N/10^{100}.
 $$
 
-右侧可能为负。$T_N$ 是 [Net.score](Article169/Net.lean)，$U_N$ 是 [angular49](Article169.lean#L252)。[Net.lower](Article169/Net.lean) 直接扣除真实排除对数，得到另一条关于 $D_b(N)$ 的下界。
+右侧可能为负。$T_N$ 是 [Net.score](Article169/Net.lean)，$U_N$ 是 [angular49](Article169.lean#L257)。[Net.lower](Article169/Net.lean) 直接扣除真实排除对数，得到另一条关于 $D_b(N)$ 的下界。
 
 ## 怎样得到正下界
 
-[Analytic49](Article169.lean#L270) 要求对同一个 $N$ 同时找到三个实数，使下表成立。它们可依赖 $N$，且须满足 $e_r+e_a+e_b+2/10^{99}\le 1/25000$。常数见 [Signed](Article169/Signed.lean) 和 [Pricing](Article169/Pricing.lean)。
+[Analytic49](Article169.lean#L275) 要求对同一个 $N$ 同时找到三个实数，使下表成立。它们可依赖 $N$，且须满足 $e_r+e_a+e_b+2/10^{99}\le 1/25000$。常数见 [Signed](Article169/Signed.lean) 和 [Pricing](Article169/Pricing.lean)。
 
 |待证估计|目标|当前证明涉及的量|
 |---|---|---|
@@ -23,7 +23,7 @@ $$
 |角域|$U_N\le(P+A+18e_a)H_N$|五个秩的余项、七个三因子格和一项累计收费|
 |严格排除对|$\operatorname{OffDiagonal.count}(N)\le(\operatorname{adjusted}\log(500000/349999)+e_b)H_N$|提高了 Selberg 支撑上限，得到严格更低的主项|
 
-[from48](Article169.lean#L275) 把[前一版条件](MOMENT.md) 转成上述条件。[count49](Article169.lean#L281) 和 [exponent49](Article169.lean#L287) 都需要 Analytic49。后者给出的表示为 $N=p+rq$，其中 $p,q$ 为素数，$r$ 为 1 或素数，$r^{500000}\le q^{349999}$。
+[from48](Article169.lean#L280) 把[前一版条件](MOMENT.md) 转成上述条件。[count49](Article169.lean#L286) 和 [exponent49](Article169.lean#L292) 都需要 Analytic49。后者给出的表示为 $N=p+rq$，其中 $p,q$ 为素数，$r$ 为 1 或素数，$r^{500000}\le q^{349999}$。
 
 ## 筛主项和实际筛和
 
@@ -46,7 +46,7 @@ Net.pooled 和 Net.of_pooled 表明两种下界可相互推导，每次只需在
 
 ## 角域与排除对
 
-[Z16.total_split](Article169/Z16.lean) 分出标签 24 至少出现两次的项。秩 3 留下七格 $[i,24,24]$，$0\le i<7$，各按 $18-\operatorname{debit}(i)$ 计。其余部分只需秩 3 至 7 且标签 24 至多出现一次的余项。[J19](Article169/J19.lean) 用三项累计和计算实际收费。[angular49_eq](Article169.lean#L255) 证明 $U_N$ 与 Five.total 完全相等。
+[Z16.total_split](Article169/Z16.lean) 分出标签 24 至少出现两次的项。秩 3 留下七格 $[i,24,24]$，$0\le i<7$，各按 $18-\operatorname{debit}(i)$ 计。其余部分只需秩 3 至 7 且标签 24 至多出现一次的余项。[J19](Article169/J19.lean) 用三项累计和计算实际收费。[angular49_eq](Article169.lean#L260) 证明 $U_N$ 与 Five.total 完全相等。
 
 [Barrier.price_floor](Article169/Barrier.lean) 证明，对 $1\le D\le N^{0.12}$，二次筛主项至少为 $4.77H_N$。[Level.no_small_plan](Article169/Level.lean) 进一步说明，在旧支撑族的任意子族内选择合规的二次权，若 $e_b\le1/25000$，主项仍超过排除对目标的两倍。这一限制只涉及该方法的主项。它既没有给真实排除对数建立下界，也没有断定每种误差分配都满足这个单项限制。
 

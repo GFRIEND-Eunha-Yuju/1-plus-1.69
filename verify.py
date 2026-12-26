@@ -71,12 +71,12 @@ if __name__=='__main__':
     check_files()
     check_records()
     for n in ['clean1','clean3']:
-        require('STATS 256 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
+        require('STATS 336 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
         require(line in (ROOT / 'paper/verification' / (n+'.txt')).read_text(),n)
     paper=ROOT/'paper'
     sources=pins('paper/verification/sources.sha256')
-    require(len(sources)==256 and {p for _,p in sources} ==
+    require(len(sources)==336 and {p for _,p in sources} ==
             {Path("Article169.lean")} | {p.relative_to(paper) for p in (paper/'Article169').glob('*.lean')},
             'sieve source list')
     for digest,p in sources:
@@ -84,11 +84,26 @@ if __name__=='__main__':
     modules={str(p).removesuffix('.lean').replace('/', '.') for _,p in sources}
     for n in ('clean1','clean3'):
         log=(paper/'verification'/(n+'.txt')).read_text().splitlines()
-        passed=re.findall(r'Article169(?:[.][a-zA-Z0-9]+?)?(?=PASS|Article169|[ \t\n]|$)',"\n".join(log))
+        # Concurrent writers can append an elapsed time directly to the
+        # preceding name. Parse exact names from the pinned inventory,
+        # then check the counts of names, times and completion markers.
+        module_pattern='|'.join(re.escape(m) for m in sorted(modules,key=len,reverse=True))
+        pattern=re.compile('(?P<mod>'+module_pattern+r')|(?P<time>[0-9]+[.][0-9])|PASS|\s+')
+        body=chr(10).join(log[log.index(str(len(modules))+' modules')+1:-1])
+        passed=[]
+        times=cursor=0
+        for token in pattern.finditer(body):
+            require(token.start()==cursor,n+' malformed module log')
+            cursor=token.end()
+            if token.lastgroup=='mod':
+                passed.append(token.group())
+            if token.lastgroup=='time':
+                times+=1
+        require(cursor==len(body) and times==len(modules),n+' timings')
         require(sum(line.count('PASS') for line in log)==len(modules), n+' pass count')
         require(len(passed)==len(modules) and set(passed)==modules,n+' module coverage')
-    objects=pins('paper/verification/objects50.sha256')
-    require(len(objects)==256 and {p.with_suffix('.lean') for _,p in objects}==
+    objects=pins('paper/verification/objects51.sha256')
+    require(len(objects)==336 and {p.with_suffix('.lean') for _,p in objects}==
             {p for _,p in sources},'object manifest')
     audit=(paper/'verification/Audit.txt').read_text()
     names=['Joint.finite_joint','Joint.Pooled','Joint.Groups','Pricing.Upper','Joint46','joint_count','joint_exponent']
@@ -108,7 +123,7 @@ if __name__=='__main__':
     require(all('Article169.'+name in audit for name in
                 ['Analytic49', 'Net.score', 'Late.estimate', 'angular49', 'finite49',
                  'Net.accuracy', 'Level.upper', 'Barrier.price_floor']), 'net audit')
-    require('PASS Article169 dependency traversal 51525' in audit,'closure size')
+    require('PASS Article169 dependency traversal 52734' in audit,'closure size')
     require('sorryAx' not in audit,'audit axioms')
     for name in ['count50', 'count50_sharp', 'exponent50']:
         require('Article169.' + name + ' (h : Article169.Analytic50)' in audit, name)
@@ -116,6 +131,29 @@ if __name__=='__main__':
                 ['Analytic50', 'R58.RemainderPooled', 'Cut.remainder', 'finite50',
                  'R59.remainder_first', 'Obstruction.compensation', 'Shared.joint']),
             'high sector audit')
+    for name in ['count51', 'count51_sharp', 'exponent51']:
+        require('Article169.' + name + ' (h : Article169.Analytic51)' in audit, name)
+    for name in ['CoreFits.positive_iff','Distribution51.eventual','Reserve51.positive',
+                 'Reserve51.correction','Assembly51.net','I11.deficit_bound','explicit51']:
+        require('Article169.'+name in audit,name)
+    import json
+    probes=json.loads((paper/'verification/Nero51.json').read_text())
+    require(len(probes)==7 and all(v['audit']['join_passed'] for v in probes.values()),'Nero probes')
+    bv=pins('paper/verification/sx51.sha256')
+    bvLog=(paper/'verification/BV51.txt').read_text().splitlines()
+    require(len(bv)==114 and bvLog[-1]=='STATS 114 failed [] blocked []','BV dependency count')
+    require({str(p.with_suffix('')).replace('/','.') for _,p in bv}==
+            {s.split()[1] for s in bvLog if s.startswith('PASS ')},'BV module coverage')
+    ext=(paper/'verification/External51.txt').read_text()
+    for name in ('maximal','distribution','asymptotic','reserve','net_bound','lower',
+                 'count_of_margin','exponent_of_margin'):
+        require("'Article169.External51."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in ext,name)
+    require(ext.count('(hm : Margin)')==2 and 'sorryAx' not in ext,'external assumptions')
+    diagnostic=re.compile(r'\b(sorry|admit|native_decide|axiom|unsafe|partial|implemented_by|run_tac)\b')
+    hits=[(str(f),i,s) for f in [p for _,p in sources]+[Path('External51.lean')]
+          for i,s in enumerate((paper/f).read_text().splitlines(),1) if diagnostic.search(s)]
+    require(hits==[('Article169/I15.lean',3,'/-! Discrete partial summation for the single-residue early sieve. -/')],
+            'token scan including mathematical prose')
     records=(paper/'verification/Article169.txt').read_text()
     require('sorryAx' not in records and 'Article169.joint_exponent' in records,'root axioms')
     for name in ['Moment.sharp_density','Moment.main_bound','Moment.criterion',
@@ -134,7 +172,87 @@ if __name__=='__main__':
                  'Shared.joint','Shared.angle','Removed.remainder_bound','R57.sumAP_cut',
                  'R59.firstLoss_kept','R59.remainder_first','R59.accuracy','R60.adjusted_margin',
                  'finite50','from49','count50_sharp','count50',
-                 'exponent50']:
+                 'exponent50',
+                 'CoreFits.interval',
+                 'CoreFits.positive_iff',
+                 'Savings.transfer',
+                 'Savings.three',
+                 'Savings.cost_le',
+                 'Savings.price_bounds',
+                 'Savings.old_balance',
+                 'Model.precision',
+                 'Model.nonneg',
+                 'Model.lower',
+                 'Model.finite_form',
+                 'Concentration.survivors',
+                 'Concentration.wide',
+                 'Concentration.pairs',
+                 'Concentration.angular',
+                 'Concentration.old_joint',
+                 'Progression51.identity',
+                 'Progression51.precision',
+                 'Progression51.lower',
+                 'Progression51.balance',
+                 'Progression51.of_bv',
+                 'F03.main_cells',
+                 'F07.cost_cells',
+                 'F18.term_eq',
+                 'F19.adverse_split',
+                 'G10.tariff_gap',
+                 'G11.raw_add_dead_ap',
+                 'G12.grouped',
+                 'G14.term_eq',
+                 'G15.term_eq',
+                 'G18.fixed_level',
+                 'G19.form_moment',
+                 'H03.coeff_le_strong',
+                 'H06.total_rebate',
+                 'H07.psiErr_le_bv',
+                 'H09.weighted_bv',
+                 'finite51',
+                 'analytic51_iff',
+                 'from50',
+                 'count51_sharp',
+                 'count51',
+                 'exponent51',
+                 'sieve51',
+                 'Diagonal51.coeff_bound',
+                 'Diagonal51.exact_main',
+                 'Diagonal51.approximation',
+                 'Diagonal51.balance',
+                 'Distribution51.eventual',
+                 'Distribution51.transfer',
+                 'Assembly51.angle',
+                 'Assembly51.early',
+                 'Assembly51.initial_positive',
+                 'Assembly51.original',
+                 'Assembly51.floor_original',
+                 'Assembly51.of_budget',
+                 'Assembly51.finite',
+                 'Assembly51.of_distribution',
+                 'Assembly51.count_lower',
+                 'I10.G_eq',
+                 'I12.tariff_log_lt',
+                 'I13.fixed_level',
+                 'I14.fixed_level',
+                 'I15.variance_bound',
+                 'I16.deficit_radius',
+                 'I17.eligible_lt',
+                 'I18.weighted_error',
+                 'I19.of_bv',
+                 'target51_pos',
+                 'signed51',
+                 'explicit51',
+                 'point51',
+                 'I11.tail_bound',
+                 'I11.deficit_bound',
+                 'Reserve51.margin',
+                 'Reserve51.early',
+                 'Reserve51.common_lower',
+                 'Reserve51.positive',
+                 'Reserve51.correction',
+                 'Reserve51.adaptive_lower',
+                 'Reserve51.net_lower']:
         require("'Article169."+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" in records,name)
     endpoint=(paper/'verification/Endpoint.txt').read_text()
     require("Article169.principal_at_threshold" in endpoint and
@@ -144,6 +262,8 @@ if __name__=='__main__':
             'Early.total_upper le_rfl tower_facts.left' in endpoint and
             'Counts.strict_pairs le_rfl tower_facts.left' in endpoint and
             'Obstruction.price_floor le_rfl tower_facts.left' in endpoint and
+            'Article169.finite_at_threshold51' in endpoint and
+            'Article169.strict_at_threshold51' in endpoint and
             'sorryAx' not in endpoint,'principal term endpoint')
     expected=(paper/'rows.tsv').read_text().splitlines()[1:]
     require(len(expected)==191 and sum(x.endswith('NONNEGATIVE') for x in expected)==1,'row sheet')

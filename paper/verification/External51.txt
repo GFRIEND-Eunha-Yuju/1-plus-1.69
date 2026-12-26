@@ -1,0 +1,26 @@
+Article169.External51.distribution : ∀ᶠ (N : ℕ) in atTop, I19.BVSlice N
+Article169.External51.asymptotic : ∀ᶠ (N : ℕ) in atTop, Even N → |mainTerm N - actual N| ≤ 2 * H N / 10 ^ 140
+Article169.External51.net_bound :
+  ∀ᶠ (N : ℕ) in atTop, Even N → Assembly51.net N - Assembly51.tolerance N ≤ log ↑N * (18 * ↑(D b170 N))
+Article169.External51.reserve :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N →
+      0.57697 * Reserve51.unitMass N (Separated.radius N) + rebate N -
+            (Reserve51.change N + log ↑N * Assembly51.switched N) -
+          Assembly51.tolerance N <
+        log ↑N * (18 * ↑(D b170 N))
+def Article169.External51.Margin : Prop :=
+∀ᶠ (N : ℕ) in atTop, Even N → log ↑N * (target51 * H N) + Assembly51.tolerance N ≤ Assembly51.net N
+Article169.External51.count_of_margin (hm : Margin) :
+  ∀ᶠ (N : ℕ) in atTop, Even N → 3439258746544 / 10 ^ 18 * H N < ↑(D b170 N)
+Article169.External51.exponent_of_margin (hm : Margin) :
+  ∀ᶠ (N : ℕ) in atTop,
+    Even N → ∃ p r q, Nat.Prime p ∧ (r = 1 ∨ Nat.Prime r) ∧ Nat.Prime q ∧ N = p + r * q ∧ r ^ 500000 ≤ q ^ 349999
+'Article169.External51.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.net_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.count_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.exponent_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.External51.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

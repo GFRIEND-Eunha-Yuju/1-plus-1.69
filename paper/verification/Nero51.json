@@ -1,0 +1,262 @@
+{
+  "count": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.count51",
+      "type": "Article169.Analytic51 → Article169.Statement312",
+      "downstream": {
+        "consumer": "Article169.integer_conclusion",
+        "parameters": "(h : Article169.Analytic51) (N : ℕ) (he : Even N) (hn : Article169.E 7 14000 ≤ N)",
+        "call": "Article169.integer_conclusion ($target h) N he hn",
+        "type": "∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧ N = p + r*q ∧ r^500000 ≤ q^349999"
+      }
+    },
+    "probe_sha256": "ef87e8b5b482ae6f1b30006fa23a8f9e217118ee39a9c75cccefd53c106d502a",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.count51": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin4d33c8a5ec6537f8.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin4d33c8a5ec6537f8.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "cfc9abc6bfcfcd96e99fccd993662f98d79857ab22a13ba479f93942c5e9e064",
+      "wall_seconds": 5.942147762980312
+    }
+  },
+  "finite": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.finite51",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → 0 ≤ Article169.Thin.main N - Article169.Thin.cost N ∧ Article169.Thin.main N - Article169.Thin.cost N ≤ 18 * (Article169.D Article169.b170 N:ℝ)",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N)",
+        "call": "$target hn",
+        "type": "0 ≤ Article169.Thin.main N - Article169.Thin.cost N ∧ Article169.Thin.main N - Article169.Thin.cost N ≤ 18 * (Article169.D Article169.b170 N:ℝ)"
+      }
+    },
+    "probe_sha256": "87d4cff7cf660888c2d5e3ef65619fcef5912de091a82e6e626973f5826e707e",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.finite51": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin429648b2d7d969cb.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin429648b2d7d969cb.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "e510a5fa5b0def28b91df56a3732bafe2518757ca649b37b70fa287161a2287a",
+      "wall_seconds": 4.467260540928692
+    }
+  },
+  "pairs": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.Concentration.pairs",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → (Article169.OffDiagonal.count N:ℝ) ≤ 50.654 * Article169.H N",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "(Article169.OffDiagonal.count N:ℝ) ≤ 50.654 * Article169.H N"
+      }
+    },
+    "probe_sha256": "c0653e074b3348fd70327df45218f605c1b90195889c106dbb15585bdba4edaa",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Concentration.pairs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoina804a3187bbf4230.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoina804a3187bbf4230.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "c78ec96ced1059c72aaee4a4bcc6d9b96b19cf440c44dd448655f023bd8398e8",
+      "wall_seconds": 4.471388862002641
+    }
+  },
+  "positive": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.Reserve51.positive",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → 0 < Article169.Reserve51.common N",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "0 < Article169.Reserve51.common N"
+      }
+    },
+    "probe_sha256": "23e7012d0d273db6478b8e6c1b6965429345ed05c68ea96c437e69f2716599cb",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Reserve51.positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinb37f72fdd9bf4efc.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoinb37f72fdd9bf4efc.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "eef4fd3678c676db73f1c71b3f69efc80dbf55155e88897c5095d4562b956182",
+      "wall_seconds": 4.764561962801963
+    }
+  },
+  "transfer": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.Diagonal51.approximation",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → |Article169.Diagonal51.mainTerm N + Article169.Diagonal51.error N - Article169.Diagonal51.actual N| ≤ Article169.H N / 10^140",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "|Article169.Diagonal51.mainTerm N + Article169.Diagonal51.error N - Article169.Diagonal51.actual N| ≤ Article169.H N / 10^140"
+      }
+    },
+    "probe_sha256": "dd77ebe3d4afd827cc686166de1d23f6f84f0ebaeca2ff68f8567b5bcd1c9a3d",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Diagonal51.approximation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoina9aa7f47d350864b.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoina9aa7f47d350864b.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "4a01d1670e9f7ef00ef0957cc70bcc40075ebd0d64450efa2f592e7f64ff5088",
+      "wall_seconds": 4.528748027980328
+    }
+  },
+  "angle": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.Assembly51.angle",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → Article169.Thin.cost N ≤ Article169.Assembly51.switched N + (2/10^100 + 1/10^150) * Article169.H N",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "Article169.Thin.cost N ≤ Article169.Assembly51.switched N + (2/10^100 + 1/10^150) * Article169.H N"
+      }
+    },
+    "probe_sha256": "42e818adae31eaac9e5ad46295ec55f4977b87424b73dd93d3b294b939aeed93",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Assembly51.angle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin6a314e1b699840a8.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin6a314e1b699840a8.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "7fab586935ed6dd28c7d03c41ccbd2056e7196aca4bd6d3a989c313b5eed7950",
+      "wall_seconds": 4.345927115064114
+    }
+  },
+  "budget": {
+    "spec": {
+      "imports": [
+        "Article169"
+      ],
+      "theorem": "Article169.Reserve51.net_lower",
+      "type": "∀ {N : ℕ}, Article169.threshold ≤ N → Even N → 0.57697 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) + Article169.Diagonal51.rebate N - (Article169.Reserve51.change N + Real.log N * Article169.Assembly51.switched N) < Article169.Assembly51.net N",
+      "downstream": {
+        "parameters": "(N : ℕ) (hn : Article169.threshold ≤ N) (he : Even N)",
+        "call": "$target hn he",
+        "type": "0.57697 * Article169.Reserve51.unitMass N (Article169.Separated.radius N) + Article169.Diagonal51.rebate N - (Article169.Reserve51.change N + Real.log N * Article169.Assembly51.switched N) < Article169.Assembly51.net N"
+      }
+    },
+    "probe_sha256": "34f45504706a2bcfd63ab9b14f8dfeef6b3e2eb889bae87b18dcb87a85aa2388",
+    "audit": {
+      "join_passed": true,
+      "axioms": {
+        "Article169.Reserve51.net_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin5e1f8945395cda5e.contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NeroJoin5e1f8945395cda5e.downstream": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "evidence_sha256": "7684ea2f9f16ff7b4f904cc75a2f7f1ccc091e3ed4c378740c970239382dc93f",
+      "wall_seconds": 4.903785098809749
+    }
+  }
+}
