@@ -1,0 +1,11 @@
+{
+  "imports":["Fine90"],
+  "opens":["Article169"],
+  "theorem":"Article169.Fine90.one_plus_1p90915102997538",
+  "type":"∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.90915102997538 N",
+  "downstream":{
+    "parameters":"(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type":"GoldbachBelowTwo.LiLiu 0.90915102997538 N",
+    "call":"$target N he hn"
+  }
+}
