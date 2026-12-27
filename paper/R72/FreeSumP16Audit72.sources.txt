@@ -1,0 +1,52 @@
+# source search for freeSum/P16
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/Basic.lean:44:def freeSum (N : ℕ) (w : ℕ → ℝ) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/AllEven.lean:18:    unitPrice r.lo * S ≤ freeSum N (r.weight N) ∧
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/AllEven.lean:35:  Prices N (triW N) (Real.log N) (triangleLower * factor) (P16.price 0.2501 (Real.log N))
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/AllEven.lean:37:  Prices N (fun _ => 1) 1 (0.0420627 * factor) (P16.price 0.501 (Real.log N))
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/Selberg.lean:82:def price (N D : ℕ) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/M67.lean:12:private def price (r : Row) : ℤ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/Cells.lean:71:  lo * (M * H N) ≤ freeSum N w ∧ wedgeSum bAll N w ≤ hi * (M * H N)
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/F18.lean:89:def price (N r : ℕ) := 18 - V20.debit (level N r)
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P04.lean:11:    freeSum N w - wedgeSum b N w ≤ M * (D b N : ℝ) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P04.lean:18:    freeSum N w - wedgeSum b N w ≤
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P04.lean:20:      unfold freeSum wedgeSum
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/FiniteSieve.lean:15:def price (N : ℕ) (k : Row → ℕ) (r : Row) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P16.lean:11:def price (d L : ℝ) : ℝ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/G19.lean:100:def priced (N : ℕ) (b : ℕ → ℝ) (f : Finset ℕ → ℝ) (u : Finset ℕ) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/V13.lean:250:def price (N r z : ℕ) : ℝ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R71A19.lean:15:    wedgeSum bAll N (fun _ => 1) ≤ P16.price 0.5004 (log N) * (1 * H N) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R71A19.lean:19:  rw [← le_sub_iff_add_le, P16.price, P16.price, add_sub_add_right_eq_sub, ← sub_div,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:9:unweighted upper bound is numerical. No lower bound on freeSum is used. -/
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:247:    error N (level N) + exp (0.245 * log N) + short N ≤ P16.price 0 (log N) * H N := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:257:  have hp : 0 ≤ P16.price 0 (log N) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:258:    unfold P16.price
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:264:  unfold P16.price
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:270:    ((slice N k).card:ℝ) ≤ area N k / mass N (level N) + P16.price 0 (log N) * H N := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:276:      area N 0 / mass N (level N) + P16.price 0 (log N) * H N := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:306:      (triangle N / mass N (level N) + P16.price 0 (log N) * H N) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:578:    wedgeSum bAll N (fun _ => 1) ≤ (0.01379 + P16.price 0 (log N)) * H N := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:599:    wedgeSum bAll N (fun _ => 1) ≤ P16.price 0.501 (log N) * (1 * H N) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A19.lean:602:  rw [← le_sub_iff_add_le,P16.price,P16.price,add_sub_add_right_eq_sub,← sub_div,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R66A19.lean:38:def price (z x y : ℕ) : ℕ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A04.lean:24:def price (N : ℕ) (x : ℕ × ℕ) := share N x.2 / (0.178 + V04.size N x.1)
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R66A07.lean:268:private def price (N : ℕ) (t : Finset ℕ) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R66A15.lean:169:private def price (k : ℕ) := ∑ i ∈ range 9, ∑ j ∈ range 9, cell k i j
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R70A10.lean:25:def price (s : List ℕ) : ℕ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R66A13.lean:133:def price (N : ℕ) (t : ℕ × ℕ) : ℝ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/R66A12.lean:191:def price (N : ℕ) (d : ℝ) (k : ℕ → ℝ) (x : ℕ × ℕ) : ℝ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:19:      (P16.price 0.5004 (Real.log N))
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:23:    P16.price 0.5004 L ≤ P16.price 0.501 L := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:24:  unfold P16.price
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:65:      P16.price 0.5004 (Real.log N) * (1 * H N) :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:71:      P16.price 0.501 (Real.log N) * (1 * H N) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:84:  have hp : P16.price 0.5004 (Real.log N) <
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:96:    P16.price 0.501 L - P16.price 0.5004 L = tailParameterGain := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/src/E70.lean:97:  unfold P16.price tailParameterGain
+
+# source hashes
+a29a7b61813f0ecc139b5e3591e3bbe71d7a0f53dcc0a19a11787579e81de788  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/Basic.lean
+a719e10524e23e3600735a24142c78023446e862ff0c4df1a3348e95bb46a86b  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P04.lean
+69b28c523fc76f04631cd862bd978b8d8b5c7d2cff32419e77f54ced64155ab4  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P08.lean
+64f6c238576915bb21a0aa7168f40fe107b5831ab8c1b596778c2a016350b629  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P09.lean
+7da852e6422831a2423bfc32a6f0aafbe1c78d9f571978248a0add2bb814b558  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/results/main/Article169/P16.lean
+cb3561dfec45a8cd0f351c1ef68d02ad8fb84f80e829c5fbb76d8fe32e338145  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R72/FreeSumP16Audit72.lean
