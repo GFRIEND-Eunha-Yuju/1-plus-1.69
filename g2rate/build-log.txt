@@ -1,0 +1,6 @@
+Lean 4.36.0 pinned farm replay
+source: G2RateThreshold73.lean
+axioms:
+'GoldbachBelowTwo.Upper170.TrackGPos.pooledCT4RateAt_of_sharpPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Upper170.TrackGPos.pooledCT4RateEvExact_of_sharpPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Upper170.TrackGPos.pooledCT4RateEvExact_of_sharpPrice_at_E7_14000' depends on axioms: [propext, Classical.choice, Quot.sound]
