@@ -1,0 +1,7 @@
+'Article169.R72ExactReplacement46.rowValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72ExactReplacement46.preErrorGap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72ExactReplacement46.no_nonneg_error_fills_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.credit_must_cover_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard anonymous peak 269508 KiB, duration 29.60s
