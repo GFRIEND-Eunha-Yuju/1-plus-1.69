@@ -1,6 +1,5 @@
-'Article169.R72Anomaly.spill_minus_marked_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Article169.R72Anomaly.actual_prime_overlap_net' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Article169.R72Anomaly.target_of_overlap_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Article169.R72Anomaly.target_of_overlap_charge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Article169.R72Anomaly.charged_refund_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-guard anonymous peak 305496 KiB, duration 4.81s
+'Article169.R72PooledMono.pooled_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72PooledMono.target_implies_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72PooledMono.pooled_of_target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72PooledMono.pooled_eventually_of_target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72PooledMono.explicit_threshold' depends on axioms: [propext]
