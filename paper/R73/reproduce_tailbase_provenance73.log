@@ -1,0 +1,47 @@
+Lean version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Exact source locations
+
+=== 4.9861635 ===
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A10.lean:180:      4.9861635 * BQ16.cross N 0 1 + 5.4753144 * BQ16.cross N 0 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A01.lean:48:      4.9861635 * cross N 0 1 + 5.4753144 * cross N 0 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/independent/IndependentAudit71Lite.lean:17:    4.9861635 * 0.28461935413932 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:52:    4.9861635 * 0.28461935413932 +
+
+=== 5.4753144 ===
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A10.lean:180:      4.9861635 * BQ16.cross N 0 1 + 5.4753144 * BQ16.cross N 0 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A01.lean:48:      4.9861635 * cross N 0 1 + 5.4753144 * cross N 0 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/independent/IndependentAudit71Lite.lean:18:    5.4753144 * 0.25003797069841 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:53:    5.4753144 * 0.25003797069841 +
+
+=== 10.6415096 ===
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A10.lean:181:      10.6415096 * BQ16.diag N 1 + 0.5660375 * BQ16.cross N 1 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A01.lean:49:      10.6415096 * diag N 1 + 0.5660375 * cross N 1 2 + 0.9666669 * diag N 2 := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/independent/IndependentAudit71Lite.lean:19:    10.6415096 * 0.09379994996 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:54:    10.6415096 * 0.09379994996 +
+
+=== 0.5660375 ===
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A10.lean:181:      10.6415096 * BQ16.diag N 1 + 0.5660375 * BQ16.cross N 1 2 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A01.lean:49:      10.6415096 * diag N 1 + 0.5660375 * cross N 1 2 + 0.9666669 * diag N 2 := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/independent/IndependentAudit71Lite.lean:20:    0.5660375 * 0.16202848347 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:55:    0.5660375 * 0.16202848347 +
+
+=== 0.9666669 ===
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A10.lean:182:      0.9666669 * BQ16.diag N 2 := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R64/R64A01.lean:49:      10.6415096 * diag N 1 + 0.5660375 * cross N 1 2 + 0.9666669 * diag N 2 := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/independent/IndependentAudit71Lite.lean:21:    0.9666669 * 0.06838314748) +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:56:    0.9666669 * 0.06838314748)
+
+Lean rational audit
+70957931750152564941 / 50000000000000000000
+171129562688972791263 / 125000000000000000000
+31192908374339363 / 31250000000000000
+733713581697201 / 8000000000000000
+16525931296683603 / 250000000000000000
+986046531848144445481 / 250000000000000000000
+55634262253113313966396723 / 5000000000000000000000000
+
+SHA256
+3a7268a05107846b1bdb7204654a7746adc76241e86b2640750956bbda7e512f  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/tailbase_provenance73/TailBaseProvenance73.lean
+483ec92f53a34120feb4c348f281ac06137e81e0afd60249eb62daaade33d7b0  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/tailbase_provenance73/TailBaseProvenance73.build.log
