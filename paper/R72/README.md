@@ -93,3 +93,24 @@ The fresh Lean 4.36.0 audit and its axiom transcript are recorded in
 Prefix54ExplicitAudit72Axioms.log. Only propext, Classical.choice, and
 Quot.sound occur. The audit records the missing explicit producer without
 claiming that Uniform N fails at the printed threshold.
+
+## Fresh Pooled-to-D bridge
+
+`PooledToDBridgeFresh.lean` fresh-compiles the exact conditional bridge
+
+```lean
+Joint.Pooled N 1.699998 →
+Joint.Groups N ea → Pricing.Upper N eb →
+1 / 10^98 ≤ ea →
+1.699998 + ea + eb + 1 / 10^98 ≤ 1 / 25000 →
+3439258 / 10^12 * H N < D b170 N
+```
+
+The companion theorem `joint_pooled_to_liliu_b170` continues to the Li-Liu
+predicate. The fresh log contains only `propext`, `Classical.choice`, and
+`Quot.sound`.
+
+The bridge is closed under these explicit hypotheses. `Joint.Pooled` alone does
+not instantiate the theorem because the current source has no verified
+producers for `Joint.Groups`, `Pricing.Upper`, and the displayed fee budget at
+the target parameter. The full unconditional result remains open.

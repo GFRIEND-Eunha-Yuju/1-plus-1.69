@@ -1,0 +1,4 @@
+'Article169.PooledToDBridgeFresh.joint_pooled_to_D_b170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.PooledToDBridgeFresh.joint_pooled_to_liliu_b170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.PooledToDBridgeFresh.target_sum_to_D_b170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.PooledToDBridgeFresh.bridge_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
