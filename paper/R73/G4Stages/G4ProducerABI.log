@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8b4fa4e2bd009167ba8874158db93c1e87bf6854934b4dc55a53e1a0d29965ed  G4ProducerABI.lean
+'GoldbachBelowTwo.Upper170.TrackG.selector_inputs_of_reference_producer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachBelowTwo.Upper170.TrackG.reference_producer_iff_stage_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

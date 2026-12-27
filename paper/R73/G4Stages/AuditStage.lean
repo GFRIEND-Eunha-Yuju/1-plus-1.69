@@ -1,0 +1,18 @@
+import STATEMENT
+import GoldbachBelowTwo.Upper170.G4NoG8Stage5
+import GoldbachBelowTwo.Upper170.Stage0Rank3Reference
+import GoldbachBelowTwo.Upper170.PZA4EulerLimit
+
+open GoldbachBelowTwo.Upper170 GoldbachBelowTwo.Upper170.TrackG
+
+#print axioms g4_stage_inputs_of_reference_bounds
+#print axioms g4StageCredit_sum
+#print axioms g4StageCredit_deficit
+#print axioms g4StageCredit_strict_3500_iff
+#print axioms g4EulerScale_spec
+#print axioms stage0UpperPZA4Even_iff_ref
+#print axioms firstFourStageInputsPZA4Even_iff_ref
+#print axioms stage5_evLower_pza4_noG8_of_stage0
+#print axioms stage5_evLower_pza4_noG8_of_stage0_eventually
+#print axioms pza4RefStageDensity_zero_sub_flat
+#print axioms tendsto_sieveV_gShift_PZA4
