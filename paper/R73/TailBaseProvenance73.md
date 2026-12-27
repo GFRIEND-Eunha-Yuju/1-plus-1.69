@@ -195,3 +195,14 @@ R64A10.lean               d4921ebb124edae875b78e276d50f455ee4fcd25df65b6b3ed7125
 R66A08.lean               319fa4b948186395635586105b3b2e47a14bd1fa6383cb1304dbc9d5c0d2fa66
 RationalLedger71.lean     f6bb46457e89b01ba850b7f905bd99c775d3df4fed83888bf4c6576065656671
 ```
+
+## Fresh-build 边界
+
+本次独立算术文件的 fresh build 已通过，结果为 `RC=0`。对当前隔离树中的 `R64A01.lean` 做单文件直接编译时，Lean 报告
+
+```text
+object file '.../release/paper/Route60/Pool60.olean'
+of module Route60.Pool60 does not exist
+```
+
+因此本报告确认的是当前源码中存在 `tariff_counts` 和 `price` 的证明体、它们的精确系数匹配以及 `R66A08.exact_net` 的源码依赖关系。报告没有声称在这次运行中重新构建了 `R64A01` 的完整依赖闭包。失败日志保存在 `R64A01.direct.log`。
