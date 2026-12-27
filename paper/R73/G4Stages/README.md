@@ -86,3 +86,17 @@ producer.
 This directory is a producer-boundary audit and a compiled conditional bridge.
 It does not claim G4Stages is closed, and it does not claim the final
 1+1.699998 theorem is closed. No unreviewed external theorem was added.
+
+## Rank-six minimum obstruction
+
+The k=2 first-four bound has a conditional bridge in G4K2.lean named
+G4K2_of_compact. It reduces the target to the compact rank-six table
+certificate. K2Obstruction.lean proves that the empty table fails the exact
+gross score and that the advertised exterior allowance still fails. The
+missing certificate must provide a disjoint admitted rank-six box table,
+local admission, kernel minorants, integral enclosures, and gross score at
+least
+
+    7498788642322 / 10^15 + 1 / 10^60 + 5 / 10^55.
+
+This is a concrete producer obligation, rather than a selector wrapper.
