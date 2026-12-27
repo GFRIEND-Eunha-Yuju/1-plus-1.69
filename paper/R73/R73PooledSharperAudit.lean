@@ -17,12 +17,18 @@ namespace Article169.R73PooledSharperAudit
 open Finset Filter Real Sift Charge55
 variable {N : Nat}
 
+/-- Keep both gains and the exact error price before invoking the prefix bound. -/
+theorem sharp_sum_lower_with_gains (hn : threshold <= N) (he : Even N) :
+    63.55007878819338957544 * H N + 232.26573920932482 * (H N / Real.log N) +
+      5.3207547 * Third58.refund N - 447.6854255201258 * totalErr N <
+        sumAP N (small N ordinary) (Joint.combined N) := by
+  linarith only [R70A06.sieve hn he, R71A10.explicit_sharp hn he]
+
 theorem sharp_sum_lower
     (hn : threshold <= N) (he : Even N) (hb : Prefix54.Uniform N) :
     63.55007878819 * H N <
       sumAP N (small N ordinary) (Joint.combined N) := by
-  have hs := Article169.R70A06.sieve hn he
-  have ht := Article169.R71A10.explicit_sharp hn he
+  have hs := sharp_sum_lower_with_gains hn he
   have herr := Band55.small_error hn hb
   have hp : 0 < H N := P13.hpos (above hn)
   have hl : 0 < Real.log N := by linarith only [K15.huge hn]
@@ -30,7 +36,7 @@ theorem sharp_sum_lower
     sum_nonneg fun _ _ => Nat.cast_nonneg _
   have hratio : 0 <= H N / Real.log N :=
     div_nonneg hp.le hl.le
-  linarith
+  linarith only [hs, herr, hp, hrefund, hratio]
 
 theorem pooled_sharper
     (hn : threshold <= N) (he : Even N) (hb : Prefix54.Uniform N) :
@@ -65,6 +71,7 @@ theorem pooled_sharper_type
         Bonferroni.lower N ordinary k (Joint.combined N) := by
   exact pooled_sharper hn he hb
 
+#print axioms sharp_sum_lower_with_gains
 #print axioms sharp_sum_lower
 #print axioms pooled_sharper
 #print axioms coefficient_improvement

@@ -1,5 +1,9 @@
 # R73 sharper Joint.Pooled audit
 
+The [linear refinement](../R74/Linear/README.md) preserves the six original
+declarations and adds `sharp_sum_lower_with_gains`. The results and build
+record below describe the original six-declaration version.
+
 ## Result
 
 A fresh kernel-checked theorem improves the current pooled error.
