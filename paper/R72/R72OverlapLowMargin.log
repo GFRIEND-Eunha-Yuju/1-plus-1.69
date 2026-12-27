@@ -1,0 +1,13 @@
+'Article169.R72OverlapLowMargin.marked_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.marked_strict_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.overlap_marked_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.spill_minus_marked_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72OverlapLowMargin.no_extra_marked_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.marked_net_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.low_spill_identically_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72OverlapLowMargin.low_spill_no_uniform_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+guard anonymous peak 295508 KiB, duration 4.51s

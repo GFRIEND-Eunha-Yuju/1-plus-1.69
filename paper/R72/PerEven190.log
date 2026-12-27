@@ -1,0 +1,6 @@
+'Article169.R72.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.article_to_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.per_even_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.per_even_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.ledger_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.article_to_count' depends on axioms: [propext, Classical.choice, Quot.sound]
