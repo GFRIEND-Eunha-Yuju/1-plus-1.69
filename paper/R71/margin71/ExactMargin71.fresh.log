@@ -1,0 +1,16 @@
+ExactMargin71 fresh build
+Lean:
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source SHA256:
+1e1e0cf08b0d8cfee5d7c145cb619ddcd7d7588b8d8c221f322810872d5aefb0  src/ExactMargin71.lean
+Build command:
+/data1/home/zhuty/results/kr59_gfriend_20261204_2303/cache/toolchain/bin/lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=1048576 -M32768 ExactMargin71.lean -o ../fresh_margin71/ExactMargin71.olean
+'Article169.Joint.exact_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Joint.exact_margin_times_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Joint.target_coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Joint.ledger_margin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Joint.target_coefficient_le_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Joint.pooled_target_of_exact_ledger_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Olean SHA256:
+d8797898086c900eb2331f0b2f2219fb651bd6c9f2719e1cdc564d018307ed2b  fresh_margin71/ExactMargin71.olean
+PASS_FRESH_BUILD
