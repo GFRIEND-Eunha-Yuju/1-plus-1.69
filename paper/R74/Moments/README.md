@@ -1,7 +1,40 @@
-# 筛和的三阶计数与四阶扣款
+# 四组配对下的筛和与计数预算
 
-**OPEN**　文章的无条件计数下界和 `Joint.Pooled N 1.699998` 都还缺证明。
-筛误差参数 er 与余因子指数 `b170 = 349999/500000` 含义不同。
+**筛误差已达标，文章的无条件计数和整数表示仍然 OPEN。**
+[四组配对的原证明](../SieveBounds/R74PairGrid.lean) 来自并行提交
+[baa685d2](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/baa685d23e67d51759f9a71f4c7fa6125d025a91)。
+已从该提交的公开源码重新编译 R74PairGrid 并核对 `target`。
+[MomentPair74.pooled](MomentPair74.lean#L12) 同时提取对所有充分大偶数成立的两个结论
+
+    Joint.Pooled N 1.699998
+    Budget64.rowFee N ≤ 1.627828987382673562.
+
+这里没有 GRH 或额外筛估计假设。筛误差参数 er 与余因子指数
+`b170 = 349999/500000` 含义不同。前缀均匀性的显式起点尚未由此给出。
+
+## 费用还差什么
+
+[budget_iff](MomentPair74.lean#L26) 把四组配对所得计数充分条件等价地写成
+
+    Peak66.pending N + adjustment N ≤ allowance N.
+
+`Peak66.pending` 已扣除 5.3207547 倍的实际返还和 232.190749692 H/log N。
+[adjustment](MomentPair74.lean#L21) 补回两条估计中对数项的差额，并计入 469.11068400000018 倍的总误差。
+[allowance](MomentPair74.lean#L17) 保留带标记的误差和首带三阶上界未用掉的余量。
+这个等价关系针对预算检验。实际计数可能更大。
+
+* [count_of_budget](MomentPair74.lean#L33) 只需阈值、偶性和上述预算。
+  [count_of_moments](MomentPair74.lean#L39) 允许用 R64A01 的四阶与五阶矩下界代替实际返还。
+* [eventual_of_pending](MomentPair74.lean#L59) 还原成一个足够的解析估计
+  `∀ᶠ N : ℕ in atTop, Even N → Peak66.pending N ≤ 65.04541559034849001137 * H N`。
+  若此上界成立，则对充分大偶数有 `3439258/10^12 * H N < D b170 N`。
+  旧的 [MomentTail74](MomentTail74.lean#L87) 只接受系数 63.56443618。
+  新预算更宽，但这项上界本身尚未证明。
+
+## 固定二阶项的独立对照
+
+四组配对改变了下文固定的二阶估计，因此不受十个系数的局限约束。
+下文中的三阶充分条件仅供旧路线对照，已不再是证明筛误差达标的必需步骤。
 
 [MomentActual74.eventual](MomentActual74.lean#L84) 将逐点切换证明接入已公开的
 [144 格三阶估计](../TripleGrid/Triples74.lean) 和 [带标记的四阶估计](../Marked/R74Quartic.lean)，
@@ -116,16 +149,17 @@ T ≤ 0.020758875399581371646 H + 3 E。缺失的上界没有作为公理引入�
 
 Lean 4.36.0，提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`。
 [项目配置](../../lakefile.toml) 锁定 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。
-十个证明模块与两个审计模块均从新源码编译通过，复用了已有上游编译对象。
+十一个证明模块与三个审计模块均从新源码编译通过，复用了已有上游编译对象。
 首次检查对照 [207e45c4](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/tree/207e45c4cd615d8c6f7a53f34f959b05c6b2c07f/paper) 核对了 22 份上游源码的哈希。
 [R73 更新](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/4fa4cc854501ebd21f26865e960e8156fe75451e) 保留了 `sharp_sum_lower` 的类型。
 使用该版本的 R73 重新编译直接引用它的 MomentPool74 和最终审计模块，复用其余五个中间模块，42 条输出与首次检查一致。
 未重建全部依赖，未独立核实每个缓存对象对应的源码版本。
 另核对了 34466cc7 中 Triples74 和 R74Quartic 两份新增依赖的源码哈希。
-[第一份审计](AuditMoment74.lean) 与[第二份审计](AuditMomentGrid74.lean) 共检查 11 个接口和 61 条公开定理的公理依赖。
-`MomentSwitch74.high` 无公理依赖，其余 60 条只依赖 propext、Classical.choice 和 Quot.sound。
+另以公开源码 R74PairGrid.lean（SHA-256 为 dd2fb525ad925a40501ade2d29f58e8a64eab43a7b982bab0cce593ea2977666）短时重新编译验证四组配对入口。
+[原始审计](AuditMoment74.lean)、[网格审计](AuditMomentGrid74.lean) 和[配对审计](AuditMomentPair74.lean) 共检查 14 个接口，输出本目录 67 条公开定理及上游 R74PairGrid.target 的公理依赖。
+`MomentSwitch74.high` 无公理依赖，其余 67 条只依赖 propext、Classical.choice 和 Quot.sound。
 
-先构建 R64、R66、R71、R73 和 R74 的 [Triple](../Triple/README.md)、[TripleGrid](../TripleGrid/README.md)、[Marked](../Marked/README.md) 所需的上游模块。
+先构建 R64、R66、R71、R73 和 R74 的 [Triple](../Triple/README.md)、[TripleGrid](../TripleGrid/README.md)、[Marked](../Marked/README.md)、[SieveBounds](../SieveBounds/README.md) 所需的上游模块及 R74PairGrid。
 从本目录执行下列命令。BUILD 指向空的外部目录，LEAN_PATH 应包含这些上游模块及 Mathlib 的编译目录。
 
 ```bash
@@ -136,10 +170,12 @@ sha256sum -c SHA256SUMS
 mkdir -p "$BUILD"
 export LEAN_PATH="$BUILD:$LEAN_PATH"
 for m in MomentPool74 MomentTail74 MomentSwitch74 MomentNet74 MomentJoint74 MomentBudget74 AuditMoment74 \
-         MomentPrice74 MomentGrid74 MomentActual74 MomentRange74 AuditMomentGrid74
+         MomentPrice74 MomentGrid74 MomentActual74 MomentRange74 AuditMomentGrid74 \
+         MomentPair74 AuditMomentPair74
 do
   lean -j2 -M22000 -DautoImplicit=false -DrelaxedAutoImplicit=false \
     --tstack=1048576 -o "$BUILD/$m.olean" "$m.lean" > "$BUILD/$m.log" 2>&1
 done
-grep -h "^'Article169\." "$BUILD/AuditMoment74.log" "$BUILD/AuditMomentGrid74.log" | diff -u declarations.txt -
+grep -h "^'Article169\." "$BUILD/AuditMoment74.log" "$BUILD/AuditMomentGrid74.log" \
+  "$BUILD/AuditMomentPair74.log" | diff -u declarations.txt -
 ```
