@@ -1,0 +1,23 @@
+2026-12-27T14:54:22+08:00
+ZhangLabCQMU
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2cf1fee7dd7f32e7bdada660d54cf8bdd9299854b1099b7962690ae3963dc45d  R72ExactReplacement46.lean
+63f69c712f0c715694b2219181ec6c8e9bba1c3e0402c2c6d46c75957cf40644  R72Repl46NoCredit.lean
+'Article169.R72ExactReplacement46.source_one_stage_credit_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.no_credit_below_deficit_plus_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.nonpositive_credit_transfer_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.signedTransferRemainder_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.absolute_transfer_lower_envelope_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.absolute_transfer_credit_must_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

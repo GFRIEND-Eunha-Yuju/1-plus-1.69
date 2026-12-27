@@ -65,6 +65,7 @@ The generated cell files provide cell coverage certificates. The targeted audit 
 - `source_credit_cannot_pay_deficit`
 - `no_credit_below_deficit_plus_error`
 - `zero_credit_transfer_fails`
+- `nonpositive_credit_transfer_fails`
 - `signedTransferRemainder_lower`
 - `absolute_transfer_lower_envelope_fails`
 - `absolute_transfer_credit_must_cover`

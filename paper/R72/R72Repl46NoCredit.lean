@@ -37,6 +37,15 @@ theorem zero_credit_transfer_fails {error : ℝ} (herror : 0 ≤ error) :
     add_pos_of_pos_of_nonneg replacementDeficit_pos herror
   simpa using hsum
 
+/-- Every nonpositive credit fails the same envelope. -/
+theorem nonpositive_credit_transfer_fails {error credit : ℝ}
+    (herror : 0 ≤ error) (hcredit : credit ≤ 0) :
+    ¬ transferEnvelope error credit := by
+  apply no_credit_below_deficit_plus_error
+  have hsum : 0 < replacementDeficit + error :=
+    add_pos_of_pos_of_nonneg replacementDeficit_pos herror
+  linarith
+
 /-- The signed progression remainder appearing in idealTable1H_eq. -/
 def signedTransferRemainder (ePar eChild eGrand : ℝ) : ℝ :=
   ePar - eChild + eGrand
@@ -75,6 +84,7 @@ theorem absolute_transfer_credit_must_cover {δ credit : ℝ}
 
 #print axioms Article169.R72ExactReplacement46.source_one_stage_credit_eq_zero
 #print axioms Article169.R72ExactReplacement46.no_credit_below_deficit_plus_error
+#print axioms Article169.R72ExactReplacement46.nonpositive_credit_transfer_fails
 #print axioms Article169.R72ExactReplacement46.signedTransferRemainder_lower
 #print axioms Article169.R72ExactReplacement46.absolute_transfer_lower_envelope_fails
 #print axioms Article169.R72ExactReplacement46.absolute_transfer_credit_must_cover
