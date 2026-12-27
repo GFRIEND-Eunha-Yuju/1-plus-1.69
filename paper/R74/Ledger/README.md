@@ -2,7 +2,32 @@
 
 **OPEN**　目前这组标量估计不能推出 `Joint.Pooled N 1.699998`。真实整数上的该命题仍待证明。这里的 `er` 是筛误差参数。文章的因子指数固定为 `b170 = 349999/500000`，主定理还需要相应的计数估计。
 
-## 联合账本的最终检验
+## 递推四阶矩上界下的反例
+
+[MarkedLedger74.lean](MarkedLedger74.lean) 结合 [29ac1e5](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/29ac1e5b9e0aea07e89f7a008137ecc65b539e18) 的 [逐素数递推](../Marked/) 和下文的联合账本。`marked_realized` 把逐点筛估计接入 `Marked`。用 b 表示四阶矩上界 q ≤ b h + 3.9 e 中的系数，d 表示恰好命中三次的点数。此处的 b 与文章指数 b170 各自独立。
+
+**注意**　下文较早的 q = 0.00195 反例不满足递推后的上界。新反例 `marked_witness` 对所有非负 b 成立，含 b = 0。
+
+```text
+(h, u, r, s, t, q, e, m, x, a, d)
+  = (1, 10⁻²⁴⁰, 0, 63.7, 0.02, 0, 0, 0, 12.902339, 0.324, 0.02)
+s = 63.7 < 63.746435269880614… = (R − 18 × 1.699998) h
+```
+
+`nonimplication` 否定了从这些实数约束推出目标的全称蕴含。`optimal_iff_cap` 对 0 ≤ b ≤ 0.001812725960232 证明可保证的最大一致下界系数恰为
+
+```text
+bestAt b = 7.296846177156140977267918 + 4.3635824526659232536982133520 × 12.9023389317
+           − 11.4294179 b − 404.54593981000418 / 10^139.
+```
+
+因此，把 b 降到零后仍缺超过 0.149169 H。这里讨论的是代入所列不等式的极限。没有证明存在使这些变量同时取到反例数值的偶数。
+
+当前 b = 0.001812725960232 时，`eventual_marked` 对所有充分大偶数证明 `Joint.Pooled N er` 和 `Budget64.rowFee N ≤ er`，其中 `1.70943620747486829983 < er < 1.70943620747486829984`。与 [R74MarkedGrid](../Marked/R74MarkedGrid.lean) 的 1.7094362074748683 相符。新增结果给出该标量接口的最优性、参数化反例和未取整系数。
+
+当前筛和系数缺口严格介于 0.16988773454762939706 和 0.16988773454762939707 之间。`pooled_of_remaining_marked` 证明在逐点条件下，若下文 [remaining](GridLedger74.lean) 达到 **0.16988773454762939707 H** 就足够。这条加权三阶矩估计仍然开放。以下旧版本按输入范围保留。
+
+## 分段退款与 144 格上界
 
 [RefundGridLedger74.lean](RefundGridLedger74.lean) 联合 [144 格上界](../TripleGrid/)、[分段退款](../Refund/)、[未取整四阶矩](../Linear/R74CommonScale.lean) 和 [早期三阶矩估计](../Triple/)。核对基线为 [64db684](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/64db68492a73dcf1b3016ebe82e5471d4d673865)。`RefundTail74.moments` 已使用退款，所以 `price` 只扣 11.4294179 倍的四阶矩，未重复加入退款。
 
@@ -100,9 +125,9 @@ R - 18 × 1.699998 = 44622504688916429880849833 / 700000000000000000000000
 
 ## 核验范围
 
-最小反例的基线为 [dffba38](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/dffba38c9e99fb84d319df2e726462a13b44fee2)，扩展使用 [207e45c](../Triple/)、[4fa4cc8](../Linear/)、[fee9738](../Refund/) 和 [a3fd2d9](../TripleGrid/)。Lean 4.36.0（`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`）在独立输出目录编译了九个模块，复用了上游依赖对象。项目的 Mathlib 版本约定见 [R66](../../R66/README.md)。[63 条公理输出](declarations.txt) 仅含 Lean 三条标准公理，具体假设见定理类型。全库源码重建尚未核验，公开依赖情况见 [R73 记录](../../R73/public_branch_producer_graph_20261227.md)。
+最小反例的基线为 [dffba38](https://github.com/GFRIEND-Eunha-Yuju/1-plus-1.69/commit/dffba38c9e99fb84d319df2e726462a13b44fee2)，扩展使用 [207e45c](../Triple/)、[4fa4cc8](../Linear/)、[fee9738](../Refund/) 和 [a3fd2d9](../TripleGrid/)。Lean 4.36.0（`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`）在独立输出目录编译了十个模块，复用了上游依赖对象。项目的 Mathlib 版本约定见 [R66](../../R66/README.md)。[72 条公理输出](declarations.txt) 仅含 Lean 三条标准公理，具体假设见定理类型。全库源码重建尚未核验，公开依赖情况见 [R73 记录](../../R73/public_branch_producer_graph_20261227.md)。
 
-在本目录运行以下命令。先将 `LEAN_PATH` 指向已编译的 Article169、R70/R71、[R74 Triple](../Triple/)、[R74 Linear](../Linear/)、[R74 Refund](../Refund/) 和 [R74 TripleGrid](../TripleGrid/) 模块及其依赖，并将 `OUT` 设为单独的空目录。
+在本目录运行以下命令。先将 `LEAN_PATH` 指向已编译的 Article169、R70/R71、[R74 Triple](../Triple/)、[R74 Linear](../Linear/)、[R74 Refund](../Refund/) 、[R74 TripleGrid](../TripleGrid/) 和 [R74 Marked](../Marked/) 模块及其依赖，并将 `OUT` 设为单独的空目录。
 
 ```bash
 set -eu
@@ -110,7 +135,7 @@ sha256sum -c SHA256SUMS
 export LEAN_PATH="${OUT:?}:${LEAN_PATH:?}"
 for mod in MinimalPooledNonImplication74 PooledLedgerCheck74 RawPooledInterface74 \
     TripleLedgerCountermodel74 TripleReserve74 CommonLedger74 \
-    GridLedger74 GridApplication74 RefundGridLedger74
+    GridLedger74 GridApplication74 RefundGridLedger74 MarkedLedger74
 do
   lean -j2 -M16000 -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=65536 \
     -o "$OUT/$mod.olean" "$mod.lean"
