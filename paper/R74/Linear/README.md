@@ -1,5 +1,9 @@
 # Joint coefficients and the common density scale
 
+The [joint refund extension](JOINT.md) improves the eventual sieve error to
+**1.709527360509444978**. The four base modules and their original result
+are documented below.
+
 For some natural number `n₀ ≥ threshold`, every even `N ≥ n₀` satisfies
 `Joint.Pooled N 1.709895341166445926` and
 `Budget64.rowFee N ≤ 1.709895341166445926`.
