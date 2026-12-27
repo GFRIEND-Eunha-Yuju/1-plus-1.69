@@ -75,6 +75,7 @@ if __name__=='__main__':
     check_records()
     import subprocess, sys
     subprocess.run([sys.executable, '-B', str(ROOT/'paper/R64/replay.py')], check=True)
+    subprocess.run([sys.executable, '-B', str(ROOT/'paper/R65/replay.py')], check=True)
     for n in ['clean1','clean3']:
         require('STATS 336 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
