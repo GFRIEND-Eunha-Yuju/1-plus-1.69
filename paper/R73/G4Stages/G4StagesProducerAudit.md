@@ -48,3 +48,11 @@ Final minus R73         = 3519369241902 / 10^15
 ## Conclusion
 
 The selector assembly was not the missing piece. The remaining G4 obligation is a genuine analytic producer problem, with an additional credit mismatch between the R73 audit ABI and `FinalBinders.G4Stages`. The current files do not close `G4Stages`.
+
+## Direct source scan of the current main tree
+
+A source-only scan of the current main tree found exactly four references to rank7Rounded. They are its definition, creditGate_rank7Rounded, the FinalBinders.G4Stages declaration, and the RootFinalCond consumer. No producer theorem refers to rank7Rounded.
+
+H03 occurs only at its definition and at the two Hbox consumer binders. The selector-indexed h03 binder occurs in the R2-FL, Hbox, Mass8, No-G8, and R2-PZA4 assembly theorems. The exact target assembly theorem stageInputsPZA4Even_of_R2FL_main receives h03 and hmain as inputs and returns StageInputsPZA4Even.
+
+The nine direct StageInputsPZA4Even assembly conclusions in the source are stageInputsPZA4Even_of_R2FL_main, stageInputsPZA4Even_of_R2FL_inf, stageInputsPZA4Even_of_R2FL_box, stageInputsPZA4Even_of_R2FL_Phi, stageInputsPZA4Even_of_R2FL_wts, stageInputsPZA4Even_of_R2FL_tent, stageInputsPZA4Even_of_R2_main, stageInputsPZA4Even_of_R2FL_noG8, and stageInputsPZA4Even_of_R2. Each has an analytic or certificate input for stage zero and the first four increments. None directly supplies the final G4FreeWitness.rank7Rounded function.
