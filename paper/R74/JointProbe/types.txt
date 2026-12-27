@@ -1,0 +1,521 @@
+
+-- PooledProbe74.lean
+
+Article169.Joint.full_lower : ∀ (N : ℕ) (c : ℝ) (w : ℕ → ℝ),
+  Article169.Bonferroni.lower N c (Article169.Sift.small N c).card w =
+    Article169.Sift.sumAP N (Article169.Sift.small N c) w
+def Article169.Joint.Pooled : ℕ → ℝ → Prop :=
+fun N er =>
+  ∃ k,
+    (Article169.R - 18 * er) * Article169.H N ≤
+      Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Joint.combined N)
+def Article169.R : ℝ :=
+66042479488916429880849833 / 700000000000000000000000
+Article169.Bonferroni.lower_le : ∀ (N : ℕ) (c : ℝ) (k : ℕ) (w : ℕ → ℝ),
+  Article169.Bonferroni.lower N c k w ≤ Article169.Sift.sumAP N (Article169.Sift.small N c) w
+Article169.Joint.pooled_iff : ∀ (N : ℕ) (er M : ℝ),
+  Article169.Joint.Pooled N er ↔
+    (Article169.R - 18 * er) * Article169.H N ≤
+      M * Article169.Q11.density (Article169.Sift.small N Article169.Sift.ordinary) +
+        Article169.Sift.remainder N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) M
+@Article169.Joint.from_rows : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    ∀ {skip : Bool},
+      Article169.FiniteSieve.RowsAt skip N → Article169.Joint.Pooled N (Article169.Budget.reserve skip + 1 / 10 ^ 100)
+@Article169.Rows64.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    ∀ (six : Bool) (e : ℝ),
+      Article169.Rows64.deficit N six ≤ 18 * (e - Article169.R64A15.feeR six) * Article169.H N →
+        Article169.Joint.Pooled N e
+@Article169.Explicit64.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Explicit64.Cut N → Article169.Joint.Pooled N 1.788849708069
+@Article169.Pool64.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.788849708069
+@Article169.R64A01.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.7893256407541
+@Article169.Pool66.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.769513949050
+@Article169.R66A01.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.784801944463
+@Article169.R66A03.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.783409177651
+@Article169.R66A08.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.788800835937165
+@Article169.R66A09.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.788700813423179
+@Article169.R66A10.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.788681815056
+@Article169.Peak66.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.723683277664
+@Article169.Strong66.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.710929119554
+@Article169.Strong66.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Prefix54.Uniform N →
+        63.549675117915 * Article169.H N <
+          Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+Article169.Strong66.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N →
+    63.549675117915 * Article169.H N + 232.190749692 * (Article169.H N / Real.log ↑N) +
+          5.3207547 * Article169.Third58.refund N <
+        Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) ∧
+      Article169.Joint.Pooled N 1.710929119554
+@Article169.R70A06.sieve : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      63.89133247382543 * Article169.H N + 232.26573920932482 * (Article169.H N / Real.log ↑N) +
+              5.3207547 * Article169.Third58.refund N -
+            398.3686379201258 * Article169.Charge55.totalErr N -
+          16.4389292 * Article169.Base58.triples N <
+        Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+@Article169.R71A10.explicit_sharp : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Base58.triples N ≤ 207588755618e-13 * Article169.H N + 3 * Article169.Charge55.totalErr N
+@Article169.Band55.small_error : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Article169.Prefix54.Uniform N → Article169.Charge55.totalErr N ≤ Article169.H N / 10 ^ 139
+Article169.Prefix54.eventual : ∀ᶠ (N : ℕ) in Filter.atTop, Article169.Prefix54.Uniform N
+@Article169.R73PooledSharperAudit.sharp_sum_lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Prefix54.Uniform N →
+        63.55007878819 * Article169.H N <
+          Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+@Article169.R73PooledSharperAudit.pooled_sharper : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.710906694
+def Article169.Budget64.rowFee : ℕ → ℝ :=
+fun N => (Article169.R - Article169.Budget64.S N / Article169.H N) / 18
+@Article169.Budget64.exact_rows : ∀ {N : ℕ},
+  Article169.threshold ≤ N → ∀ (e : ℝ), Article169.Joint.Pooled N e ↔ Article169.Budget64.rowFee N ≤ e
+@Article169.Joint.from_groups : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    ∀ {er ea eb : ℝ},
+      Article169.Joint.Pooled N er →
+        Article169.Joint.Groups N ea →
+          Article169.Pricing.Upper N eb →
+            1 / 10 ^ 98 ≤ ea →
+              er + ea + eb + 1 / 10 ^ 98 ≤ 1 / 25000 →
+                3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+@Article169.R74TriplePooled.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.71010561582766288
+@Article169.Triples74Refund.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.70952732500658742075
+@Article169.R74MarkedGrid.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Prefix54.Uniform N → Article169.Joint.Pooled N 1.7094362074748683
+Article169.R74MarkedGrid.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N → Article169.Joint.Pooled N 1.7094362074748683 ∧ Article169.Budget64.rowFee N ≤ 1.7094362074748683
+@Article169.R74Quartic.bound : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Quartic70.fourth N ≤ 1812725960232e-15 * Article169.H N + 3.9 * Article169.Charge55.totalErr N
+def Article169.Budget64.S : ℕ → ℝ :=
+fun N => Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+def Article169.Joint.Groups : ℕ → ℝ → Prop :=
+fun N e =>
+  (∀ (i : ℕ),
+      3 ≤ i →
+        i < 12 →
+          Article169.Angle.reduced N (Article169.Pricing.charge N) i ≤
+            (Article169.Angle.p i + 16 / 25 * e) * Article169.H N) ∧
+    ∀ i < 19,
+      ∑ q ∈ Article169.Angle.live N, Article169.Pricing.charge N i (N - q) ≤
+        (Article169.Angle.a i + 16 / 25 * e) * Article169.H N
+def Article169.Pricing.Upper : ℕ → ℝ → Prop :=
+fun N e =>
+  ↑(Article169.OffDiagonal.count N) ≤ (Article169.Pricing.adjusted * Real.log (500000 / 349999) + e) * Article169.H N
+def Article169.Sharp54.bill : ℕ → ℝ :=
+fun N =>
+  Article169.Top.total N + 18 * ↑(Article169.OffDiagonal.count N) - Article169.J07a.credit N - Article169.V17.saving N
+def Article169.b170 : ℝ :=
+349999 / 500000
+def Article169.Statement312 : Prop :=
+∀ (N : ℕ), Even N → Article169.E 7 14000 ≤ N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.PooledProbe74.full_max : ∀ (N : ℕ) (c : ℝ) (w : ℕ → ℝ) (k : ℕ),
+  Article169.Bonferroni.lower N c k w ≤ Article169.Bonferroni.lower N c (Article169.Sift.small N c).card w
+Article169.PooledProbe74.pooled_iff : ∀ (N : ℕ) (er : ℝ),
+  Article169.Joint.Pooled N er ↔ (Article169.R - 18 * er) * Article169.H N ≤ Article169.Budget64.S N
+@Article169.PooledProbe74.mono : ∀ {N : ℕ} {x y : ℝ},
+  0 ≤ Article169.H N → x ≤ y → Article169.Joint.Pooled N x → Article169.Joint.Pooled N y
+@Article169.PooledProbe74.feasible : ∀ {N : ℕ},
+  Article169.threshold ≤ N → {er | Article169.Joint.Pooled N er} = Set.Ici (Article169.Budget64.rowFee N)
+@Article169.PooledProbe74.reverse_fails : ∀ {N : ℕ},
+  Article169.threshold ≤ N → ∃ x y, x < y ∧ Article169.Joint.Pooled N y ∧ ¬Article169.Joint.Pooled N x
+@Article169.R74Quartic.bound : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Quartic70.fourth N ≤ 1812725960232e-15 * Article169.H N + 3.9 * Article169.Charge55.totalErr N
+@Article169.MarkedRank74.saved_nonneg : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → 0 ≤ Article169.MarkedRank74.saved N
+@Article169.MarkedRank74.ranks : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.6015243872328663122510436 * Article169.H N + 0.60414579401715 * (Article169.H N / Real.log ↑N) +
+                3 * Article169.Base58.triples N +
+              Article169.MarkedRank74.saved N -
+            25.7307399 * Article169.Charge55.totalErr N -
+          Article169.Rank70.debit N <
+        ↑(Article169.Band59.short N).card
+@Article169.MarkedRank74.short : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.6240239589690363122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+              Article169.MarkedRank74.saved N -
+            34.7307399 * Article169.Charge55.totalErr N -
+          Article169.Rank70.debit N <
+        ↑(Article169.Band59.short N).card
+@Article169.MarkedRank74.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      ∀ {b : ℝ},
+        Article169.Band59.index ≤ b →
+          0.6240239589690363122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+                  Article169.MarkedRank74.saved N -
+                34.7307399 * Article169.Charge55.totalErr N -
+              Article169.Rank70.debit N <
+            ↑(Article169.D b N)
+Article169.MarkedRank74.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N → 0.6240239589690363122510435 * Article169.H N - Article169.Rank70.debit N < ↑(Article169.D Article169.b170 N)
+@Article169.MarkedRank74.count_of_debit : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Rank70.debit N + 34.7307399 * Article169.Charge55.totalErr N ≤
+          0.6240205197110363122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+            Article169.MarkedRank74.saved N →
+        3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+@Article169.QuarticEnvelope74.bound : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Quartic70.fourth N ≤
+        18127252336441469372391e-25 * Article169.H N + 3.9 * Article169.Charge55.totalErr N
+@Article169.RankBalance74.actual : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.6239976472622834122510435 * Article169.H N - Article169.RankBalance74.cost N < ↑(Article169.D Article169.b170 N)
+def Article169.RankBalance74.cost : ℕ → ℝ :=
+fun N => Article169.RankBalance74.ranks N + 34.7307399 * Article169.Charge55.totalErr N
+def Article169.RankBalance74.ranks : ℕ → ℝ :=
+fun N => Article169.R66A11.rankWeight N 3 + Article169.R66A11.rankWeight N 4 - Article169.R71A15.lowSpill N
+def Article169.MarkedRank74.saved : ℕ → ℝ :=
+fun N =>
+  Article169.R71A15.lowSpill N +
+      4 *
+        (18127252336441469372391e-25 * Article169.H N + 3.9 * Article169.Charge55.totalErr N -
+          Article169.Quartic70.fourth N) +
+    0.3769133 * (Article169.Base60.missed N - (1228265e-8 * Article169.H N - 3 * Article169.Charge55.totalErr N))
+@Article169.MarkedRank74.same_cost : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.6240239589690363122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) -
+          Article169.RankBalance74.cost N <
+        ↑(Article169.D Article169.b170 N)
+Article169.MarkedRank74.gain : 0.6240239589690363122510436 - 0.6239976472622834122510435 = 263117067529000000001e-25
+@Article169.MarkedRank74.count_of_cost : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.RankBalance74.cost N ≤
+          0.6240205197110363122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) →
+        3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+
+-- JointRankAudit74.lean
+
+Article169.Joint.full_lower : ∀ (N : ℕ) (c : ℝ) (w : ℕ → ℝ),
+  Article169.Bonferroni.lower N c (Article169.Sift.small N c).card w =
+    Article169.Sift.sumAP N (Article169.Sift.small N c) w
+def Article169.Joint.Pooled : ℕ → ℝ → Prop :=
+fun N er =>
+  ∃ k,
+    (Article169.R - 18 * er) * Article169.H N ≤
+      Article169.Bonferroni.lower N Article169.Sift.ordinary k (Article169.Joint.combined N)
+@Article169.Budget64.exact_rows : ∀ {N : ℕ},
+  Article169.threshold ≤ N → ∀ (e : ℝ), Article169.Joint.Pooled N e ↔ Article169.Budget64.rowFee N ≤ e
+@Article169.Pool74.raw : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      65.0454754579739015423689776 * Article169.H N +
+                  234.6753261502576093904840845060330576554 * (Article169.H N / Real.log ↑N) +
+                5.3207547 * Article169.Third58.refund N +
+              3.169811299999 * Article169.R70A12.markedErr N +
+            35.7946184 * Article169.Pool74.slack N -
+          469.11068400000018 * Article169.Charge55.totalErr N <
+        Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+@Article169.Pool74.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Prefix54.Uniform N →
+        65.04547545797390 * Article169.H N <
+          Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N)
+Article169.Pool74.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N →
+    65.04547545797390 * Article169.H N <
+        Article169.Sift.sumAP N (Article169.Sift.small N Article169.Sift.ordinary) (Article169.Joint.combined N) ∧
+      Article169.Joint.Pooled N 1.627829100662 ∧ Article169.Joint.Pooled N 1.699998
+@Article169.R74PairGrid.shared : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      9.076109170421324793946633 * Article169.H N +
+                  4.337924202956641294216645352 *
+                    (Article169.T09.X N * Article169.Q11.density (Article169.Sift.small N Article169.Sift.ordinary)) +
+                5.3207547 * Article169.Third58.refund N +
+              3.169811299999 * Article169.R70A12.markedErr N +
+            35.7946184 * Article169.R74PairGrid.unused N -
+          469.11068400000018 * Article169.Charge55.totalErr N ≤
+        Article169.Budget64.S N
+@Article169.R74PairGrid.finite : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      65.0454774969924900113899303792814504584 * Article169.H N + Article169.R74PairGrid.bonus N -
+          469.11068400000018 * Article169.Charge55.totalErr N ≤
+        Article169.Budget64.S N
+@Article169.R74PairGrid.pooled : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Prefix54.Uniform N →
+        Article169.Joint.Pooled N 1.627828987382673562 ∧ Article169.Joint.Pooled N 1.699998
+Article169.R74PairGrid.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N →
+    65.04547749699249001138 * Article169.H N < Article169.Budget64.S N ∧
+      Article169.Joint.Pooled N 1.627828987382673562 ∧
+        Article169.Joint.Pooled N 1.699998 ∧ Article169.Budget64.rowFee N ≤ 1.627828987382673562
+@Article169.Count74.ranks : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.600950386390242 * Article169.H N + 0.60414579401715 * (Article169.H N / Real.log ↑N) +
+              3 * Article169.Base58.triples N -
+            25.7307399 * Article169.Charge55.totalErr N -
+          Article169.Rank70.debit N <
+        ↑(Article169.Band59.short N).card
+@Article169.Count74.rank_count : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.663227013075642 * Article169.H N + 0.60414579401715 * (Article169.H N / Real.log ↑N) -
+              3 * Article169.Pool74.slack N -
+            16.7307399 * Article169.Charge55.totalErr N -
+          Article169.Rank70.debit N <
+        ↑(Article169.D Article169.b170 N)
+@Article169.Count74.short : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.623449958126412 * Article169.H N + 0.62664536575309 * (Article169.H N / Real.log ↑N) -
+            34.7307399 * Article169.Charge55.totalErr N -
+          Article169.Rank70.debit N <
+        ↑(Article169.Band59.short N).card
+@Article169.Count74.joint : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      3 *
+            (65.04547545797390154 * Article169.H N + Article169.Count74.correction N -
+                469.11068400000018 * Article169.Charge55.totalErr N -
+              Article169.Sharp54.bill N) +
+          35.7946184 *
+            (0.663227013075642 * Article169.H N + 0.60414579401715 * (Article169.H N / Real.log ↑N) -
+                16.7307399 * Article169.Charge55.totalErr N -
+              Article169.Rank70.debit N) <
+        89.7946184 * ↑(Article169.D Article169.b170 N)
+def Article169.Count74.Budget : ℕ → Prop :=
+fun N =>
+  Article169.Sharp54.bill N + 469.11068400000018 * Article169.Charge55.totalErr N ≤
+      65.04541355132990154 * Article169.H N + Article169.Count74.correction N + 35.7946184 * Article169.Pool74.slack N ∨
+    Article169.Rank70.debit N + 34.7307399 * Article169.Charge55.totalErr N ≤
+        0.623446518868412 * Article169.H N + 0.62664536575309 * (Article169.H N / Real.log ↑N) ∨
+      3 *
+            (Article169.Sharp54.bill N + 469.11068400000018 * Article169.Charge55.totalErr N -
+              Article169.Count74.correction N) +
+          35.7946184 *
+            (Article169.Rank70.debit N + 16.7307399 * Article169.Charge55.totalErr N -
+              0.60414579401715 * (Article169.H N / Real.log ↑N)) ≤
+        (3 * 65.04541355132990154 + 35.7946184 * 0.663223573817642) * Article169.H N
+def Article169.Statement312 : Prop :=
+∀ (N : ℕ), Even N → Article169.E 7 14000 ≤ N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+def Article169.Reduction74.cost : ℕ → ℝ :=
+fun N => Article169.R66A12.bill N (Article169.R70A04.price N) + Article169.Panel74.tail N
+def Article169.Reduction74.Remaining : ℕ → Prop :=
+fun N =>
+  Article169.Reduction74.cost N + (34.7307399 + 41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N ≤
+    0.618006499365125 * Article169.H N + 0.62664536575309 * (Article169.H N / Real.log ↑N)
+def Article169.MarkedRank74.saved : ℕ → ℝ :=
+fun N =>
+  Article169.R71A15.lowSpill N +
+      4 *
+        (18127252336441469372391e-25 * Article169.H N + 3.9 * Article169.Charge55.totalErr N -
+          Article169.Quartic70.fourth N) +
+    0.3769133 * (Article169.Base60.missed N - (1228265e-8 * Article169.H N - 3 * Article169.Charge55.totalErr N))
+def Article169.MarkedReduction74.Remaining : ℕ → Prop :=
+fun N =>
+  Article169.Reduction74.cost N + (34.7307399 + 41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N ≤
+    0.6185805002077493122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+      Article169.MarkedRank74.saved N
+def Article169.JointRank74.rowCredit : ℕ → ℝ :=
+fun N =>
+  55.9693683265151958491167262140640071610207185495416 * (Article169.H N / Real.log ↑N) +
+      5.3207547 * Article169.Third58.refund N +
+    3.169811299999 * Article169.R70A12.markedErr N
+def Article169.JointRank74.rowNet : ℕ → ℝ :=
+fun N =>
+  65.04547749699249001138 * Article169.H N + Article169.JointRank74.rowCredit N -
+      469.11068400000018 * Article169.Charge55.totalErr N -
+    Article169.Sharp54.bill N
+def Article169.JointRank74.rankNet : ℕ → ℝ :=
+fun N =>
+  0.658360829561892974279682432 * Article169.H N +
+          0.666422255849401385566806518337971361168 * (Article169.H N / Real.log ↑N) +
+        Article169.MarkedRank74.saved N -
+      (16.7307399 + 41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N -
+    Article169.Reduction74.cost N
+@Article169.Pool74.pooled_of_le : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Prefix54.Uniform N → ∀ {f : ℝ}, 1.627829100662 ≤ f → Article169.Joint.Pooled N f
+Article169.Pool74.pooled : ∀ᶠ (N : ℕ) in Filter.atTop, Even N → Article169.Joint.Pooled N 1.699998
+@Article169.R74PairGrid.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Prefix54.Uniform N → 65.04547749699249001138 * Article169.H N < Article169.Budget64.S N
+Article169.R74PairGrid.target : ∀ᶠ (N : ℕ) in Filter.atTop, Even N → Article169.Joint.Pooled N 1.699998
+@Article169.R74PairGrid.count_of_bill : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Sharp54.bill N + 469.11068400000018 * Article169.Charge55.totalErr N ≤
+          65.04541559034849001138 * Article169.H N + Article169.R74PairGrid.bonus N →
+        3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.Count74.statement : (∀ (N : ℕ), Even N → Article169.threshold ≤ N → Article169.Count74.Budget N) →
+  Article169.Statement312
+@Article169.Reduction74.price : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Rank70.debit N ≤
+        Article169.Reduction74.cost N + 5440019503287e-15 * Article169.H N +
+          (41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N
+Article169.Reduction74.printed : (∀ (N : ℕ), Even N → Article169.threshold ≤ N → Article169.Reduction74.Remaining N) →
+  Article169.Statement312
+@Article169.MarkedReduction74.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      ∀ {b : ℝ},
+        Article169.Band59.index ≤ b →
+          0.6185839394657493122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+                  Article169.MarkedRank74.saved N -
+                (34.7307399 + 41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N -
+              Article169.Reduction74.cost N <
+            ↑(Article169.D b N)
+@Article169.MarkedReduction74.stronger_allowance : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      0.618006499365125 * Article169.H N + 0.62664536575309 * (Article169.H N / Real.log ↑N) +
+          5740008426243122510436e-25 * Article169.H N ≤
+        0.6185805002077493122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+          Article169.MarkedRank74.saved N
+@Article169.MarkedReduction74.of_old : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Reduction74.Remaining N → Article169.MarkedReduction74.Remaining N
+@Article169.MarkedReduction74.count : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.MarkedReduction74.Remaining N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.MarkedReduction74.printed : (∀ (N : ℕ),
+    Even N → Article169.threshold ≤ N → Article169.MarkedReduction74.Remaining N) →
+  Article169.Statement312
+Article169.MarkedReduction74.eventual : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N →
+    0.6185839394657493122510435 * Article169.H N - Article169.Reduction74.cost N < ↑(Article169.D Article169.b170 N)
+Article169.MarkedReduction74.count_of_cost : (∀ᶠ (N : ℕ) in Filter.atTop,
+    Even N → Article169.Reduction74.cost N ≤ 0.6185805002077493122510435 * Article169.H N) →
+  ∀ᶠ (N : ℕ) in Filter.atTop, Even N → 3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+@Article169.JointRank74.pointwise : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Charge55.totalErr N ≤ 276915932938307454e-20 * Article169.H N → Article169.Joint.Pooled N 1.699998
+@Article169.JointRank74.fee : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Prefix54.Uniform N → Article169.Budget64.rowFee N < 1.62782898738267356134
+Article169.JointRank74.pooled : ∀ᶠ (N : ℕ) in Filter.atTop,
+  Even N → ∀ (er : ℝ), 1.62782898738267356134 ≤ er → Article169.Joint.Pooled N er
+Article169.JointRank74.target : ∀ᶠ (N : ℕ) in Filter.atTop, Even N → Article169.Joint.Pooled N 1.699998
+@Article169.JointRank74.rank : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.JointRank74.rankNet N - 3 * Article169.R74PairGrid.unused N < ↑(Article169.D Article169.b170 N)
+@Article169.JointRank74.joint : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      3 * Article169.JointRank74.rowNet N + 35.7946184 * Article169.JointRank74.rankNet N <
+        89.7946184 * ↑(Article169.D Article169.b170 N)
+@Article169.JointRank74.count : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      89.7946184 * (3439258 / 10 ^ 12 * Article169.H N) ≤
+          3 * Article169.JointRank74.rowNet N + 35.7946184 * Article169.JointRank74.rankNet N →
+        3439258 / 10 ^ 12 * Article169.H N < ↑(Article169.D Article169.b170 N)
+Article169.JointRank74.printed : (∀ (N : ℕ),
+    Even N →
+      Article169.threshold ≤ N →
+        Article169.MarkedReduction74.Remaining N ∨
+          89.7946184 * (3439258 / 10 ^ 12 * Article169.H N) ≤
+            3 * Article169.JointRank74.rowNet N + 35.7946184 * Article169.JointRank74.rankNet N) →
+  Article169.Statement312
+
+-- RetainedAudit74.lean
+
+def Article169.Retained74.panelCredit : ℕ → ℝ :=
+fun N =>
+  Article169.Panel74.surplus N +
+      (Article169.Panel74.unused N -
+        (946797650831e-15 * Article169.H N - 589 / 2547 * Article169.Charge55.totalErr N)) +
+    (Article169.R66A11.rankWeight N 3 + Article169.R66A11.rankWeight N 4 - Article169.Rank70.debit N)
+def Article169.Retained74.tripleCredit : ℕ → ℝ :=
+fun N =>
+  3 *
+    (Article169.Base58.triples N -
+      (749985724539e-14 * (Article169.H N + 0.99999999999 * (Article169.H N / Real.log ↑N)) -
+        3 * Article169.Charge55.totalErr N))
+def Article169.Retained74.direct : ℕ → ℝ :=
+fun N =>
+  0.6185839394657493122510436 * Article169.H N + 0.6266453657530950042826383 * (Article169.H N / Real.log ↑N) +
+            Article169.MarkedRank74.saved N +
+          Article169.Retained74.panelCredit N +
+        Article169.Retained74.tripleCredit N -
+      (34.7307399 + 41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N -
+    Article169.Reduction74.cost N
+def Article169.Retained74.row : ℕ → ℝ :=
+fun N => (Article169.JointRank74.rowNet N + 35.7946184 * Article169.R74PairGrid.unused N) / 18
+def Article169.Retained74.best : ℕ → ℝ :=
+fun N =>
+  Max.max (Article169.Retained74.direct N)
+    (Max.max ((Article169.JointRank74.rowNet N + 35.7946184 * Article169.R74PairGrid.unused N) / 18)
+      ((3 * Article169.JointRank74.rowNet N +
+          35.7946184 * (Article169.JointRank74.rankNet N + Article169.Retained74.panelCredit N)) /
+        89.7946184))
+@Article169.Retained74.panel_nonneg : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → 0 ≤ Article169.Retained74.panelCredit N
+@Article169.Retained74.price : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.Rank70.debit N + Article169.Retained74.panelCredit N ≤
+        Article169.Reduction74.cost N + 5440019503287e-15 * Article169.H N +
+          (41 / 566 + 589 / 2547) * Article169.Charge55.totalErr N
+@Article169.Retained74.triple_nonneg : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → 0 ≤ Article169.Retained74.tripleCredit N
+@Article169.Retained74.lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → ∀ {b : ℝ}, Article169.Band59.index ≤ b → Article169.Retained74.direct N < ↑(Article169.D b N)
+@Article169.Retained74.joint : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      3 * Article169.JointRank74.rowNet N +
+          35.7946184 * (Article169.JointRank74.rankNet N + Article169.Retained74.panelCredit N) <
+        89.7946184 * ↑(Article169.D Article169.b170 N)
+@Article169.Retained74.best_lower : ∀ {N : ℕ},
+  Article169.threshold ≤ N → Even N → Article169.Retained74.best N < ↑(Article169.D Article169.b170 N)
+@Article169.Retained74.two_routes : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N → Article169.Retained74.best N = Max.max (Article169.Retained74.direct N) (Article169.Retained74.row N)
+@Article169.Retained74.of_remaining : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      Article169.MarkedReduction74.Remaining N → 3439258 / 10 ^ 12 * Article169.H N ≤ Article169.Retained74.best N
+Article169.Retained74.printed : (∀ (N : ℕ),
+    Even N → Article169.threshold ≤ N → 3439258 / 10 ^ 12 * Article169.H N ≤ Article169.Retained74.best N) →
+  Article169.Statement312
+@Article169.Retained74.test_iff : ∀ {N : ℕ},
+  Article169.threshold ≤ N →
+    Even N →
+      ∀ (x : ℝ), x ≤ Article169.Retained74.best N ↔ x ≤ Article169.Retained74.direct N ∨ x ≤ Article169.Retained74.row N
+Article169.Retained74.printed_of_two : (∀ (N : ℕ),
+    Even N →
+      Article169.threshold ≤ N →
+        3439258 / 10 ^ 12 * Article169.H N ≤ Article169.Retained74.direct N ∨
+          3439258 / 10 ^ 12 * Article169.H N ≤ Article169.Retained74.row N) →
+  Article169.Statement312
