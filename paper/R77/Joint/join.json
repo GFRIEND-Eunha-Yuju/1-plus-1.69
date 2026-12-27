@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Sieve77"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Sieve77.pooled_of_error",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → Charge55.totalErr N ≤ 0.03253601000935197 * H N → Joint.Pooled N 1.699998",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N) (hb : Charge55.totalErr N ≤ 0.03253601000935197 * H N)",
+    "type": "Joint.Pooled N 1.699998",
+    "call": "$target hn he hb"
+  }
+}
