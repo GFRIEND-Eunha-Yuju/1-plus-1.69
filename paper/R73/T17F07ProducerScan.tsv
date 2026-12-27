@@ -1,0 +1,10 @@
+name	result	input	classification	source
+Independent.t17Data_of_axis	T17Data	TPaper	interface	support/R03/TopaAxis.lean:42
+Independent.f07Data_of_axis	F07Data	FPaper	interface	support/R03/ForumAxis.lean:55
+Independent.makeT	T17Data	TopaPublication	interface	support/R03/ArticleInputs.lean:72
+Independent.makeF	F07Data	ForumPublication	interface	support/R03/ArticleInputs.lean:73
+Independent.f07Data_of_fricke	F07Data	F07Core	interface	support/R03/FrickeBasis.lean:91
+Independent.paired_system	T17Data ∧ F07Data	Common23	interface	support/R03/CommonSystem.lean:40
+R32.SourcesR32.data	T17Data ∧ F07Data	TwoCusps.Theorem23 + EstimateDI + EstimateDI	interface	support/R32/SourcesR32.lean:90-100
+R14.Proven.topa	Topa24	none	nullary candidate, wrong result type	support/R14/Kernels14.lean:79
+R14.Proven.second	Audit235.Printed2 false ∧ Audit235.Printed2 true	none	nullary candidate, wrong result type	support/R14/Kernels14.lean:81
