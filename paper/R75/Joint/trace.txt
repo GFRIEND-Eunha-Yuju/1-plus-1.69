@@ -1,0 +1,6 @@
+root=Article169.Pool75.eventual visited=79477 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Rank75.floor_count visited=58449 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Count75.eventual visited=86040 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Close75.obstruction visited=86364 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Close75.printed visited=60905 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Close75.public_point visited=60926 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
