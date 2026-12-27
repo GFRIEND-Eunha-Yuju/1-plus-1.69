@@ -1,0 +1,5 @@
+import R72ExactReplacement46
+
+#print axioms Article169.R72ExactReplacement46.exact_replacement_budget
+#print axioms Article169.R72ExactReplacement46.credit_must_cover_deficit_plus_error
+#print axioms Article169.R72ExactReplacement46.existing_row_budget_fails

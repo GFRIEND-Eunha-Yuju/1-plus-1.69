@@ -1,0 +1,6 @@
+'Article169.R72ExactReplacement46.exact_replacement_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72ExactReplacement46.credit_must_cover_deficit_plus_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Article169.R72ExactReplacement46.existing_row_budget_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard anonymous peak 269448 KiB, duration 45.31s
