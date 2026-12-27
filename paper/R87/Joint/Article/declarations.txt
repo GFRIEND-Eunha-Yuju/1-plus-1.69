@@ -1,0 +1,6 @@
+'Article169.Price87.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Price87.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Price87.price_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Price87.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Price87.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Price87.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
