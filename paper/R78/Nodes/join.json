@@ -1,0 +1,11 @@
+{
+  "imports": ["Nodes78"],
+  "opens": ["Article169", "Article169.Nodes78"],
+  "theorem": "Article169.Nodes78.pooled",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → Interior N → Endpoint N → Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N) (hi : Interior N) (ht : Endpoint N)",
+    "type": "Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+    "call": "$target hn he hi ht"
+  }
+}

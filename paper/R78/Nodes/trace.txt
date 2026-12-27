@@ -1,0 +1,5 @@
+root=Article169.Nodes78.positive visited=52207 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Nodes78.pooled visited=52245 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Nodes78.locate visited=52250 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Nodes78.of_nodes visited=52251 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Nodes78.eventual visited=75983 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
