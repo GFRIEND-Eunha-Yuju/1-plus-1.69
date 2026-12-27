@@ -4,7 +4,7 @@ import Strong66
 
     Every decimal below is parsed by Lean as an exact rational.  The file
     deliberately separates the old copied reserve, the Reserve70 coefficients,
-    and the 10x transcription error in the fifth Tail70 charge.  It is an
+    and the 10x transcription direction in the fifth Tail70 charge. The Lean source coefficient is 2.1712685, while 0.21712685 is the lower copied ledger label.  It is an
     arithmetic audit only.  It does not assert the missing analytic estimates.
 -/
 namespace Article169.RationalLedger71
@@ -29,7 +29,7 @@ noncomputable section
    3.5637923 * 0.034966124298198 +
    9.8855100 * 0.046502305868881 +
    4.6163702 * 0.008836846216273 +
-   0.21712685 * 0.027059116485093 +
+   2.1712685 * 0.027059116485093 +
    7.9385194 * 0.045980433897535 +
    3.9004695 * 0.026649175398349
  def copiedMixedCharge : ℚ :=
@@ -37,7 +37,7 @@ noncomputable section
    3.5637923 * 0.034966124298198 +
    9.8855100 * 0.046502305868881 +
    4.6163702 * 0.008836846216273 +
-   2.1712685 * 0.027059116485093 +
+   0.21712685 * 0.027059116485093 +
    7.9385194 * 0.045980433897535 +
    3.9004695 * 0.026649175398349
 
@@ -109,14 +109,14 @@ noncomputable section
    norm_num [oldReserve, newReserve]
 
  theorem mixed_charge_value : correctMixedCharge =
-     1223878576830374962307 / 800000000000000000000 := by
+     494601739866778293221 / 312500000000000000000 := by
    norm_num [correctMixedCharge]
 
  theorem copied_mixed_charge_value : copiedMixedCharge =
-     494601739866778293221 / 312500000000000000000 := by
+     1223878576830374962307 / 800000000000000000000 := by
    norm_num [copiedMixedCharge]
 
- theorem mixed_charge_typo : copiedMixedCharge - correctMixedCharge =
+ theorem mixed_charge_typo : correctMixedCharge - copiedMixedCharge =
      1057546930714436708469 / 20000000000000000000000 := by
    norm_num [copiedMixedCharge, correctMixedCharge]
 
@@ -125,34 +125,34 @@ noncomputable section
    norm_num [tailBase]
 
  theorem tail_net_correct_value : tailNetCorrect =
-     40531412705263179468027973 / 5000000000000000000000000 := by
+     40267025972584570290910723 / 5000000000000000000000000 := by
    norm_num [tailNetCorrect, tailBase, newReserve, correctMixedCharge]
 
  theorem tail_net_copied_value : tailNetCopied =
-     40267025972584570290910723 / 5000000000000000000000000 := by
+     40531412705263179468027973 / 5000000000000000000000000 := by
    norm_num [tailNetCopied, tailBase, newReserve, copiedMixedCharge]
 
  theorem final_correct_value : finalCorrect =
-     318086877197383169608027973 / 5000000000000000000000000 := by
+     317822490464704560430910723 / 5000000000000000000000000 := by
    norm_num [finalCorrect, tailNetCorrect, tailBase, newReserve, correctMixedCharge]
 
  theorem final_copied_value : finalCopied =
-     317822490464704560430910723 / 5000000000000000000000000 := by
+     318086877197383169608027973 / 5000000000000000000000000 := by
    norm_num [finalCopied, tailNetCopied, tailBase, newReserve, copiedMixedCharge]
 
  theorem corrected_gap :
      (Rq - 18 * erTarget) - finalCorrect =
-       4517094064139306786295839 / 35000000000000000000000000 := by
+       6367801192889571026116589 / 35000000000000000000000000 := by
    norm_num [Rq, erTarget, finalCorrect, tailNetCorrect, tailBase, newReserve,
      correctMixedCharge]
 
  theorem copied_gap :
      (Rq - 18 * erTarget) - finalCopied =
-       6367801192889571026116589 / 35000000000000000000000000 := by
+       4517094064139306786295839 / 35000000000000000000000000 := by
    norm_num [Rq, erTarget, finalCopied, tailNetCopied, tailBase, newReserve,
      copiedMixedCharge]
 
- theorem typo_recovery : finalCorrect - finalCopied =
+ theorem typo_recovery : finalCopied - finalCorrect =
      1057546930714436708469 / 20000000000000000000000 := by
    norm_num [finalCorrect, finalCopied, tailNetCorrect, tailNetCopied,
      tailBase, newReserve, correctMixedCharge, copiedMixedCharge]
