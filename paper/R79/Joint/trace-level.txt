@@ -1,0 +1,3 @@
+root=Article169.Level79.exists_constants visited=75952 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Level79.exact_start visited=59261 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Level79.obstruction visited=59268 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]

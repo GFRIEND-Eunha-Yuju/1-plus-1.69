@@ -1,0 +1,11 @@
+{
+  "imports": ["Nodal79"],
+  "opens": ["Article169", "Article169.Nodal79", "Article169.Sift"],
+  "theorem": "Article169.Nodal79.pooled",
+  "type": "∀ {N : ℕ} {B : Finset ℕ} {f : ℕ → ℝ}, threshold ≤ N → Even N → B ⊆ small N ordinary → 10^20 ≤ modulus B → Profile N f → Interior N (modulus B) f → Endpoint N (modulus B) f → Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998 ∧ 63.7465 * H N < Budget64.S N",
+  "downstream": {
+    "parameters": "(N : ℕ) (B : Finset ℕ) (f : ℕ → ℝ) (hn : threshold ≤ N) (he : Even N) (hb : B ⊆ small N ordinary) (hd : 10^20 ≤ modulus B) (hf : Profile N f) (hi : Interior N (modulus B) f) (ht : Endpoint N (modulus B) f)",
+    "type": "Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998 ∧ 63.7465 * H N < Budget64.S N",
+    "call": "$target hn he hb hd hf hi ht"
+  }
+}
