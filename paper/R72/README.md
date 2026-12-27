@@ -35,3 +35,39 @@ sum estimate has been proved, so it does not claim unconditional closure of
 Run `replay.py` with an external `LEAN_PATH` containing the already-built R66/R65
 closure. The script rejects an empty or missing dependency path and checks the recorded
 axiom output. Only `propext`, `Classical.choice`, and `Quot.sound` are accepted.
+
+## R72 no-go analysis
+
+The local inequalities were checked for logical sufficiency. `NoGo72.lean` contains two kernel-checked scalar countermodels.
+
+The first satisfies the current direct `Strong66` pooled ledger while failing the coefficient required by `Joint.Pooled N (349999/500000)`. The missing same-ledger estimate is at least
+
+```text
+0.196760151965614115499761428571428... * H N
+```
+
+The second satisfies the current single, short-window, shifted-net interval, and monotonicity constraints with `short = 0`, `shiftedNet = 0.8 H`, and `D b170 N = 0`. It shows that the current scalar inequalities do not imply the target count.
+
+The exact bridge types are
+
+```lean
+theorem pooled_1699998
+    {N : ℕ} (hn : Article169.threshold ≤ N)
+    (he : Even N) (hb : Article169.Prefix54.Uniform N) :
+    Article169.Joint.Pooled N (349999 / 500000 : ℝ)
+
+theorem shiftedNet_target
+    {N : ℕ} (hn : Article169.threshold ≤ N)
+    (he : Even N) (hb : Article169.Prefix54.Uniform N) :
+    Article169.Shift59.shiftedNet N 0.2945 ≤
+      0.73315721247 * Article169.H N
+```
+
+`Article169.NoGo72.target_of_shiftedNetTarget` verifies that the second type feeds directly into `Window60.count`. The fixed article threshold also needs the finite interface
+
+```lean
+theorem prefix_at_printed_threshold :
+  ∀ N : ℕ, Article169.E 7 14000 ≤ N → Article169.Prefix54.Uniform N
+```
+
+This R72 audit remains a progress snapshot. It does not claim unconditional closure.
