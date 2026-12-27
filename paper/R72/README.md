@@ -71,3 +71,7 @@ theorem prefix_at_printed_threshold :
 ```
 
 This R72 audit remains a progress snapshot. It does not claim unconditional closure.
+
+## Release audit scope
+
+The manifest now covers all nine R72 Lean sources and checks their hashes. The replay script performs the complete manifest audit and replays `R72PooledMono` when an external R66/R65 dependency path is supplied. The remaining six files are auxiliary snapshots with separate status notes and are not silently counted as part of the single-artifact fresh replay.
