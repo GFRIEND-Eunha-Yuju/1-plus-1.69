@@ -11,6 +11,8 @@ This audit separates two levels that must not be merged.
 
 The checked source snapshot is the R03 input chain and its R62 audit bridges in the current `.3` worktree. The source-level search covered that worktree's Lean sources. The absence statement is bounded to that snapshot and is not a logical theorem about future files.
 
+The exhaustive reference list contains 204 matching source lines and is stored as `T17F07_all_refs.tsv` beside this report.
+
 ## Exact definitions
 
 `Independent.T17Data` is defined in `support/R03/JournalFinal.lean:36`. It quantifies over every `q`, sign, test function, and positive indices, then requires a Maaß wave, chart data, expansions at both columns, cusp-form fields, smooth rows, squares, diagonal and negative-series identities, a holomorphic plus identity, and the across identity.
