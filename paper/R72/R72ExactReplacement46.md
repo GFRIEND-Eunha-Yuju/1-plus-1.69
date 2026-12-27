@@ -27,3 +27,5 @@ It is larger than 3511625 / 10^10. Lean proves that every additional nonnegative
 Therefore the existing [4,6] row certificate cannot instantiate the Track-G replacement by changing only a real error bound. A new main-term lower certificate or a genuine positive credit is required. This audit does not claim the full 1+1.699998 theorem.
 
 Fresh verification used Lean 4.36.0. The kernel replay and print-axioms output use only propext, Classical.choice, and Quot.sound.
+
+The theorem exact_replacement_budget records the identity rowValue + replacementDeficit = requiredIntegral. The theorem credit_must_cover_deficit_plus_error shows that an additional nonnegative error e requires credit at least replacementDeficit + e.

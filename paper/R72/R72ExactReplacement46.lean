@@ -90,6 +90,21 @@ theorem credit_must_cover_deficit {c : ℝ}
   unfold replacementDeficit
   linarith
 
+/-- The exact replacement budget before any additional error is paid. -/
+theorem exact_replacement_budget :
+    rowValue + replacementDeficit = requiredIntegral := by
+  unfold replacementDeficit requiredIntegral
+  linarith
+
+/-- With an additional nonnegative error, the credit must cover both the exact
+    deficit and that error. -/
+theorem credit_must_cover_deficit_plus_error {e c : ℝ}
+    (_he : 0 ≤ e)
+    (hc : target ≤ rowValue - etaIntFix - e + c) :
+    replacementDeficit + e ≤ c := by
+  unfold replacementDeficit
+  linarith
+
 /-- The existing certificate plus its fixed error cannot itself instantiate the
     [4,6] replacement at the Track-G target. -/
 theorem existing_row_budget_fails :
