@@ -1,0 +1,9 @@
+import Prefix54ExplicitAudit72
+
+#print axioms Article169.Prefix54.eventual
+#print axioms LeanLab.PNTPort.BVMax.bombieriVinogradovMax
+#print axioms Article169.Prefix54ExplicitAudit72.eventual_gives_some_cutoff
+#print axioms Article169.Prefix54ExplicitAudit72.explicit_iff_cutoff_at_printed_threshold
+#print axioms Article169.Prefix54ExplicitAudit72.eventual_alone_does_not_imply_fixed_threshold
+#print axioms Article169.Prefix54ExplicitAudit72.no_universal_cutoff_upper_bound
+#print axioms Article169.Prefix54ExplicitAudit72.required_producer_is_stronger_than_eventual

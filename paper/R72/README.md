@@ -75,3 +75,21 @@ This R72 audit remains a progress snapshot. It does not claim unconditional clos
 ## Release audit scope
 
 The manifest now covers all nine R72 Lean sources and checks their hashes. The replay script performs the complete manifest audit and replays `R72PooledMono` when an external R66/R65 dependency path is supplied. The remaining six files are auxiliary snapshots with separate status notes and are not silently counted as part of the single-artifact fresh replay.
+
+## Prefix54 explicit threshold audit
+
+The new Prefix54ExplicitAudit72.lean file isolates the explicit-threshold
+obligation. The existing Prefix54.eventual theorem proves an atTop
+statement and therefore yields some cutoff. It does not prove that this
+cutoff is at most E 7 14000.
+
+The proof obtains existential parameters B and K from
+BombieriVinogradovMax, then uses Wider51.level B and
+Distribution51.absorb K, both of which are also eventual statements. The
+current interfaces contain no numerical bounds that place their cutoffs
+below the printed tower.
+
+The fresh Lean 4.36.0 audit and its axiom transcript are recorded in
+Prefix54ExplicitAudit72Axioms.log. Only propext, Classical.choice, and
+Quot.sound occur. The audit records the missing explicit producer without
+claiming that Uniform N fails at the printed threshold.
