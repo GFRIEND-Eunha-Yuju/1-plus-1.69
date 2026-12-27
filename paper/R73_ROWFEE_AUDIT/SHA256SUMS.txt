@@ -1,0 +1,6 @@
+8a05e853438d66a0f65bc21849a0c09258d2f987b82a53d20c73f63db9bb0112  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/R73PooledToDBridgeRowFee.lean
+c77f9d5114bd76271bd1842741a37821741779cfdb7b56c280293c1f01468663  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/REVIEW.md
+552130ec244d801184a025a93db67e0a07468b01847dac5006b102d571957d01  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/STATUS.md
+443df1c72b46817b10f2f8d601c3f71bfce4daec2c6e6a8d2f8ad56f92456ca4  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/compile_command.txt
+d9229aef3cb2a1b4c10115227b9b5af389f551b12d5da265c81c5a07c1cadbb9  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/compile_missing_dependency.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_ROWFEE_AUDIT/compile_resource_timeout.log

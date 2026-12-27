@@ -1,0 +1,11 @@
+Toolchain binary
+/data1/home/zhuty/results/gb170_gptfarm_20261208/build/cache/toolchain/bin/lean
+
+Version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Fresh output directories
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/r73_rowfee_fresh
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/r73_rowfee_fresh2
+
+Both commands compiled only the new single source file into a new output directory. No prior R73 output was used. The second command had a 120-second timeout.
