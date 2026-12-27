@@ -1,0 +1,5 @@
+'Article169.G4StageAudit.r73_stage_credit_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.G4StageAudit.final_rank7_rounded_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.G4StageAudit.r73_to_final_k3_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.G4StageAudit.r73_credit_ne_final_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.G4StageAudit.r73_credit_three_lt_final' depends on axioms: [propext, Classical.choice, Quot.sound]
