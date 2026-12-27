@@ -1,0 +1,106 @@
+STAMP=20261227_142637
+HOST=ZhangLabCQMU-3
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+75549463ab3ad1d162ceb71ad82246b1dd427470
+9199ccdbd76539091c8154a132c7c334583d0003177f9ff651201dbb59c307cc  PerEven190.lean
+33b4fbfae43cacb7a0c41ee36537c9c739e4bd2ef74ad1547ddba30f37801795  PerEvenProducerAudit72.lean
+[compile PerEven190]
+info: Rows68: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+warning: Input022: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input022/lake-manifest.json
+warning: Input021: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input021/lake-manifest.json
+warning: Input020: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input020/lake-manifest.json
+warning: Input019: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input019/lake-manifest.json
+warning: Input018: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input018/lake-manifest.json
+warning: Input017: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input017/lake-manifest.json
+warning: Input016: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input016/lake-manifest.json
+warning: Input015: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input015/lake-manifest.json
+warning: Input014: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input014/lake-manifest.json
+warning: Input013: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input013/lake-manifest.json
+warning: Input012: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input012/lake-manifest.json
+warning: Input011: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input011/lake-manifest.json
+warning: Input010: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input010/lake-manifest.json
+warning: Input009: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input009/lake-manifest.json
+warning: Input008: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input008/lake-manifest.json
+warning: Input007: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input007/lake-manifest.json
+warning: Input006: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input006/lake-manifest.json
+warning: Input005: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input005/lake-manifest.json
+warning: Input004: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input004/lake-manifest.json
+warning: Input003: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input003/lake-manifest.json
+warning: Input002: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input002/lake-manifest.json
+warning: Input001: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input001/lake-manifest.json
+warning: Input000: ignoring missing manifest:
+  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input000/lake-manifest.json
+'Article169.R72.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.article_to_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.per_even_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.per_even_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.ledger_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.article_to_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=5:16.80 maxrss=6734788KB
+[compile PerEvenProducerAudit72]
+PerEvenProducerAudit72.lean:1:0: error: unknown module prefix 'PerEven190'
+
+No directory 'PerEven190' or file 'PerEven190.olean' in the search path entries:
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input000/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input001/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input002/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input003/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input004/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input005/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input006/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input007/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input008/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input009/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input010/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input011/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input012/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input013/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input014/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input015/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input016/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input017/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input018/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input019/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input020/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input021/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/dlfinal/.lake/packages/Input022/.lake/build/lib/lean
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/pereven_minfresh_20261227_142637/.lake/build/lib/lean
+/data1/home/zhuty/results/kr59_gfriend_20261204_2303/cache/toolchain/lib/lean
+/data1/home/zhuty/results/kr59_gfriend_20261204_2303/cache/toolchain/lib/lean
+Command exited with non-zero status 1
+elapsed=0:31.59 maxrss=187392KB
+[retry compile PerEvenProducerAudit72 with LEAN_PATH=/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/results/pereven_minfresh_20261227_142637]
+PerEvenProducerAudit72.lean:63:0: warning: Definition `row190LedgerFacts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+elapsed=3:16.49 maxrss=6804732KB
+[axioms]
+'Article169.R72.perEvenEstimate_of_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.perEvenCount_of_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.rowsAt_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.angularBounds_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.upper_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72.j18a_upper_available' depends on axioms: [propext, Classical.choice, Quot.sound]
