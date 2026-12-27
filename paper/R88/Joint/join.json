@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Close88"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Close88.rows",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → Joint.Pooled N 1.699998 ∧ 66.841366575971383557 * H N < Budget64.S N ∧ Joint.Pooled N 1.528057371883846143 ∧ Budget64.rowFee N < 1.528057371883846143",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "Joint.Pooled N 1.699998 ∧ 66.841366575971383557 * H N < Budget64.S N ∧ Joint.Pooled N 1.528057371883846143 ∧ Budget64.rowFee N < 1.528057371883846143",
+    "call": "$target N he hn"
+  }
+}

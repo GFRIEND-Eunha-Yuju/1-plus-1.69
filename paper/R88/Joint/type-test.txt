@@ -1,0 +1,11 @@
+Article169.Close88.printed (h : ∀ (N : ℕ), Even N → threshold ≤ N → Close88.Remaining N) : Statement312
+Article169.Close88.public_point (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) (h : Close88.Remaining N) :
+  3439258 / 10 ^ 12 * GoldbachBelowTwo.H N < ↑(GoldbachBelowTwo.D GoldbachBelowTwo.b170 N) ∧
+    GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N
+'Article169.Close88.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:6:26: error: Type mismatch
+  Close88.printed
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → Close88.Remaining N) → Statement312
+but is expected to have type
+  Statement312
