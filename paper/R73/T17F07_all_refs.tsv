@@ -1,0 +1,204 @@
+lean/r62_audit/R62_Q12.lean:26:/-- The direct existence input used by the T17 producer is TPaper. -/
+lean/r62_audit/R62_Q12.lean:27:def T17ExistenceInput : Prop := TPaper
+lean/r62_audit/R62_Q12.lean:29:/-- A TPaper witness produces T17Data. -/
+lean/r62_audit/R62_Q12.lean:30:theorem t17Data_of_tPaper (h : TPaper) : T17Data :=
+lean/r62_audit/R62_Q12.lean:33:/-- A TopaPublication witness first yields TPaper, then T17Data. -/
+lean/r62_audit/R62_Q12.lean:34:theorem tPaper_of_topaPublication (h : TopaPublication) : TPaper :=
+lean/r62_audit/R62_Q12.lean:37:theorem t17Data_of_topaPublication (h : TopaPublication) : T17Data :=
+lean/r62_audit/R62_Q12.lean:42:    And (TPaper -> T17Data) (TopaPublication -> T17Data) :=
+lean/r62_audit/R62_Q12.lean:46:theorem t17Data_of_exact_existence_input (h : T17ExistenceInput) : T17Data :=
+support/R03/ArticleInputs.lean:23:def TopaPublication : Prop := ∀ (q : ℕ) [NeZero q],
+support/R03/ArticleInputs.lean:45:def ForumPublication : Prop := ∀ (q : ℕ) [NeZero q],
+support/R03/ArticleInputs.lean:61:theorem topa_moments (p : TopaPublication) : TPaper := by
+support/R03/ArticleInputs.lean:66:theorem forum_moments (p : ForumPublication) : FPaper := by
+support/R03/ArticleInputs.lean:72:theorem makeT (p : TopaPublication) : T17Data := t17Data_of_axis (topa_moments p)
+support/R03/ArticleInputs.lean:73:theorem makeF (p : ForumPublication) : F07Data := f07Data_of_axis (forum_moments p)
+support/R03/ArticleInputs.lean:75:theorem trace_axes (t : TopaPublication) (f : ForumPublication) : TwoRoot75.Trace :=
+support/R03/ArticleInputs.lean:78:theorem uniform_gap (p : ForumPublication) (b : ParameterBound) : KSReal58.RealGap := by
+support/R03/CommonSystem.lean:22:def Common23 : Prop := ∀ (q : ℕ) [NeZero q],
+support/R03/CommonSystem.lean:40:theorem paired_system (s : Common23) : T17Data ∧ F07Data := by
+support/R03/CommonSystem.lean:118:theorem trace_common (s : Common23) : TwoRoot75.Trace :=
+support/R03/CuspT.lean:74:/-- The continuous-spectrum field of T17Data for an arbitrary enumeration of raw rows. -/
+support/R03/ForumAxis.lean:43:def FPaper : Prop := ∀ (q : ℕ) [NeZero q],
+support/R03/ForumAxis.lean:55:theorem f07Data_of_axis (s : FPaper) : F07Data := by
+support/R03/FrickeBasis.lean:98:    F07Data := by
+support/R03/JournalFinal.lean:36:def T17Data : Prop := ∀ (q : ℕ) [NeZero q], ∀ b : Bool, ∀ f : ℝ → ℂ, test f →
+support/R03/JournalFinal.lean:52:def F07Data : Prop := ∀ (q : ℕ) [NeZero q], ∀ h : ℕ, 0 < h →
+support/R03/JournalFinal.lean:59:theorem first (s : T17Data) : Topa := by
+support/R03/JournalFinal.lean:64:theorem second (s : F07Data) : Forum := by
+support/R03/JournalFinal.lean:70:theorem trace (t : T17Data) (f : F07Data) : TwoRoot75.Trace :=
+support/R03/JournalFinal.lean:89:    (tr : Independent.T17Data) (ref : Independent.F07Data) (sieve : Projection.Lemma39)
+support/R03/JournalFinal.lean:105:    (tr : Independent.T17Data) (ref : Independent.F07Data) (sieve : Projection.Lemma39)
+support/R03/JournalFinal.lean:117:    (tr : Independent.T17Data) (ref : Independent.F07Data) (sieve : Projection.Lemma39)
+support/R03/SignedRow.lean:85:/-- Positive-axis input for T17Data, allowing the original rows to omit t = 0. -/
+support/R03/TopaAxis.lean:23:def TPaper : Prop := ∀ (q : ℕ) [NeZero q],
+support/R03/TopaAxis.lean:42:theorem t17Data_of_axis (s : TPaper) : T17Data := by
+support/R08/Both8.lean:35:theorem forum_of_ii (s : Sieve) (g : R7.GRH) (p : II) : F07Data := by
+support/R08/Both8.lean:43:    (k : P26) (p : II) : T17Data := by
+support/R08/Both8.lean:56:    (k : P26) (p : II) : T17Data ∧ F07Data :=
+support/R08/Common8.lean:35:theorem system23 (u : Topa24) (v : Page.One) (s : Sieve) (g : R7.GRH) (w : Same) : Common23 := by
+support/R08/Common8.lean:54:    T17Data ∧ F07Data :=
+support/R08/E02.lean:65:/-- The paired AtChart fields of T17Data with one fixed family for every test. -/
+support/R08/E06.lean:147:/-- The exact coefficient convention used in T17Data, from the existing spatial rows.
+support/R08/E13.lean:196:/-- R3 Common23, spatial clause, with one full-measure set for all rows. -/
+support/R08/E13.lean:203:/-- All four conjuncts in the almost-everywhere portion of Common23. -/
+support/R08/E15.lean:120:/-- The Continuous26 field of Common23, for every enumeration of the incoming cusps. -/
+support/R08/E16.lean:163:/-- The two full-axis formulas on the original T,H, in the order used in Common23. -/
+support/R08/E20.lean:183:    (p : Residual) : T17Data ∧ F07Data :=
+support/R08/E20.lean:257:      ∃ A : R7.Level q, ∀ h : ℕ, 0 < h → SameAt q A h) : Common23 :=
+support/R08/Finish8.lean:45:    T17Data ∧ F07Data :=
+support/R08/PageII8.lean:99:    Common23 := system23 u v s g ((above_iff u v s g).mp w)
+support/R08/Transfer8.lean:60:#print T17Data
+support/R08/Transfer8.lean:61:#print F07Data
+support/R09/Same9.lean:37:    Common23 :=
+support/R09/Same9.lean:42:    T17Data ∧ F07Data :=
+support/R10/Common10.lean:33:theorem system23 (u : Topa24) (v : Page.One) (s : Sieve) (w : Same) : Common23 := by
+support/R10/Common10.lean:52:    T17Data ∧ F07Data :=
+support/R10/Common10.lean:59:    (v : Original.Kuznetsov D) (w : Original.Identity D) : T17Data ∧ F07Data := by
+support/R10/Finish10.lean:61:    (w : R8.GivenH) : T17Data ∧ F07Data := by
+support/R10/G18.lean:122:/-- The Continuous26 field of Common23, for every enumeration of the incoming cusps. -/
+support/R10/Separate10.lean:50:theorem forum_separate (s : Sieve) (p : II) : F07Data := by
+support/R10/Separate10.lean:58:    (p : R8.GivenH) : T17Data ∧ F07Data :=
+support/R11/Bridge11.lean:73:theorem lift (u : Topa24) (s : Sieve) (v : Page.One) (forum : F07Data) : T17Data := by
+support/R11/Bridge11.lean:88:    F07Data → T17Data := lift u s (Kuz.Fiber.reverse u s v)
+support/R11/Bridge11.lean:91:    T17Data ∧ F07Data ↔ F07Data :=
+support/R11/Bridge11.lean:96:    (v : Sampling.Atoms) : F07Data → T17Data := by
+support/R11/Forum11.lean:45:theorem forum (u : Topa24) (s : Sieve) (w : AtInfinity) : F07Data :=
+support/R11/Forum11.lean:50:    (w : AtInfinity) : F07Data := by
+support/R11/Forum11.lean:56:    (v : Sampling.Atoms) (w : AtInfinity) : T17Data ∧ F07Data :=
+support/R11/Forum11.lean:62:    (v : Sampling.Atoms) (w : R8.GivenH) : T17Data ∧ F07Data := by
+support/R11/Forum11.lean:72:    (v : Sampling.Atoms) (w : F07Data)
+support/R13/Exist13.lean:60:    (v : Special.First) (w : R8.GivenH) : T17Data ∧ F07Data := by
+support/R13/Infinity13.lean:78:    (v : Theorem23) : T17Data ∧ F07Data := by
+support/R13/Printed13.lean:105:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R14/Focus14.lean:42:    (v : Rows14.Restricted) : T17Data ∧ F07Data := TwoCusps.data Proven.second s ((Rows14.iff_restricted s).mpr v)
+support/R14/Focus14.lean:111:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R14/Journal14.lean:102:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R14/Numeric14.lean:107:    T17Data ∧ F07Data := Focused.data ⟨D,s⟩ (rows D s v)
+support/R15/Article15.lean:48:    (v : TwoCusps.Theorem23) : T17Data ∧ F07Data := TwoCusps.data Proven.second (at_infinity s) v
+support/R15/Article15.lean:118:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R15/Disjoint15.lean:49:    (v : Self D ∧ Higher D) : T17Data ∧ F07Data :=
+support/R15/Disjoint15.lean:130:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R16/Journal16.lean:55:    (v : TwoCusps.Theorem23) : T17Data ∧ F07Data := by
+support/R16/Journal16.lean:140:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R16/Numeric16.lean:137:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R16/Pinned16.lean:64:theorem data (s : SieveAtLevels) (v : Formula s.choose) : T17Data ∧ F07Data := by
+support/R16/Pinned16.lean:148:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R16/Recover16.lean:112:    T17Data ∧ F07Data :=
+support/R17/Anchor17.lean:103:    (a : Printed.Same) : T17Data ∧ F07Data :=
+support/R17/Atom17.lean:97:    T17Data ∧ F07Data :=
+support/R17/Cited17.lean:50:    T17Data ∧ F07Data :=
+support/R17/Cited17.lean:137:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R17/Final17.lean:49:    T17Data ∧ F07Data :=
+support/R17/Final17.lean:134:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R18/Finish18.lean:93:    (a : ClassicalTrace.AtChart false) : T17Data ∧ F07Data :=
+support/R18/Finish18.lean:174:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R18/Journals18.lean:79:    T17Data ∧ F07Data :=
+support/R18/Journals18.lean:178:    T17Data ∧ F07Data ∧ Concrete23 ∧ (∃ T : ℕ, ∀ N : ℕ, Even N → T ≤ N → LiLiu b170 N) := by
+support/R18/Value18.lean:116:theorem data (s : Anchor.DI) (v : AtChart true) (a : AtChart false) : T17Data ∧ F07Data := by
+support/R19/Common19.lean:104:theorem extract_data (u : Uniform) : T17Data ∧ F07Data := by
+support/R19/Common19.lean:120:    (a : ClassicalTrace.AtChart false) : Uniform ∧ T17Data ∧ F07Data ∧ Concrete23 := by
+support/R19/Finish19.lean:123:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R19/Forum19.lean:96:theorem data (s : Mixed18.SieveInfty) (a : ClassicalTrace.AtChart false) : F07Data :=
+support/R19/Reuse19.lean:100:/-- A witness for F07Data need not have been chosen by a trace formula.
+support/R19/Reuse19.lean:101:Its actual discrete tables, including both expansions, work for T17Data. -/
+support/R19/Reuse19.lean:102:theorem transfer (s : Mixed18.SieveInfty) (mix : Concrete23) (rows : F07Data) :
+support/R19/Reuse19.lean:103:    T17Data := by
+support/R19/Reuse19.lean:120:    (T17Data ∧ F07Data) ↔ F07Data :=
+support/R19/Trace19.lean:107:    T17Data ∧ F07Data := by
+support/R20/Finish20.lean:127:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R20/Signs20.lean:121:    (a : ClassicalTrace.AtChart false) : Common19.Uniform ∧ T17Data ∧ F07Data := by
+support/R21/Finish21.lean:88:    Common19.Uniform ∧ T17Data ∧ F07Data := Signs20.data s (spatial s v) a
+support/R21/Finish21.lean:164:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R22/Finish22.lean:90:    Common19.Uniform ∧ T17Data ∧ F07Data := Signs20.data s (spatial s v) a
+support/R22/Finish22.lean:96:    (a : R18.ClassicalTrace.AtChart false) : Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R22/Finish22.lean:175:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R23/Finish23.lean:92:    Common19.Uniform ∧ T17Data ∧ F07Data := Signs20.data s (spatial s v) a
+support/R23/Finish23.lean:98:    (a : R18.ClassicalTrace.AtChart false) : Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R23/Finish23.lean:101:theorem f07 (s : Mixed18.SieveInfty) (a : R18.ClassicalTrace.AtChart false) : F07Data :=
+support/R23/Finish23.lean:105:    (a : R18.ClassicalTrace.AtChart false) : T17Data :=
+support/R23/Finish23.lean:186:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R23/Front23.lean:84:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R24/CuspPatch24.lean:109:    T17Data ∧ F07Data :=
+support/R24/CuspPatch24.lean:113:    (a : Restricted) : T17Data ∧ F07Data :=
+support/R24/Finish24.lean:122:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R24/Front24.lean:88:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R24/Front24.lean:92:    (p : StripGeom24.Same) (a : R18.ClassicalTrace.AtChart false) : T17Data :=
+support/R24/Front24.lean:95:theorem f07 (s : Mixed18.SieveInfty) (a : R18.ClassicalTrace.AtChart false) : F07Data :=
+support/R25/FrontR25.lean:87:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R25/FrontR25.lean:91:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : T17Data :=
+support/R25/FrontR25.lean:95:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : F07Data :=
+support/R26/FrontR26.lean:98:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R26/FrontR26.lean:102:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : T17Data :=
+support/R26/FrontR26.lean:106:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : F07Data :=
+support/R26/GreenFrontR26.lean:96:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R26/GreenFrontR26.lean:100:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : T17Data :=
+support/R26/GreenFrontR26.lean:104:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : F07Data :=
+support/R27/FrontEdgeR27.lean:99:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R27/FrontEdgeR27.lean:103:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : T17Data :=
+support/R27/FrontEdgeR27.lean:107:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : F07Data :=
+support/R27/FrontR27.lean:100:    Common19.Uniform ∧ T17Data ∧ F07Data :=
+support/R27/FrontR27.lean:104:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : T17Data :=
+support/R27/FrontR27.lean:108:    (p : StripGeom24.Same) (a : CuspPatch24.Restricted) : F07Data :=
+support/R27/UnitGateR27.lean:91:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R27/UnitGateR27.lean:96:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R27/UnitGateR27.lean:98:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R28/FinalR28.lean:85:    (a : R17.Printed.Same) : T17Data ∧ F07Data :=
+support/R28/FinalR28.lean:114:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R28/RootR28.lean:80:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R28/RootR28.lean:85:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R28/RootR28.lean:87:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R29/FinalR29.lean:90:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R29/RootR29.lean:82:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R29/RootR29.lean:87:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R29/RootR29.lean:89:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R30/FinalR30.lean:92:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R30/RootR30.lean:84:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R30/RootR30.lean:89:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R30/RootR30.lean:91:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R31/FinalR31.lean:95:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R31/RootR31.lean:87:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R31/RootR31.lean:92:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R31/RootR31.lean:94:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R32/FinalR32.lean:95:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R32/RootR32.lean:87:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R32/RootR32.lean:92:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R32/RootR32.lean:94:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R32/SourcesR32.lean:97:theorem data : T17Data ∧ F07Data := by
+support/R33/FinalR33.lean:97:    T17Data ∧ F07Data ∧ Concrete23 ∧
+support/R33/GroundR33.lean:107:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R33/RootR33.lean:89:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R33/RootR33.lean:94:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R33/RootR33.lean:96:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R33/SplitR33.lean:110:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R34/GroundR34.lean:98:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R34/RootR34.lean:91:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R34/RootR34.lean:96:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R34/RootR34.lean:98:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R35/GroundR35.lean:100:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R35/RootR35.lean:93:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R35/RootR35.lean:98:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R35/RootR35.lean:100:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R36/GroundR36.lean:103:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R36/PublishedR36.lean:111:theorem data (w : FixedR33.Infinity D) : T17Data ∧ F07Data :=
+support/R36/RootR36.lean:95:    (a : R17.Printed.Same) : T17Data ∧ F07Data := by
+support/R36/RootR36.lean:100:    (a : R17.Printed.Same) : T17Data := (data s d p a).1
+support/R36/RootR36.lean:102:    (a : R17.Printed.Same) : F07Data := (data s d p a).2
+support/R37/GroundR37.lean:114:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R37/PublishedR37.lean:112:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R38/CancelR38.lean:145:    T17Data ∧ F07Data := by
+support/R38/GroundR38.lean:109:theorem data (w : R17.Printed.Same) : T17Data ∧ F07Data :=
+support/R38/PublishedR38.lean:111:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R39/GroundR39.lean:111:theorem data (w : R17.Printed.Same) : T17Data ∧ F07Data :=
+support/R39/PublishedR39.lean:114:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R40/GroundR40.lean:113:theorem data (w : R17.Printed.Same) : T17Data ∧ F07Data :=
+support/R40/PublishedR40.lean:117:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R41/GroundR41.lean:115:theorem data (w : R17.Printed.Same) : T17Data ∧ F07Data :=
+support/R41/PublishedR41.lean:117:theorem data (w : Printed.Same) : T17Data ∧ F07Data :=
+support/R41/TopaR41.lean:148:    T17Data ∧ F07Data := by
+support/R42/GroundR42.lean:148:    T17Data ∧ F07Data := by
+support/R42/SelectedR42.lean:184:    T17Data ∧ F07Data :=
+support/R42/SourceR42.lean:149:    T17Data ∧ F07Data :=
+support/R42/WindowR42.lean:154:    T17Data ∧ F07Data :=
+support/R43/CommonR43.lean:120:theorem data (w : SelectedR42.Selected false) : T17Data ∧ F07Data :=
+support/R43/DoubleR43.lean:187:    (w : SelectedR42.Selected false) : T17Data ∧ F07Data :=
