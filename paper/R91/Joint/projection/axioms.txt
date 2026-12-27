@@ -1,0 +1,3 @@
+'Article169.Projection91.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Projection91.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.Projection91.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]

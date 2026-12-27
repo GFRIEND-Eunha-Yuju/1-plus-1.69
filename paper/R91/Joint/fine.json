@@ -1,0 +1,11 @@
+{
+  "imports":["Best91"],
+  "opens":["Article169"],
+  "theorem":"Article169.Best91.one_plus_1p90888565663998",
+  "type":"∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.90888565663998 N",
+  "downstream":{
+    "parameters":"(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type":"GoldbachBelowTwo.LiLiu 0.90888565663998 N",
+    "call":"$target N he hn"
+  }
+}
