@@ -70,3 +70,21 @@ python3 -B paper/R64/replay.py --build /path/to/empty-build-dir --jobs 4
 ## 旧 Track G 路线
 
 [17 个分块的直接组装](legacy/G2MassAssembleNoTac.lean) 只需 MertensRSPremise 和 DusartBounds 即给出 G2Mass。[六项入口](legacy/MassRoot64.lean) 还保留 G4Stages、G2Rate、Rows、Repl46、Repl04、Repl24 及原有八个解析假设。已用历史依赖编译这两个入口。依赖的 RootFinalCond、ReplacementAssembly、MassPartG 系列来自独立的 GB170 工程，本目录未打包其完整环境。两个文件仅供对接，不在 Article169 的导入图或上述复编脚本中。
+
+### 旧路线的源码重编记录
+
+2026-12-27 上海时间，单独重编了 [702 个源文件](legacy/inputs.sha256)，并检查 701 条内部直接导入关系。清单使用外部 GB170 源码目录中的相对文件名，包含 340 个 Numeric 模块、340 个 MassPart 细分模块、17 个分块和 5 个组装模块。5 个组装模块为 STATEMENT、ReplacementAssembly、RootFinalCond、G2MassAssembleNoTac 和 MassRoot64。
+
+其余直接导入为 Aggregate、FinalBinders、FinalClosure.EmptyClip3500、FinalClosure.PooledFast8、NetMassFiniteTight、PureSupport 和 ShardHelpers。此次构建复用了这些外部模块及其依赖的对象。公开仓库仅附两个新组装文件和清单，不含独立工程的完整 702 份源码。拥有对应工程时，可在该工程的平铺源码目录中用 `sha256sum -c /path/to/inputs.sha256` 核对输入，并按清单顺序编译到空输出目录，把该目录放在 LEAN_PATH 首位。
+
+对 17 个分块、质量组装、原条件入口和六项入口逐一执行 `#print axioms`，共 [20 条记录](legacy/axioms.txt)，均仅出现三条标准公理。这里没有删除定理类型中的任何解析假设。以下命令可在配置好重编对象路径以后重放声明审计，其中 `records` 指向本目录下的声明记录。
+
+```sh
+records=/path/to/legacy/axioms.txt
+{
+  echo 'import MassRoot64'
+  echo 'set_option maxRecDepth 120000'
+  echo 'set_option maxHeartbeats 30000000'
+  awk -F"'" '{print "#print axioms " $2}' "$records"
+} | lean --stdin
+```
