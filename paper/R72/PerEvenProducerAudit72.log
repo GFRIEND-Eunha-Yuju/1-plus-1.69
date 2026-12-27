@@ -1,0 +1,3 @@
+PerEvenProducerAudit72.lean:63:0: warning: Definition `row190LedgerFacts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
