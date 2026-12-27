@@ -1,0 +1,7 @@
+'Article169.R72FirstBandGlobal.survivor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72FirstBandGlobal.eventual_survivor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72FirstBandGlobal.pooled_from_first_band_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.R72FirstBandGlobal.eventual_pooled_from_first_band_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+guard anonymous peak 296204 KiB, duration 4.21s
