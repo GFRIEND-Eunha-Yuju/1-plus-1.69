@@ -100,3 +100,13 @@ least
     7498788642322 / 10^15 + 1 / 10^60 + 5 / 10^55.
 
 This is a concrete producer obligation, rather than a selector wrapper.
+
+## R2 route distinction
+
+The generic theorem stageInputsPZA4Even_of_R2_main has h03 and hmain as
+explicit arguments. The companion bounds hmass8_PZA4 and hbad_PZA4_3000 are
+real producers for the mass8 and badLoss8 arguments. No source theorem found
+in the audited sidecars produces the R2 h03 reference pair or the R2 mainR2
+lower bound. The public G4 assembly uses the no-G8 route instead, so its
+fifth-stage input is supplied by stage5_evLower_pza4_noG8_of_stage0 and the
+same five analytic reference obligations remain.
