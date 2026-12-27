@@ -1,0 +1,5 @@
+root=Article169.Pair77.geometry visited=18452 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Pair77.separate visited=17502 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Pair77.upper visited=56628 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Pair77.eventual visited=86132 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Pair77.printed visited=62256 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]

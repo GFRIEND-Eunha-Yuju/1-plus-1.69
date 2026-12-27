@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Pair77"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Pair77.printed",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → Close77.Remaining N ∨ Pair77.bound N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → Close77.Remaining N ∨ Pair77.bound N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}
