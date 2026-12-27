@@ -1,9 +1,12 @@
-CorrectedLedgerAssembly73.lean:38:13: warning: Variable name `hn` is not explicitly referenced.
+CorrectedLedgerAssembly73.lean:46:13: warning: Variable name `hn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Article169.CorrectedLedgerAssembly73.source_vs_corrected_mixed_term' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Article169.CorrectedLedgerAssembly73.target_coefficient_identity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -19,4 +22,4 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 'Article169.CorrectedLedgerAssembly73.pooled_target_implies_current' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-guard anonymous peak 301028 KiB, duration 51.39s
+guard anonymous peak 301120 KiB, duration 38.00s

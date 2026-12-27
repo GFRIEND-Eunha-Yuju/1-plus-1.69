@@ -32,6 +32,14 @@ def correctedLedgerGap : ℝ :=
   rw [target_coefficient_identity]
   linarith [corrected_gap_positive]
 
+/-- The current analytic `Tail70.moments` source uses the larger mixed-term
+coefficient.  The corrected scalar ledger uses the smaller transcription value.
+This arithmetic discrepancy must be resolved by a new analytic producer before
+that scalar can be used as a proof of the target margin. -/
+theorem source_vs_corrected_mixed_term :
+    (2.1712685 : ℝ) - 0.21712685 = 1.95414165 := by
+  norm_num
+
 /-- Exact target assembly from the corrected ledger.  `C` is the additional
 analytic credit.  This theorem contains no unproved analytic estimate. -/
 theorem pooled_of_corrected_ledger
@@ -75,6 +83,7 @@ theorem pooled_target_implies_current
     Joint.Pooled N 1.710929119554 :=
   Article169.R72PooledMono.target_implies_current hH h
 
+#print axioms source_vs_corrected_mixed_term
 #print axioms target_coefficient_identity
 #print axioms pooled_of_corrected_ledger
 #print axioms corrected_ledger_alone_insufficient

@@ -46,3 +46,7 @@ The same file proves that the corrected coefficient alone is strictly below the 
 This is an exact assembly and audit layer. It does not claim the missing analytic credit. The full unconditional `1+1.699998` theorem remains open until a producer for that credit is formally proved.
 
 The monotonicity direction is recorded explicitly. A target pooled theorem implies the already available `1.710929119554` theorem. The reverse implication is unavailable from monotonicity.
+
+## Source-level coefficient warning
+
+The current `Tail70.moments` source contains the `[1,2]` mixed-term coefficient `2.1712685`, while the corrected scalar ledger uses `0.21712685`. The Lean audit theorem `source_vs_corrected_mixed_term` records their exact difference as `1.95414165`. A new analytic proof is required to replace the source coefficient. The corrected scalar is therefore not treated as an unconditional lower-bound producer here.
