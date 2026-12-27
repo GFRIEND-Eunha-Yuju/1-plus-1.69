@@ -1,0 +1,140 @@
+import Finish64
+import Bridge65
+import Route60.Q14
+import Route60.Q17
+
+/-! Mixed triple prices. The same finite tail test as R64A02 is
+applied to a different target, with separate prices for the two orientations.
+All integer coefficients are checked by kernel reduction. -/
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 48000000
+set_option maxRecDepth 32768
+open scoped Classical
+namespace Article169.Mix66
+open Finset Sift Tables Book52 Charge55
+open private Article169.BE09.coeff Article169.BE09.part Article169.BE09.double
+  Article169.BE09.nonneg from Route56.E09
+open private Article169.BN16.floor_cost Article169.BN16.length_le from Route58.N16
+open private Article169.BP16.pair Article169.BP16.mix Article169.BP16.one Article169.BP16.two
+  Article169.BP16.pen Article169.BP16.cap Article169.BP16.cut Article169.BP16.split2
+  Article169.BP16.split3 Article169.BP16.late Article169.BP16.exact_score
+  Article169.BP16.decomp from Route59.P16
+variable {N p : ℕ}
+
+local notation "cf" => Article169.BE09.coeff
+local notation "P" => Article169.BE09.part
+local notation "pair" => Article169.BP16.pair
+local notation "mix" => Article169.BP16.mix
+local notation "one" => Article169.BP16.one
+local notation "two" => Article169.BP16.two
+local notation "pen" => Article169.BP16.pen
+local notation "cap" => Article169.BP16.cap
+
+open private Article169.BQ16.hits from Route60.Q16
+
+
+/-- The last two charges distinguish pairs of zeros with a side
+label and pairs of side labels with one zero. -/
+def gain (e z x y : ℕ) : ℤ :=
+  169811322 * (z.choose 2 : ℤ) + 158540880 * (z : ℤ) * x + 155507861 * (z : ℤ) * y +
+  207169813 * (x.choose 2 : ℤ) + 98490564 * (x : ℤ) * y + 94572329 * (y.choose 2 : ℤ) -
+  103584907 * (e.choose 3 : ℤ) - 55816966 * (z.choose 3 : ℤ) -
+  47405673 * (z.choose 2 : ℤ) * (↑(e-z) : ℤ) - 13349053 * (z:ℤ) * ((e-z).choose 2:ℤ)
+
+private def target (u : List ℕ) := gain u.length (u.count 0) (u.count 1) (u.count 2)
+
+private def base (u : List ℕ) :=
+  P pair 2 u + P cf 3 u + P cf 4 u - target u
+
+private def share (u y : List ℕ) := base u + cap u * one u y
+
+private def valid (u : List ℕ) : Prop :=
+  2 ≤ cap u ∧ 0 ≤ base u ∧
+  (∀ i ∈ List.range 16, 3 ≤ i → 0 ≤ share u [i]) ∧
+  ∀ i ∈ List.range 16, 3 ≤ i → ∀ j ∈ List.range 16, i ≤ j →
+    0 ≤ share u [i] + share u [j] + cap u * (cap u - 1) * two u [i,j]
+
+private instance (u : List ℕ) : Decidable (valid u) := by unfold valid; infer_instance
+
+def check (n : ℕ) : Prop :=
+  ∀ u ∈ X01.enum Article169.BP16.cut n 1 0,
+    max 0 (R64A02.gain u.length (u.count 0) (u.count 1) (u.count 2)) < target u → valid u
+
+instance (n : ℕ) : Decidable (check n) := by unfold check; infer_instance
+
+-- The allocation of the new surplus follows BP16.tail_bound; the R59
+-- functions on one and two tail labels are unchanged.
+private theorem tail_bound (u t : List ℕ) (hu : valid u) (hs : t.Pairwise (· ≤ ·))
+    (hi : ∀ i ∈ t, 3 ≤ i ∧ i < 16) (hl : (t.length : ℤ) ≤ cap u) :
+    0 ≤ base u + P (one u) 1 t + P (two u) 2 t := by
+  obtain ⟨hc,hb,h1,h2⟩ := hu
+  have hx : 0 ≤ P (share u) 1 t := by
+    apply List.sum_nonneg
+    intro x h
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp h
+    obtain ⟨hm,hn⟩ := List.mem_sublistsLen.mp hy
+    match y with
+    | [i] =>
+      obtain ⟨a,b⟩ := hi i (hm.subset List.mem_cons_self)
+      exact h1 i (List.mem_range.mpr b) a
+    | [] | _::_::_ => simp at hn
+  have hy : 0 ≤ P (fun y ↦ P (share u) 1 y + cap u * (cap u - 1) * two u y) 2 t := by
+    apply List.sum_nonneg
+    intro x h
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp h
+    obtain ⟨hm,hn⟩ := List.mem_sublistsLen.mp hy
+    match y with
+    | [i,j] =>
+      obtain ⟨a,b⟩ := hi i (hm.subset List.mem_cons_self)
+      have hj := (hi j (hm.subset (by simp))).2
+      have hij := (List.pairwise_cons.mp (hs.sublist hm)).1 j List.mem_cons_self
+      have e : P (share u) 1 [i,j] = share u [i] + share u [j] := by
+        simp [Article169.BE09.part, add_comm]
+      rw [e]
+      exact h2 i (List.mem_range.mpr b) a j (List.mem_range.mpr hj) hij
+    | [] | [_] | _::_::_::_ => simp at hn
+  have hz : 0 ≤ ((t.length : ℤ) - 1) * P (share u) 1 t +
+      cap u * (cap u - 1) * P (two u) 2 t := by
+    rw [← show P (P (share u) 1) 2 t = ((t.length : ℤ) - 1) * P (share u) 1 t by
+      simpa using Article169.BE09.double (share u) 1 t]
+    simp only [Article169.BE09.part, List.sum_map_add, List.sum_map_mul_left] at hy
+    exact hy
+  have hw : 0 ≤ P (share u) 1 t + cap u * P (two u) 2 t := by
+    apply nonneg_of_mul_nonneg_right _ (show 0 < cap u - 1 by omega)
+    linarith only [hz, mul_le_mul_of_nonneg_right hl hx]
+  have he : P (share u) 1 t = t.length * base u + cap u * P (one u) 1 t := by
+    unfold share
+    simp only [Article169.BE09.part, List.sum_map_add, List.sum_map_mul_left,
+      List.map_const', List.sum_replicate, List.length_sublistsLen, Nat.choose_one_right,
+      nsmul_eq_mul]
+  apply nonneg_of_mul_nonneg_right _ (show 0 < cap u by omega)
+  rw [he] at hw
+  linarith only [hw,mul_le_mul_of_nonneg_right hl hb]
+
+theorem combine (u t : List ℕ) (hu : valid u) (hs : t.Pairwise (· ≤ ·))
+    (hi : ∀ i ∈ t, 3 ≤ i ∧ i < 16) (hl : (t.length : ℤ) ≤ cap u) :
+    target u ≤ P pair 2 (u ++ t) + P cf 3 (u ++ t) + P cf 4 (u ++ t) := by
+  have hq : P cf 4 u ≤ P cf 4 (u ++ t) := by
+    apply ((List.sublistsLen_sublist_of_sublist 4 (List.sublist_append_left u t)).map cf).sum_le_sum
+    intro z hz
+    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hz
+    exact Article169.BE09.nonneg (Or.inr (List.length_of_sublistsLen hx))
+  have hp : 0 ≤ P pen 2 t := by
+    apply List.sum_nonneg
+    intro z hz
+    obtain ⟨x,_,rfl⟩ := List.mem_map.mp hz
+    unfold Article169.BP16.pen
+    split <;> decide
+  have h := tail_bound u t hu hs hi hl
+  have ha : P (one u) 1 t = P (mix pair 1 u) 1 t + P (mix cf 2 u) 1 t := by
+    unfold Article169.BP16.one
+    simp only [Article169.BE09.part, List.sum_map_add]
+  have hb : P (two u) 2 t = P pair 2 t + P (mix cf 1 u) 2 t - (cap u - 2) * P pen 2 t := by
+    unfold Article169.BP16.two
+    simp only [Article169.BE09.part, sub_eq_add_neg, ← neg_mul, List.sum_map_add,
+      List.sum_map_mul_left]
+  rw [ha,hb,base] at h
+  rw [Article169.BP16.split2, Article169.BP16.split3]
+  linarith only [h,hq,Article169.BP16.late t (fun i h ↦ (hi i h).1),mul_le_mul_of_nonneg_right hl hp]
+end Article169.Mix66

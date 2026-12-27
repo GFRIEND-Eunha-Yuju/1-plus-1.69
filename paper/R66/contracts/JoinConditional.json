@@ -1,0 +1,1 @@
+{"imports":["Finish67"],"theorem":"Article169.Finish67.printed_count","opens":["Article169"],"type":"Finish67.Printed → Statement312","downstream":{"parameters":"(h : Finish67.Printed)","type":"Statement312","call":"$target h"}}

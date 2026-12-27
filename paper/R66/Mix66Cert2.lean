@@ -1,0 +1,8 @@
+import Mix66Base
+
+namespace Article169.Mix66
+set_option maxHeartbeats 64000000
+set_option maxRecDepth 65536
+theorem cert2 : check 2 := by decide +kernel
+#print axioms cert2
+end Article169.Mix66

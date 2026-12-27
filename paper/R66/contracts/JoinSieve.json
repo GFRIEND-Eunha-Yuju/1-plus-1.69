@@ -1,0 +1,1 @@
+{"imports":["Strong66"],"theorem":"Article169.Strong66.pooled","opens":["Article169"],"type":"∀ {N : ℕ}, threshold ≤ N → Even N → Prefix54.Uniform N → Joint.Pooled N 1.710929119554","downstream":{"parameters":"{N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N)","type":"Joint.Pooled N 1.710929119554","call":"$target hn he hb"}}
