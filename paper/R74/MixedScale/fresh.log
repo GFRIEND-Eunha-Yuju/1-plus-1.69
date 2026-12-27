@@ -1,0 +1,185 @@
+Article169.MixedScale74
+2026-12-27T16:35:15+08:00
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+distrilake 0.2.0
+Seven source modules, single peer, prebuilt imports. No whole-project clean build.
+The Mathlib cache has no independent git revision check in this run.
+The pooled allowance is a row parameter. The count still requires a loss bound.
+Sieve comparison checked in AuditMixed74.lean against the R70A06 expression.
+No forbidden proof placeholders or added axiom declarations in the seven sources.
+37 public theorem names match the standard three-axiom reports.
+
+Workspace scan of R70A06 and R71A10, project imports only
+886 and 830 source modules, 829 shared, 887 distinct
+139748 numeric token occurrences, 13182 distinct spellings including indices and proof literals
+Inventory SHA256 647d808ea919893e264f2d216c0384a588c2657b1c5ef3f1fd1f722713f9e4b1
+
+Fresh inputs for the fourth moment and low multiplicity terms
+{"cached": 0, "ev": "start", "modules": 4, "n": 2, "node": 1, "t": 1.2e-05, "workers": 1}
+{"bytes": 549922, "ev": "built", "m": "R74Marked", "rc": 0, "seconds": 3.852894408, "t": 3.855099}
+{"bytes": 804784, "ev": "built", "m": "R71A15", "rc": 0, "seconds": 6.155064658, "t": 6.157426}
+{"bytes": 982062, "ev": "built", "m": "R74Quartic", "rc": 0, "seconds": 5.5631150510000005, "t": 9.421158}
+{"bytes": 853016, "ev": "built", "m": "QuarticEnvelope74", "rc": 0, "seconds": 5.453612446, "t": 14.877332}
+{"ev": "finish", "ok": true, "t": 14.877677}
+
+DistriLake final build
+{"cached": 0, "ev": "start", "modules": 7, "n": 2, "node": 1, "t": 1e-06, "workers": 1}
+{"bytes": 1468902, "ev": "built", "m": "MixedScale74", "rc": 0, "seconds": 9.458670296, "t": 9.462865}
+{"bytes": 1979532, "ev": "built", "m": "MixedPool74", "rc": 0, "seconds": 4.557088508, "t": 14.025295}
+{"bytes": 1831922, "ev": "built", "m": "MixedCount74", "rc": 0, "seconds": 4.763976354, "t": 18.794057}
+{"bytes": 2198710, "ev": "built", "m": "MixedSieve74", "rc": 0, "seconds": 7.854832234, "t": 21.884136}
+{"bytes": 414627, "ev": "built", "m": "MixedTarget74", "rc": 0, "seconds": 3.842666685, "t": 22.637467}
+{"bytes": 1556950, "ev": "built", "m": "MixedEnvelope74", "rc": 0, "seconds": 4.662698055, "t": 26.548438}
+{"bytes": 31347, "ev": "built", "m": "AuditMixed74", "rc": 0, "seconds": 3.962799867, "t": 30.511844}
+{"ev": "finish", "ok": true, "t": 30.511888}
+
+The public versions of Pool74 and Count74 have byte-identical objects to those used for the final build.
+Selected upstream Git blobs checked against c15a91de376d58118ddb9fbd38af3a15861bac1f
+9433493b0541ce585f7114fb62dab408ffc65455 Count74.lean
+ada1453e013bbaf73e95a60a55a504ad0536fd5a Coupled69.lean
+8a31482a4ff55992dd48c6ec327ed36bc0d10d01 Pair74.lean
+a57758af0292d4dd41a07f99e36246b7f163ecd3 Pool74.lean
+d0cb569e6e6034236088ddffc84b5916ec88e45d QuarticEnvelope74.lean
+bc45da11308e89a03ad99b6b0216deb84b288dec R66A10.lean
+b2f39b310913dea7c8e51e172e5486d5d9368457 R70A06.lean
+e1cca1f658b5e447affc23fea17a0d3e2f3337e0 R70A12.lean
+8be246534366cc5c2318eeb6ee0a63d95f7f3b2e R70A16.lean
+bce888e3870ed92149955baa8a199b205daf7065 R70A17.lean
+ee9aead769f814acd8972380ae1dec2d906477bf R71A08.lean
+ebb782272fa2a517c59a2acf5854a28a6fca52c6 R71A09.lean
+35813b21b4bc1ffbb723bb2975be95bd3ef10bf2 R71A10.lean
+f828de3cb72fd6b31cb489a29f962e620180910b R71A11.lean
+dd57a9323c297f93be1b738fd6dff52be445a1d7 R71A15.lean
+7b48eba911177ea2476aac680528eb8ac5f5ad2b R74Marked.lean
+5a2ef4aea8e26bee9624d01379d69f2c5606efcf R74Quartic.lean
+5f5bdb5ac8116f7362f3fd1ad4c2753e9ac5a9e6 Tail74.lean
+7fe4faea34dd3e123ef49f512ec446d36be11bd3 Tail74Base.lean
+a7fcd24488fd7d90c58995bb8deb8ad78a0e382c Tail74Cert0.lean
+ddae32f3ba966a324e0ff75fce3daa41af059839 Tail74Cert1.lean
+e67d14ac8b1bcc8e70edc56db62f7374a88555be Tail74Cert10.lean
+8986a09c941bcd3f7fc382e7e2645b51df22ddf7 Tail74Cert11.lean
+b2e011a583f3854ef7e7762a47b84c21f6e4108d Tail74Cert2.lean
+c9a173e5de133174a05700cf48bad9012c37860a Tail74Cert3.lean
+a84cd9740fa25d878a819298facab018f27715ef Tail74Cert4.lean
+7099797666fc02ea8028282040dc862b3cf62ac1 Tail74Cert5.lean
+734f2d35f1e21853f3bf2e78ae0b35a599117888 Tail74Cert6.lean
+b5ecdc3745d15bfeb8c16ce3a65478a6783dad28 Tail74Cert7.lean
+34acbda3bec70556f4f735092ebae4bcaefe2484 Tail74Cert8.lean
+43540b90b141359f487cfbb2788ef4d314b20709 Tail74Cert9.lean
+71154a606081322e891b9a63a6b9c0fa8dc3f77c TripleGrid74.lean
+9533a20e423a544a8d8e9870585ac2a43338faac TripleGrid74Core.lean
+9183d17f9ab6cc17cafa8bf5ed1a00501274dc85 TripleGrid74Cost.lean
+e2100002423d3c6065257852bedd3efd920b21e9 TripleGrid74Index.lean
+ab76c1913b27d9d754d84fb69503137ca4c282d8 TripleGrid74Row0.lean
+161905a5f369fa04feb40be11449dc458fc15304 TripleGrid74Row1.lean
+c4586dc7a1fe889f26c73f0583b06da95a77dbcd TripleGrid74Row2.lean
+56abe04a75c7b7f1e425de60d05cf87403e71bdc TripleGrid74Row3.lean
+726f17b8787bf54d7cbaf3fbb0a4246ec94579e1 TripleGrid74Row4.lean
+a280435be2256b4ef05440b40ce1594184f7ae82 TripleGrid74Row5.lean
+b7a152eda8aeeae1b90145b2b02d0882d402b1c7 TripleGrid74Row6.lean
+
+Nero-Lean join.py on the unchanged MixedPool74.pooled to Budget64.exact_rows
+{"join_passed": true, "axioms": {"Article169.MixedScale74.pooled": ["propext", "Classical.choice", "Quot.sound"], "NeroJoin266b959a573704d2.contract": ["propext", "Classical.choice", "Quot.sound"], "NeroJoin266b959a573704d2.downstream": ["propext", "Classical.choice", "Quot.sound"]}, "evidence_sha256": "765caad6b86b435299ca975fef7e56ed713e075ff9799346fe08f774c2a13f00", "wall_seconds": 4.152919705957174}
+
+Lean audit
+Article169.MixedScale74.sieve {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  65.38673035840868921758 * H N + 232.26573920932482 * (H N / Real.log ↑N) + 5.3207547 * Third58.refund N -
+        319.58742150000018 * totalErr N -
+      16.4389292 * Base58.triples N <
+    sumAP N (small N ordinary) (Joint.combined N)
+Article169.MixedScale74.with_explicit_sharp {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  65.04547667277664879302 * H N + 232.26573920932482 * (H N / Real.log ↑N) + 5.3207547 * Third58.refund N -
+      368.90420910000018 * totalErr N <
+    sumAP N (small N ordinary) (Joint.combined N)
+Article169.MixedScale74.direct {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  65.04547757611272036348 * H N + 232.26573920932482 * (H N / Real.log ↑N) + 5.3207547 * Third58.refund N -
+      368.90420910000018 * totalErr N <
+    sumAP N (small N ordinary) (Joint.combined N)
+Article169.MixedScale74.balance {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N +
+      (49.16145618256920553054 * H N + 44993710394892e-15 * (H N / Real.log ↑N) + 47.408348699999892 * totalErr N -
+          Coupled69.cost N) /
+        27.2389292 <
+    ↑(D b170 N)
+Article169.MixedScale74.joint_with_low {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  218.89693081422227852470 * H N + 35.7946184 * R71A15.lowSpill N - MixedScale74.expenses N -
+      1817.5663848701547 * totalErr N <
+    89.7946184 * ↑(D b170 N)
+Article169.MixedScale74.printed_of_remaining (h : ∀ (N : ℕ), Even N → threshold ≤ N → MixedScale74.Remaining N) :
+  Statement312
+Article169.MixedScale74.target_of_error {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (h : totalErr N ≤ 352135398346719e-17 * H N) : Joint.Pooled N 1.699998
+Article169.MixedScale74.target_of_sampled {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (h : R70A17.Sampled N 76219783191930e-17) : Joint.Pooled N 1.699998
+Article169.MixedScale74.target_of_flat {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (h : ∀ m ≤ N - 2, R70A17.start N ≤ ↑m → R70A17.discrepancy N m ≤ 228659349575791e-17 * ↑N / Real.log ↑N) :
+  Joint.Pooled N 1.699998
+Article169.MixedScale74.priced {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  4.7105121 * BQ14.sideTriples N + 2.1347711 * Fine66.tri N 0 1 + 12.4425897 * Fine66.tri N 1 0 +
+              5.1283021 * Fine66.cube N 1 +
+            1.1137466 * Fine66.tri N 1 2 +
+          4.2695411 * Fine66.tri N 2 0 +
+        3.6026956 * Fine66.tri N 2 1 +
+      35.7946184 * Base58.triples N ≤
+    351934499222788773833982851 / 1875000000000000000000000000 * MixedScale74.mass N + 107.3838552 * totalErr N
+Article169.MixedScale74.mixed {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  4.7105121 * BQ14.sideTriples N + 2.1347711 * Fine66.tri N 0 1 + 12.4425897 * Fine66.tri N 1 0 +
+            5.1283021 * Fine66.cube N 1 +
+          1.1137466 * Fine66.tri N 1 2 +
+        4.2695411 * Fine66.tri N 2 0 +
+      3.6026956 * Fine66.tri N 2 1 ≤
+    243952033873378284444942851 / 1875000000000000000000000000 * MixedScale74.mass N + 37.3277691 * totalErr N
+Article169.MixedScale74.raw {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  65.04547757611272036526 * H N + 54.29067402032386 * (H N / Real.log ↑N) + 5.3207547 * Third58.refund N +
+        3.169811299999 * R70A12.markedErr N -
+      368.90420910000018 * totalErr N <
+    sumAP N (small N ordinary) (Joint.combined N)
+Article169.MixedScale74.joint {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  218.8763846730992592 * H N - MixedScale74.expenses N - 1817.5663848701547 * totalErr N < 89.7946184 * ↑(D b170 N)
+Article169.MixedScale74.count_of_expenses {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (h : MixedScale74.expenses N + 1817.5663848701547 * totalErr N ≤ 218.87607584623957 * H N) :
+  3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+Article169.MixedScale74.count_of_pending {N : ℕ} (hn : threshold ≤ N) (he : Even N)
+  (ht : Peak66.pending N + 368.90420910000018 * totalErr N ≤ 65.04541566945072036 * H N) :
+  3439258 / 10 ^ 12 * H N < ↑(D b170 N)
+Article169.MixedScale74.pooled {N : ℕ} (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Uniform N) :
+  Joint.Pooled N 1.627828982987105209
+Article169.MixedScale74.eventual :
+  ∀ᶠ (N : ℕ) in atTop, Even N → Joint.Pooled N 1.627828982987105209 ∧ Joint.Pooled N 1.699998
+'Article169.MixedScale74.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.all_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.pooled_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.row_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count_of_pending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.unpriced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count_of_expenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.improves_joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.target_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.target_of_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.target_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.sieve_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.with_explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.ranks_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.short_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.joint_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.gain_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count_of_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.printed_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article169.MixedScale74.eventual_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
