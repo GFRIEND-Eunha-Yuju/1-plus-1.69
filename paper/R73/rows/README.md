@@ -1,8 +1,10 @@
 # R73 rows weighted error and Fast8 budget
 
-This release adds two kernel-checked components for the 190-row certificate.
+This release adds a certificate constructor and two kernel-checked components for the 190-row certificate.
 
-## Added theorems
+## Added files and theorems
+
+RowsFast8From190.lean provides the parameterized constructor Rows170Certificate190 and assembleRows170PremisesEv. It consumes the four existing analytic certificate objects and introduces no witness values.
 
 GoldbachBelowTwo.Lower170.Wire.rows190_amp_sum_exact
 
@@ -30,7 +32,7 @@ The sources were compiled on ZhangLabCQMU-3 with Lean 4.36.0. The audit output i
 
 The four audited declarations depend only on propext, Classical.choice, and Quot.sound.
 
-No sorry or admit occurs in the two theorem files. The #print axioms commands in the separate audit file are intentional audit commands.
+No sorry or admit occurs in the three proof files. The #print axioms commands in the separate audit file are intentional audit commands.
 
 ## Scope
 
