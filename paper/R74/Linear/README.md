@@ -1,8 +1,34 @@
 # Joint coefficients and the common density scale
 
-The [joint refund extension](JOINT.md) improves the eventual sieve error to
-**1.709527360509444978**. The four base modules and their original result
-are documented below.
+The [two-price theorem](R74LinearPrices.lean#L27) uses the
+[joint refund extension](JOINT.md) and the existing
+[144-cell estimate](../TripleGrid/Triples74.lean). For sufficiently large
+even integers, [grid_threshold](R74LinearPrices.lean#L63) proves
+**Joint.Pooled and rowFee bounds of 1.709527325006587420742**.
+There is no GRH premise. The threshold is existential.
+
+Write `X` for the ordinary mass-density product, `A` for the third binomial
+moment of all early hits, `T` for the first-band triples and `E` for totalErr.
+Given `A ≤ a X + 3 E` and `T ≤ t X + 3 E`, define
+
+    d = 5.221366 (0.025164090197377 - a) + 11.840306 (0.001608923366003996712 - t).
+
+For `d ≥ 0`, the proof retains a gain of at least `12.9023389317 d H N`.
+Only the weighted sum of the two savings needs to be nonnegative. The
+144-cell instance uses `a = 0.025164090197377`, `t = 0.00160891918284432`.
+The exact coefficient of the resulting lower bound is
+
+    63.5749074197620405421514493068623490584 - 404.54593981000418 / 10^139.
+
+This remains about 0.17152785011857357335 below the pooled target coefficient.
+With the 144-cell theorem fixed, [target_of_all_price](R74LinearPrices.lean#L82)
+reduces that target to the sufficient estimate
+`A ≤ 0.022617951478106122 X + 3 E`. **That estimate is open.**
+Other approaches may use different estimates.
+
+## Earlier bounds
+
+The four base modules and their original result are documented below.
 
 For some natural number `n₀ ≥ threshold`, every even `N ≥ n₀` satisfies
 `Joint.Pooled N 1.709895341166445926` and
@@ -81,3 +107,10 @@ do
     -R "$(dirname "$file")" -o "$out/$base.olean" "$file"
 done
 ```
+
+For the joint and grid results, continue with `R74JointInput.lean` and
+`R74JointScale.lean` as described in [JOINT.md](JOINT.md). Include the
+compiled [TripleGrid](../TripleGrid/) modules on `LEAN_PATH` and compile
+`R74LinearPrices.lean` last. The three extension modules were freshly
+compiled under the same Lean version. The six axiom checks in
+`R74LinearPrices.lean` reported only the three standard axioms above.
