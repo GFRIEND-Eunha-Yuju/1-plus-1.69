@@ -24,3 +24,5 @@ Attempt `r73_corrected_fresh2` used a new output directory. It did not reach typ
 Attempt `r73_corrected_fresh3` copied the same source into the launcher root and used a new output directory. The command was bounded at 120 seconds and exited with status `124`. The log was empty and no `.olean` was produced. The exact empty log is retained as `compile_timeout.log`.
 
 Because there is no successful fresh replay, no `#print axioms` result is reported and no three-standard-axiom claim is made for this file. The source is published here only to preserve the audit target and the reproducible failure record. Older release files were not modified or deleted.
+
+The bounded single-file command used the project's existing pinned import artifacts on `LEAN_PATH`, including the `Article169.Joint` dependency, while it did not use any prior R73 output. A strict all-dependencies-from-source replay with no old `.olean` reads therefore remains open.

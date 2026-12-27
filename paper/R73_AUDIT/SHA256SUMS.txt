@@ -1,5 +1,6 @@
 f442579f5cb639c456bf8b9ceeb44b57ced5d4fcc6e66575846c3b35e3b60f19  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/R73PooledToDBridgeCorrected.lean
-2c33037809eb721f63987d16645d75d51e3dd41bbf246d43094942ff404c2704  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/STATUS.md
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/SHA256SUMS.txt
+fb3f537c199aab8d223243721ee1a3b88f2c2551ca2b412f9711b25bd577f28a  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/STATUS.md
 9f9a4a7caf1551d4daa47aafdb78b05500b10e0a18d78d77c903ce54238afd9b  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/compile_command.txt
 2d90c8dc2f01edd1175b1faf12f3ca5842cac7394f7935a43691f17023f9698e  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/compile_root_guard.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /Users/joshua/Documents/Codex/2026-12-12/b/publish_1p69.A1YzwB/paper/R73_AUDIT/compile_timeout.log
