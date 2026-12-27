@@ -1,0 +1,11 @@
+{
+  "imports": ["Single80"],
+  "opens": ["Article169", "Article169.Single80"],
+  "theorem": "Article169.Single80.pooled",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → Single80.Test N → Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N) (ht : Single80.Test N)",
+    "type": "Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+    "call": "$target hn he ht"
+  }
+}

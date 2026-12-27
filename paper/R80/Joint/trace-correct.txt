@@ -1,0 +1,3 @@
+root=Article169.Correct80.transfer visited=59463 axioms=#[Quot.sound, propext, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Correct80.real_character visited=71344 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Correct80.fixed_gap visited=71346 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
