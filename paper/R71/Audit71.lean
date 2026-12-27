@@ -1,3 +1,4 @@
+import RationalLedger71
 import Rank70
 import Rows70
 import Spill70
@@ -45,6 +46,9 @@ import R71A17
 import R71A18
 import R71A19
 import R71A20
+import E70
+import DBridge70
+import DBridge70Extra
 #print axioms Article169.Rank70.eventual
 #print axioms Article169.Rows70.reserved
 #print axioms Article169.Rows70.actual
@@ -82,3 +86,19 @@ import R71A20
 #print axioms Article169.R71A18.pairMoment_bounds
 #print axioms Article169.R71A19.tail_upper_5004
 #print axioms Article169.R71A20.single_bonferroni
+#print axioms Article169.RationalLedger71.R_imported
+#print axioms Article169.RationalLedger71.target_gap
+#print axioms Article169.RationalLedger71.reserve_old_minus_new
+#print axioms Article169.RationalLedger71.mixed_charge_typo
+#print axioms Article169.RationalLedger71.corrected_gap
+#print axioms Article169.DBridge70.fits_iff_factorOK
+#print axioms Article169.DBridge70.article_D_eq_core_D
+#print axioms Article169.DBridge70.ll_b170_to_liliu
+#print axioms Article169.DBridge70.D_lower_to_liliu
+#print axioms Article169.DBridge70.statement_to_liliu
+#print axioms Article169.DBridge70.strong66_estimate_to_liliu
+#print axioms Article169.DBridge70.pooled_groups_to_liliu
+#print axioms Article169.DBridge70.strong66_pooled_fee_gap
+#print axioms Article169.DBridge70.strong66_pooled_cannot_meet_zero_extra_budget
+#print axioms Article169.DBridge70.strong66_pointwise_bridge
+#print axioms Article169.DBridge70.strong66_eventual_bridge
