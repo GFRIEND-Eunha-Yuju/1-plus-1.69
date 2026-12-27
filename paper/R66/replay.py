@@ -1,4 +1,4 @@
-"""Check R66 through R68 records, or rebuild the article modules from R64 onward."""
+"""Check R66 through R69 records, or rebuild the article modules from R64 onward."""
 import argparse
 import sys
 import concurrent.futures
@@ -20,7 +20,7 @@ def require(ok, what):
         raise SystemExit("FAIL " + str(what))
 
 entries = [line.split("  ", 1) for line in (root / "sources.sha256").read_text().splitlines()]
-require(len(entries) == len(set(r for _,r in entries)) == 63, "manifest")
+require(len(entries) == len(set(r for _,r in entries)) == 65, "manifest")
 require({p.relative_to(root).as_posix() for p in root.rglob("*.lean")} == {r for _,r in entries},
         "source inventory")
 for h, name in entries:
@@ -35,12 +35,12 @@ def visit(name):
         seen.add(name)
         for item in needed[name]:
             visit(item)
-audits = ["Audit66","Audit67","Rows68"]
+audits = ["Audit66","Audit67","Rows68","Dual69","Coupled69"]
 for name in audits:
     visit(name)
-require(len(seen)==len(sources)==63, "article import closure")
+require(len(seen)==len(sources)==65, "article import closure")
 names = re.findall(r"^#print axioms (\S+)", "\n".join(sources[n].read_text() for n in audits), re.M)
-require(len(names)==len(set(names))==502,"checked theorems")
+require(len(names)==len(set(names))==520,"checked theorems")
 
 def check(text):
     records = [line for line in text.splitlines() if line.startswith("'Article169.")]
@@ -55,7 +55,7 @@ def check(text):
     return records
 
 archived = check((root/"declarations.txt").read_text())
-print("Verified source inventory and 502 recorded axiom reports. No proof of Printed is claimed.")
+print("Verified source inventory and 520 recorded axiom reports. The final counting theorem retains an analytic hypothesis.")
 if not args.build:
     raise SystemExit(0)
 
@@ -86,4 +86,4 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         done.update(pool.map(build,ready))
 combined = "\n".join((out/(n+".log")).read_text() for n in audits)
 require(check(combined)==archived,"axiom replay")
-print("PASS 63 new article modules and 502 axiom reports. The printed bound still has a hypothesis.")
+print("PASS 65 new article modules and 520 axiom reports. The printed bound still has a hypothesis.")

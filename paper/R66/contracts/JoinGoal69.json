@@ -1,0 +1,1 @@
+{"imports":["Coupled69"],"theorem":"Article169.Coupled69.statement","opens":["Article169"],"type":"(∀ N : ℕ, Even N → threshold ≤ N → Coupled69.Sufficient69 N) → Statement312","downstream":{"parameters":"(h : ∀ N : ℕ, Even N → threshold ≤ N → Coupled69.Sufficient69 N)","type":"Statement312","call":"$target h"}}

@@ -1,6 +1,6 @@
-# R66 至 R68 的逐偶数下界
+# R66 至 R69 的逐偶数下界
 
-**无条件的 1+1.699998 仍开放。** 本目录证明了两个正下界，并保留了从这些下界到计数定理还需控制的项。最新的两个无条件入口为 [Strong66.eventual](Strong66.lean#L57) 和 [Recovery67.eventual](Recovery67.lean#L105)。二者都对每个充分大的偶数成立，未指定起点。证明没有引入 GRH、Elliott–Halberstam 假设或外部论文主定理。
+**无条件的 1+1.699998 仍开放。** 本目录证明了两个正下界，并保留了从这些下界到计数定理还需控制的项。最新的两个无条件入口为 [Strong66.eventual](Strong66.lean#L57) 和 [Coupled69.eventual](Coupled69.lean#L60)。二者都对每个充分大的偶数成立，未指定起点。证明没有引入 GRH、Elliott–Halberstam 假设或外部论文主定理。
 
 [原文计数目标](../Article169/Signed.lean#L17) 要求每个偶数 $N\ge E_7(14000)$ 满足 $D_{0.699998}(N)>3439258\,H_N/10^{12}$。这里 $D$ 数符合条件的素数 $p$，定义见 [Basic.lean](../Article169/Basic.lean)。[Finish67.printed_integer](Finish67.lean#L106) 的结论使用整数幂 $r^{500000}\le q^{349999}$。它保留参数 `h : Finish67.Printed`。
 
@@ -59,7 +59,38 @@ $$
 
 由于 [Band59.lower_count](../Route59/Band59.lean) 给出 $\#\mathrm{short}(N)\le D_b(N)$，只需证明 $C_N+196.8 E_N\le0.605697736653909 H_N$。目前缺少这个上界，尚不能从候选数推出存在合格表示。
 
-## 计数证明还差什么
+## 可变筛水平下的三元项
+
+记 $U_N$ 为 `Base58.triples N`，它对每个通过初筛的补数计入其首档素因子的三元组个数。对每个三元组 $t$，取水平 $N^{0.499899}/\prod_{p\in t}p$。[Dual69.range_level](Dual69.lean#L66) 将筛参数 $s$ 限制在 $[2.12448951,2.74383951]$。对 $\log(s-1)$ 取弦线下界，得到同一水平的上下筛因子满足
+
+$$
+f_{\rm low}(s)+1.3877025 F_{\rm up}(s)\ge 2.523495.
+$$
+
+这里两个因子都含原有误差项。使用 [R66A10.main000](R66A10.lean#L707) 的上筛积分证书、[Triple67.reciprocal](Triple67.lean) 的三元倒数和以及一次下筛分布误差，[Dual69.triples](Dual69.lean#L130) 对每个 $N\ge E_7(14000)$ 的偶数证明
+
+$$
+U_N\ge 0.00706758677476 H_N-3E_N.
+$$
+
+[Coupled69.eventual](Coupled69.lean#L60) 因而把充分大偶数的正权候选数下界提高到 $0.608264787976764 H_N$。这仍包含第 3、4 秩。[Coupled69.short_lower](Coupled69.lean#L55) 对印刷阈值以上的偶数给出
+
+$$
+D_{0.699998}(N)\ge\#\mathrm{short}(N)>0.608264787976765 H_N-196.8 E_N-C_N.
+$$
+
+其中 $C_N$ 和 R67 完全相同。若能证明 $C_N+196.8E_N\le 0.608261348718765H_N$，就足以推出原文的严格计数下界。
+
+[另一种合并方法](Coupled69.lean#L98) 保留同一个 $U_N$。它在完整筛和与短补数下界中的系数分别为 $-16.4389292$ 和 $0.6$。将两式各自乘以 $0.6$ 和 $16.4389292$ 后相加，三元项精确消去。记 $P_N$ 为 `Peak66.pending N`，[Coupled69.balance](Coupled69.lean#L108) 证明
+
+$$
+D_{0.699998}(N)>\frac{3439258}{10^{12}}H_N+
+\frac{48.26397524965460 H_N-0.6P_N-16.4389292C_N-3444.7519956E_N}{27.2389292}.
+$$
+
+这个余项的非负性尚未证明。[Coupled69.statement](Coupled69.lean#L133) 要求对每个达到阈值的偶数证明 `Sufficient69 N`，可选上述两种预算或 R67 的任一方案。
+
+## 其他仍开放的计数方案
 
 [Finish67.Sufficient](Finish67.lean#L84) 给出三种可按偶数分别选用的充分条件。
 
@@ -71,13 +102,13 @@ $$
 
 ## 核验与复现
 
-Lean 4.36.0，编译器提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`，Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。两台 Linux 主机核对了 63 个源文件及 [502 条公理记录](declarations.txt)。[Audit66](Audit66.lean) 检查 473 条，[Audit67](Audit67.lean) 检查 22 条，[Rows68](Rows68.lean) 检查 7 条。所列公理均属于 `propext`、`Classical.choice`、`Quot.sound`。公理清单不显示定理的显式参数。
+Lean 4.36.0，编译器提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`，Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。两台 Linux 主机核对了 65 个源文件及 [520 条公理记录](declarations.txt)。[Audit66](Audit66.lean) 检查 473 条，[Audit67](Audit67.lean) 检查 22 条，[Rows68](Rows68.lean) 检查 7 条，[Dual69](Dual69.lean) 和 [Coupled69](Coupled69.lean) 共检查 18 条。所列公理均属于 `propext`、`Classical.choice`、`Quot.sound`。公理清单不显示定理的显式参数。
 
-配置已有的 Article169、Route52 至 Route60、BV 和 Mathlib 上游模块后，在仓库根目录执行以下命令。第一条检查记录，第二条在空目录中按依赖重编 R64 至 R68 的 94 个模块并比对公理输出。旧 Track G 的接口单独存放。
+配置已有的 Article169、Route52 至 Route60、BV 和 Mathlib 上游模块后，在仓库根目录执行以下命令。第一条检查记录，第二条在空目录中按依赖重编 R64 至 R69 的 96 个模块并比对公理输出。旧 Track G 的接口单独存放。
 
 ```sh
 python3 -B paper/R66/replay.py
 python3 -B paper/R66/replay.py --build /path/to/new-build-dir --jobs 6
 ```
 
-Nero-Lean 检查了 [筛和参数](contracts/JoinSieve.json)、[逐偶数不等式](contracts/JoinRaw.json) 与 [条件计数接口](contracts/JoinConditional.json) 的类型和下游调用。DistriLake 0.2.0 在单节点上调度 57 个 R66 模块，再对 R67 的 5 个模块和 R68 的 1 个模块增量编译。另一台主机独立编译并比对相同文件。上述核验复用了已编译的上游库。
+Nero-Lean 检查了 [筛和参数](contracts/JoinSieve.json)、[逐偶数不等式](contracts/JoinRaw.json)、[原条件计数接口](contracts/JoinConditional.json)、[新短补数下界](contracts/JoinShort69.json) 和 [新计数接口](contracts/JoinGoal69.json) 的类型和下游调用。DistriLake 0.2.0 在单节点上调度 57 个 R66 模块，再对 R67 的 5 个模块、R68 的 1 个模块和 R69 的 2 个模块增量编译。另一台主机独立编译并比对相同文件。上述核验复用了已编译的上游库。
