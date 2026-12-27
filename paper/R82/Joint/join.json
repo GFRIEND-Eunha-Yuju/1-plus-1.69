@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Pooled82"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Prime82.pooled",
+  "type": "∀ N : ℕ, Even N → E 7 14000 ≤ N → Joint.Pooled N 1.699998",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : E 7 14000 ≤ N)",
+    "type": "Joint.Pooled N 1.699998",
+    "call": "$target N he hn"
+  }
+}
