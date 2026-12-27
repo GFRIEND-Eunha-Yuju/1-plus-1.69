@@ -1,0 +1,64 @@
+Lean version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib pin: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Source hashes
+07e71f07f7945866e815328e19086ab36944d66363fac64fc82b1e321f21e818  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70Base.lean
+024e5883354d43299ca78a82f7b4a2eb91e05a367aeb49190df0b5919392ac1f  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70.lean
+23651093952e23ef0012d940bc327d46d33990cb17cc90816a23181176e808bd  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean
+f6bb46457e89b01ba850b7f905bd99c775d3df4fed83888bf4c6576065656671  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean
+069b84c88de1b8503718081e1c1be3c2a5c7acebab29e5a83f453ffcc062e9ff  /data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R72/TailConstantAudit72.lean
+Relevant source grep
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70Base.lean:28:  (if v = [0,4] then 11384540 else 0) + (if v = [2,4] then 12798297 else 0) +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70Base.lean:29:  (if v = [4,6] then 39622642 else 0)
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70Base.lean:52:  21712685 * (x:ℤ) * (y.choose 2:ℤ) - 79385194 * (y:ℤ) * (z.choose 2:ℤ) -
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70.lean:135:      4.6163702 * cube N 1 - 2.1712685 * tri N 1 2 -
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Tail70.lean:137:      16.7501726 * Quartic70.fourth N + reserve N ≤ BP16.refund N := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean:33:    (vs.map hold).sum = 11384540 * (vs.count [0,4]:ℤ) +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean:34:      12798297 * (vs.count [2,4]:ℤ) + 39622642 * (vs.count [4,6]:ℤ) := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean:42:def reserve (N : ℕ) := 1.1384540 * obs N R66A04.row04 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean:43:    1.2798297 * obs N R66A05.row + 3.9622642 * obs N R66A06.row
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/Reserve70.lean:46:    reserve N = ∑ p ∈ V20.survivors N,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:21:   0.0063447166581 * 3.9622642
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:23:   0.11933475260758 * 1.1384540 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:24:   0.0596166679431 * 1.2798297 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:25:   0.0063447166581 * 3.9622642
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:27: def correctMixedCharge : ℚ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:32:   0.21712685 * 0.027059116485093 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:35: def copiedMixedCharge : ℚ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:40:   2.1712685 * 0.027059116485093 +
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:58: def tailNetCorrect : ℚ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:59:   tailBase + newReserve - correctMixedCharge -
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:62:   tailBase + newReserve - copiedMixedCharge -
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:65: def finalCorrect : ℚ :=
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:66:   tailNetCorrect + 55.756884337294 -
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:111: theorem mixed_charge_value : correctMixedCharge =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:113:   norm_num [correctMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:115: theorem copied_mixed_charge_value : copiedMixedCharge =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:117:   norm_num [copiedMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:119: theorem mixed_charge_typo : copiedMixedCharge - correctMixedCharge =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:121:   norm_num [copiedMixedCharge, correctMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:127: theorem tail_net_correct_value : tailNetCorrect =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:129:   norm_num [tailNetCorrect, tailBase, newReserve, correctMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:133:   norm_num [tailNetCopied, tailBase, newReserve, copiedMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:135: theorem final_correct_value : finalCorrect =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:137:   norm_num [finalCorrect, tailNetCorrect, tailBase, newReserve, correctMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:141:   norm_num [finalCopied, tailNetCopied, tailBase, newReserve, copiedMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:144:     (Rq - 18 * erTarget) - finalCorrect =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:146:   norm_num [Rq, erTarget, finalCorrect, tailNetCorrect, tailBase, newReserve,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:147:     correctMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:153:     copiedMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:155: theorem typo_recovery : finalCorrect - finalCopied =
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:157:   norm_num [finalCorrect, finalCopied, tailNetCorrect, tailNetCopied,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:158:     tailBase, newReserve, correctMixedCharge, copiedMixedCharge]
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:160: theorem corrected_gap_positive : 0 < (Rq - 18 * erTarget) - finalCorrect := by
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:161:   norm_num [Rq, erTarget, finalCorrect, tailNetCorrect, tailBase, newReserve,
+/data1/home/zhuty/results/proof_remote/lab3/gb170_01a2683d_r52/work66/release/paper/R71/RationalLedger71.lean:162:     correctMixedCharge]
+Lean rational replay
+120614607467606021727 / 500000000000000000000
+23729575236726044141 / 100000000000000000000
+494601739866778293221 / 312500000000000000000
+1223878576830374962307 / 800000000000000000000
+40267025972584570290910723 / 5000000000000000000000000
+40531412705263179468027973 / 5000000000000000000000000
+317822490464704560430910723 / 5000000000000000000000000
+318086877197383169608027973 / 5000000000000000000000000
+PASS TailConstantAudit72
