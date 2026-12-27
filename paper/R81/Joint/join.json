@@ -1,0 +1,16 @@
+{
+  "imports": [
+    "Choice81"
+  ],
+  "opens": [
+    "Article169",
+    "Article169.Choice81"
+  ],
+  "theorem": "Article169.Choice81.pooled",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → ∀ {M : Model}, Valid N M → A81N12.Test N M.b M.f M.price → Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N) (M : Model) (hm : Valid N M) (ht : A81N12.Test N M.b M.f M.price)",
+    "type": "Joint.Pooled N 1.699998 ∧ Budget64.rowFee N ≤ 1.699998",
+    "call": "$target hn he hm ht"
+  }
+}
