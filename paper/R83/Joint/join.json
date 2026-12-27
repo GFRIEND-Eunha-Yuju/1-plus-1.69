@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Range83"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Range83.unique",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → Charge55.totalErr N ≤ 0.000285 * H N ∨ ∃! t : A80N05.Pair × ℂ, Range83.Window N t.1 t.2",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "Charge55.totalErr N ≤ 0.000285 * H N ∨ ∃! t : A80N05.Pair × ℂ, Range83.Window N t.1 t.2",
+    "call": "$target hn he"
+  }
+}
