@@ -25,7 +25,10 @@ def check_files():
         require(sha256(actual.read_bytes()).hexdigest() == digest, p)
     supplied = {p.relative_to(ROOT) for p in ROOT.rglob('*.lean') if '.lake' not in p.parts and 'scratch' not in p.parts}
     require(supplied == {p for p in paths if p.suffix == '.lean'}, 'Lean source set')
-    for folder, count in [('lean',43),('checks',2),('support',1611)]:
+    require(sum(p.parent == Path('lean') for p in supplied) == 43, 'R44 lean')
+    require(sum(p.parent == Path('lean/r62_audit') for p in supplied) == 19, 'R62 lean')
+    require(sum(p.parent == Path('lean/r63_audit') for p in supplied) == 1, 'R63 lean')
+    for folder, count in [('lean',63),('checks',2),('support',1611)]:
         require(sum(p.parts[0] == folder for p in supplied) == count, folder)
     for md in (p for p in paths if p.suffix == '.md'):
         for link in re.findall(r'\]\(([^)\s]+)\)', (ROOT / md).read_text()):
@@ -70,6 +73,8 @@ if __name__=='__main__':
     args=parser.parse_args()
     check_files()
     check_records()
+    import subprocess, sys
+    subprocess.run([sys.executable, '-B', str(ROOT/'paper/R64/replay.py')], check=True)
     for n in ['clean1','clean3']:
         require('STATS 336 failed [] blocked []' in (ROOT / 'paper/verification' / (n+'.txt')).read_text(), n)
     for n,line in [('Audit','PASS Article169 dependency traversal'),('Lock45','PASS expanded dependencies')]:
