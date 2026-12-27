@@ -1,5 +1,6 @@
 import Article169.P04
 import Article169.P16
+import Article169.Cells
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -27,6 +28,26 @@ theorem p16_large_price {L : ℝ} (hL : 4600 ≤ L) :
 
 /-- P04 turns a lower bound on freeSum and an upper bound on wedgeSum
 into a lower bound on the counted representations. -/
+theorem prices_free_lower
+    {N : ℕ} {M lo hi : ℝ}
+    (h : Prices N unitWeight M lo hi) :
+    lo * (M * H N) ≤ freeSum N unitWeight :=
+  h.1
+
+theorem prices_wedge_upper
+    {N : ℕ} {M lo hi : ℝ}
+    (h : Prices N unitWeight M lo hi) :
+    wedgeSum bAll N unitWeight ≤ hi * (M * H N) :=
+  h.2
+
+/-- The P16 interface is still only a price upper bound. -/
+theorem p16_does_not_close_prices_interface_shape
+    {N : ℕ} {M lo hi : ℝ} :
+    (Prices N unitWeight M lo hi) =
+      (lo * (M * H N) ≤ freeSum N unitWeight ∧
+        wedgeSum bAll N unitWeight ≤ hi * (M * H N)) := by
+  rfl
+
 theorem d_lower_of_free_and_wedge
     {N : ℕ} (_hN : 4 ≤ N) {c u : ℝ}
     (hfree : c * H N ≤ freeSum N unitWeight)
@@ -62,6 +83,9 @@ def MissingFreeSumInput : Prop :=
     63.760248110627 * H N ≤ freeSum N unitWeight
 
 #print axioms unitWeight_bounds
+#print axioms prices_free_lower
+#print axioms prices_wedge_upper
+#print axioms p16_does_not_close_prices_interface_shape
 #print axioms p16_large_price
 #print axioms d_lower_of_free_and_wedge
 #print axioms required_free_sum_coefficient

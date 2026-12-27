@@ -13,12 +13,13 @@ freshly compiled before the audit module:
 - Article169.P09
 - Article169.P16
 - Article169.P04
+- Article169.Cells
 - FreeSumP16Audit72
 
 The compiler was Lean 4.36.0, commit
 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
 
-The fresh audit proves the declarations
+The Article169.Cells source was also freshly compiled. Its Prices pair was unpacked by prices_free_lower and prices_wedge_upper, so the conditional interface is checked from source. The fresh audit proves the declarations
 
     p16_large_price
     d_lower_of_free_and_wedge
