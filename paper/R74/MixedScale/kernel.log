@@ -1,0 +1,59 @@
+Kernel replay of the seven modules published in 2a540aeba2de4c23daeb37713c568c9221527048.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+A single invocation with all seven targets exited on SIGSEGV.
+The results below use one leanchecker process per module, at most two at once.
+This only replays declarations of each named module against its imports.
+The imported project and Mathlib are not replayed from an empty environment.
+Shell stack limit 524288 KiB. LEAN_NUM_THREADS=1.
+Command for each module: leanchecker --verbose MODULE
+Each record ends with the module name and the process exit code.
+
+1b9515da032f4ee6b04a81365dbf625440519cacc018bf6f898bb588b269fcf0  AuditMixed74.lean
+f0fe9d55ec72728f7e715489176145e1588c3b6abe9b1cf1e609ef92d41bffc1  AuditMixed74.olean
+2026-12-27T16:37:21+08:00
+replaying AuditMixed74
+2026-12-27T16:37:38+08:00
+AuditMixed74 0
+
+5c506f3bb04a4f6406bc2deded029339f53671ae0fa3332e471d0c1390034e2f  MixedCount74.lean
+f95077ae2921f29d85898ef1ab79a46d1a4611d418c03f468b10a1bf487633d2  MixedCount74.olean
+2026-12-27T16:37:03+08:00
+replaying MixedCount74
+2026-12-27T16:37:20+08:00
+MixedCount74 0
+
+2da3a3d711e7b504f5383c822203ae5b2bf5087baac60aa9eb2368a2c28d685f  MixedEnvelope74.lean
+0c1ab0f487690c7db304fd42a44716ba9f09949277a6c044ff86522dfc514126  MixedEnvelope74.olean
+2026-12-27T16:36:45+08:00
+replaying MixedEnvelope74
+2026-12-27T16:37:02+08:00
+MixedEnvelope74 0
+
+105b1f403405cf55f3d1264c80297070fc5c6dffdec1aafd32905a705dda82ba  MixedPool74.lean
+817335183808abb4d3ea631f918ba696a7e2287afe60a829aa0c8bd08dbf0105  MixedPool74.olean
+2026-12-27T16:36:26+08:00
+replaying MixedPool74
+2026-12-27T16:36:44+08:00
+MixedPool74 0
+
+d0e6acbdb0557e63f6c177c662a27162723e907ac0f35f84587517ce1439c291  MixedScale74.lean
+73a78941422f3a84a4c8cecfd5e9309e43b4a755c943c1f08782490061ba8042  MixedScale74.olean
+2026-12-27T16:36:26+08:00
+replaying MixedScale74
+2026-12-27T16:36:43+08:00
+MixedScale74 0
+
+58f8bceaafc195ddc5556a77d64db17993ceb6b15c861f2b097e793ddee58e53  MixedSieve74.lean
+c69b331eae82a4f8009b40eabe5daebcfe584708696dd6fceed052716106cd5d  MixedSieve74.olean
+2026-12-27T16:36:44+08:00
+replaying MixedSieve74
+2026-12-27T16:37:02+08:00
+MixedSieve74 0
+
+763dc76d6beb5e4155b16fd61cfef7f50c5a195db00d259727e334b2bc59ccc3  MixedTarget74.lean
+ddf618370070891b9196de17772578f3f136451970df36c47aa978f9edd8df94  MixedTarget74.olean
+2026-12-27T16:37:03+08:00
+replaying MixedTarget74
+2026-12-27T16:37:21+08:00
+MixedTarget74 0
+
