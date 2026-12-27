@@ -110,4 +110,3 @@ theorem eventual : ∀ᶠ N : ℕ in atTop, Even N →
 
 #print axioms eventual
 end Article169.Recovery67
-

@@ -825,4 +825,3 @@ theorem count_of_short (hn : threshold ≤ N) (he : Even N) (hb : Prefix54.Unifo
 #print axioms count_of_short
 #print axioms main
 end Article169.R66A14
-

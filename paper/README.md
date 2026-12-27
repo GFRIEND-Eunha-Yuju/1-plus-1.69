@@ -57,3 +57,7 @@ cmp scratch/CellTable.lean Article169/CellTable.lean
 - 论文 Goldbach-1.70.pdf 的 SHA-256 为 `18646820570b07c914a7bf36f9a677683c5ccdb34e4a995029f6643e6313a459`。
 - 补充包的 SHA-256 为 `b988c207026a675d51b9aa0bd811f6d5a1e4de384298c2fe8b3591edb69ebea3`。
 - 原始方法及数表归原作者所有。本目录不分发原文 PDF、压缩包或上游 Mathlib 对象。
+
+## R71 analytic-estimate snapshot
+
+The public R71 directory adds the R70/R71 local-estimate modules and their replay manifest. It records stronger checked components while explicitly retaining the open Joint.Pooled margin and final ledger gaps. It does not claim an unconditional 1+1.699998 theorem.

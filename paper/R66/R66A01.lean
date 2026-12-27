@@ -576,4 +576,3 @@ theorem retained_eventual : ∀ᶠ N : ℕ in atTop, Even N →
 #print axioms shared_full
 #print axioms main
 end Article169.R66A01
-

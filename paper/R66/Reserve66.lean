@@ -66,4 +66,3 @@ theorem reserved (hn : threshold ≤ N) (he : Even N) :
 #print axioms exact
 #print axioms reserved
 end Article169.Tail66
-

@@ -733,4 +733,3 @@ theorem obsSum_lower : ∀ᶠ N : ℕ in atTop, Even N →
 #print axioms margin
 #print axioms obsSum_lower
 end Article169.R66A04
-

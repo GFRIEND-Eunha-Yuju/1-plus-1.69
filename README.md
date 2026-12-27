@@ -59,3 +59,7 @@ $$
 ## 勘误与原文差异 · Errata and deviations
 
 按来源列出的[差异清单](docs/ERRATA-AND-DEVIATIONS.md)和[专门化说明](docs/PeerInputs.md)记录谱基选择、归一化、截断和计数变量。本文未对原刊提出勘误。
+
+## R71 analytic-estimate snapshot
+
+paper/R71 contains the latest verified local Lean estimates for the b=0.699998 route. The snapshot is an audited progress record. Its README states the remaining Joint.Pooled, Sharp54.bill, spill, and final ledger gaps.

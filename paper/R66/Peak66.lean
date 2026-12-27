@@ -104,4 +104,3 @@ theorem statement (h : Estimate) : Statement312 :=
 #print axioms paid
 #print axioms statement
 end Article169.Peak66
-

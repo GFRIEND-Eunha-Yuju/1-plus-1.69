@@ -127,4 +127,3 @@ theorem triples (hn : threshold ≤ N) (he : Even N) :
 
 #print axioms triples
 end Article169.Triple67
-

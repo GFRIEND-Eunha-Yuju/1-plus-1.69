@@ -112,4 +112,3 @@ theorem printed_integer (h : Printed) (N : â„•) (he : Even N) (hn : E 7 14000 â‰
 #print axioms eventual
 #print axioms printed_integer
 end Article169.Finish67
-
