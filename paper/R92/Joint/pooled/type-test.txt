@@ -1,0 +1,12 @@
+Article169.Pooled92.rows {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Joint.Pooled N (Pooled92.fee N) ∧ Budget64.rowFee N < Pooled92.fee N
+Article169.Pooled92.margin {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N + (Pooled92.cap N - Top.total N) / 18 < ↑(D b170 N)
+Article169.Pooled92.statement (h : ∀ (N : ℕ), Even N → threshold ≤ N → Top.total N ≤ Pooled92.cap N) : Statement312
+'Article169.Pooled92.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:7:26: error: Type mismatch
+  Pooled92.statement
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → Top.total N ≤ Pooled92.cap N) → Statement312
+but is expected to have type
+  Statement312
