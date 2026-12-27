@@ -1,5 +1,28 @@
 # Joint coefficients and the common density scale
 
+The [three-price theorem](R74MarkedPrices.lean) also incorporates the
+[recursive fourth-moment bound](../Marked/R74Quartic.lean) developed by
+the Marked group. It gives the following **exact** coefficient for the
+lower bound on `Budget64.S N` for all sufficiently large even integers.
+
+    C = 63.5765475353329847184299121342423560584 - 404.54593981000418 / 10^139
+
+The theorem `Article169.R74MarkedPrices.marked_threshold` proves
+`C * H N < Budget64.S N`, `Joint.Pooled N ((R - C) / 18)` and
+`Budget64.rowFee N ≤ (R - C) / 18`. The error lies strictly between
+**1.70943620747486829983** and **1.70943620747486829984**.
+The result uses no GRH premise and supplies no explicit numerical threshold.
+
+The coefficient deficit for the pooled target is between
+0.16988773454762939706 and 0.16988773454762939707.
+With the first-band and fourth-moment estimates fixed, the sufficient
+all-triples price in `target_of_all` improves to **0.022642297155827689**.
+The available price is 0.025164090197377. The required reduction in this
+route remains open. These are sieve coefficients, independent of the
+exponent in the representation problem.
+
+## Two third-moment prices with the earlier fourth bound
+
 The [two-price theorem](R74LinearPrices.lean#L27) uses the
 [joint refund extension](JOINT.md) and the existing
 [144-cell estimate](../TripleGrid/Triples74.lean). For sufficiently large
@@ -114,3 +137,7 @@ compiled [TripleGrid](../TripleGrid/) modules on `LEAN_PATH` and compile
 `R74LinearPrices.lean` last. The three extension modules were freshly
 compiled under the same Lean version. The six axiom checks in
 `R74LinearPrices.lean` reported only the three standard axioms above.
+
+Finally compile `R74MarkedPrices.lean` with the upstream `R74Marked` and
+`R74Quartic` modules on `LEAN_PATH`. Its six printed axiom lists also
+contain only the same three standard axioms.
