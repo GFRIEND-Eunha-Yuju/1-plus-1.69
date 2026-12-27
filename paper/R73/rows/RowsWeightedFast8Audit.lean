@@ -1,0 +1,7 @@
+import Rows170WeightedErrorCore
+import RowsFast8BudgetCore
+
+#print axioms GoldbachBelowTwo.Lower170.Wire.rows190_amp_sum_exact
+#print axioms GoldbachBelowTwo.Lower170.Wire.rows190_weighted_error_le
+#print axioms GoldbachBelowTwo.Rows170G.rowsG_amp_sum_fast8_replay
+#print axioms GoldbachBelowTwo.Rows170G.rowsFast8_budget_of_rows190_bounds

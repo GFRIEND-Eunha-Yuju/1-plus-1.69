@@ -1,0 +1,6 @@
+'GoldbachBelowTwo.Lower170.Wire.rows190_amp_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Lower170.Wire.rows190_weighted_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Rows170G.rowsG_amp_sum_fast8_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachBelowTwo.Rows170G.rowsFast8_budget_of_rows190_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
