@@ -1,4 +1,4 @@
-# R66 与 R67 的逐偶数下界
+# R66 至 R68 的逐偶数下界
 
 **无条件的 1+1.699998 仍开放。** 本目录证明了两个正下界，并保留了从这些下界到计数定理还需控制的项。最新的两个无条件入口为 [Strong66.eventual](Strong66.lean#L57) 和 [Recovery67.eventual](Recovery67.lean#L105)。二者都对每个充分大的偶数成立，未指定起点。证明没有引入 GRH、Elliott–Halberstam 假设或外部论文主定理。
 
@@ -32,6 +32,19 @@ $$
 
 这些行已有正下界，各自的旧预算目标仍然更高。对 [2,4] 行，当每个所选乘积与对应半径之积至多为 $N^{0.4999}$ 时，即使将负贡献截为零，完整直接主项至多为 $0.067067706 H_N$。任意子族也比原行目标至少少 $0.02274339 H_N$。这三处限制都只适用于对应的直接下筛主项。[R66A07](R66A07.lean#L879) 还处理了九个细行与两个合并行的带符号总亏损。没有把这组重叠估计再次加到 Strong66。
 
+## 三行一起计价时其余行的负担
+
+[Rows68.accounting](Rows68.lean) 展开了两种删行方式的全部粗行副本。将 [0,4]、[2,4] 和 [4,6] 从细行和粗行中都扣除，记剩余带符号亏损为 $L_N$，正值表示亏损。三行的实际总权重依次为 8.6037735、7.0188679、3.9622642。记每行价格目标减去对应观测值为 $d_i$，则
+
+$$
+\mathrm{deficit}=L_N+8.6037735d_{04}+7.0188679d_{24}+3.9622642d_{46}.
+$$
+
+这给出两个方向不同的结论。
+
+* **实际亏损的上界。** [Rows68.actual](Rows68.lean#L121) 证明，三行的加权亏损合计至多为 $0.676914164608 H_N+37 E_N$。因此在标准路线下，若 $L_N+37E_N\le-0.67077497106073 H_N$，再给出各为 $10^{-5}$ 的角度和排除估计，就得到目标计数。
+* **直接筛法的限制。** [Rows68.direct](Rows68.lean#L142) 用三行各自的直接主项替代观测值，得到加权缺口严格大于 $0.620489173935565586795 H_N$。此处 [0,4] 的模数乘筛水平上限为 $N^{0.499899}$，[2,4] 和 [4,6] 的模数乘半径上限为 $N^{0.4999}$，后两行允许将负价格截为零。即使忽略这些主项的误差，要进入 [标准预算](../R65/Credit65.lean#L90) 的 $0.00613919354727 H_N$，也需要 $L_N<-0.614349980388295586795 H_N$。这个必要条件只针对上述定价方案。
+
 ## 从首档三元项回收候选
 
 对首档的三个互异素数，模数至多为 $N^{0.315}$。选择共同水平 $N^{0.184899}$，两者乘积至多为 $N^{0.499899}$。[Triple67.triples](Triple67.lean#L93) 给出第三二项矩下界 $0.0027949 H_N-3E_N$，对角项通过三阶基本对称多项式恒等式处理。
@@ -58,13 +71,13 @@ $$
 
 ## 核验与复现
 
-Lean 4.36.0，编译器提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`，Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。两台 Linux 主机核对了 62 个源文件及 [495 条公理记录](declarations.txt)。[Audit66](Audit66.lean) 检查 473 条，[Audit67](Audit67.lean) 检查 22 条。所列公理均属于 `propext`、`Classical.choice`、`Quot.sound`。公理清单不显示定理的显式参数。
+Lean 4.36.0，编译器提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`，Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。两台 Linux 主机核对了 63 个源文件及 [502 条公理记录](declarations.txt)。[Audit66](Audit66.lean) 检查 473 条，[Audit67](Audit67.lean) 检查 22 条，[Rows68](Rows68.lean) 检查 7 条。所列公理均属于 `propext`、`Classical.choice`、`Quot.sound`。公理清单不显示定理的显式参数。
 
-配置已有的 Article169、Route52 至 Route60、BV 和 Mathlib 上游模块后，在仓库根目录执行以下命令。第一条检查记录，第二条在空目录中按依赖重编 R64 至 R67 的 93 个模块并比对公理输出。旧 Track G 的接口单独存放。
+配置已有的 Article169、Route52 至 Route60、BV 和 Mathlib 上游模块后，在仓库根目录执行以下命令。第一条检查记录，第二条在空目录中按依赖重编 R64 至 R68 的 94 个模块并比对公理输出。旧 Track G 的接口单独存放。
 
 ```sh
 python3 -B paper/R66/replay.py
 python3 -B paper/R66/replay.py --build /path/to/new-build-dir --jobs 6
 ```
 
-Nero-Lean 检查了 [筛和参数](contracts/JoinSieve.json)、[逐偶数不等式](contracts/JoinRaw.json) 与 [条件计数接口](contracts/JoinConditional.json) 的类型和下游调用。DistriLake 0.2.0 在单节点上调度 57 个 R66 模块，再对 R67 的 5 个模块增量编译。另一台主机独立编译并比对相同文件。上述核验复用了已编译的上游库。
+Nero-Lean 检查了 [筛和参数](contracts/JoinSieve.json)、[逐偶数不等式](contracts/JoinRaw.json) 与 [条件计数接口](contracts/JoinConditional.json) 的类型和下游调用。DistriLake 0.2.0 在单节点上调度 57 个 R66 模块，再对 R67 的 5 个模块和 R68 的 1 个模块增量编译。另一台主机独立编译并比对相同文件。上述核验复用了已编译的上游库。
