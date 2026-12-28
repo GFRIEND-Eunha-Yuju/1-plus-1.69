@@ -1,0 +1,17 @@
+Article169.Overlap93.article
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → A90N09.Joint.mass N * ↑(B90N09.box N).card ≤ Overlap93.limit N) :
+  Statement312
+Article169.Overlap93.merged
+  (h :
+    ∀ (N : ℕ),
+      Even N →
+        threshold ≤ N →
+          A90N09.Joint.mass N * ↑(B90N09.box N).card ≤ Overlap93.limit N ∨
+            A90N09.Coupled.pairWave N 4 ≤ Close93.fourth N + Overlap93.rest N ∨ Close93.Remaining N) :
+  Statement312
+<stdin>:5:26: error: Type mismatch
+  Overlap93.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → A90N09.Joint.mass N * ↑(B90N09.box N).card ≤ Overlap93.limit N) → Statement312
+but is expected to have type
+  Statement312

@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Overlap93"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Overlap93.fixed_rows",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → Joint.Pooled N 1.528047194487815277 ∧ Budget64.rowFee N < 1.528047194487815277 ∧ 66.841549769099939179 * H N < Budget64.S N",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "Joint.Pooled N 1.528047194487815277 ∧ Budget64.rowFee N < 1.528047194487815277 ∧ 66.841549769099939179 * H N < Budget64.S N",
+    "call": "$target N he hn"
+  }
+}

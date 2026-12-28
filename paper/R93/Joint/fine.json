@@ -1,0 +1,11 @@
+{
+  "imports":["Count93"],
+  "opens":["Article169"],
+  "theorem":"Article169.Count93.one_plus_1p908628382752793544",
+  "type":"∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.908628382752793544 N",
+  "downstream":{
+    "parameters":"(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type":"GoldbachBelowTwo.LiLiu 0.908628382752793544 N",
+    "call":"$target N he hn"
+  }
+}

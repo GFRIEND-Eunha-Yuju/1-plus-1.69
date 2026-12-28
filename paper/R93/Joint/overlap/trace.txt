@@ -1,0 +1,7 @@
+root=Article169.Overlap93.fixed_rows visited=82268 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.combine visited=79441 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.bound visited=79873 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.margin visited=82960 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.wave visited=83010 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.article visited=82967 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Overlap93.merged visited=98818 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
