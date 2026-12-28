@@ -1,0 +1,21 @@
+Article169.Square94.explicit (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  ∃ S,
+    6.9467771127926388861498 * GoldbachBelowTwo.H N < ↑S.card ∧
+      ∀ m ∈ S,
+        m < N ∧
+          Squarefree m ∧
+            (∃ r q, Nat.Prime r ∧ Nat.Prime q ∧ r ≤ q ∧ N - m = r * q ∧ ↑r ≤ ↑q ^ GoldbachBelowTwo.b170) ∧
+              (Nat.Prime m ∨
+                1 < m ∧
+                  m.primeFactorsList.length ∈ Finset.Icc 2 6 ∧
+                    ∀ p ∈ m.primeFactorsList, ↑N ^ 0.16666666666666666666 ≤ ↑p)
+Article169.Square94.article
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → ∑ k ∈ Finset.Icc 2 6, ↑(Square94.part N k).card ≤ Square94.limit N) :
+  Statement312
+<stdin>:5:26: error: Type mismatch
+  Square94.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → ∑ k ∈ Finset.Icc 2 6, ↑(Square94.part N k).card ≤ Square94.limit N) →
+    Statement312
+but is expected to have type
+  Statement312

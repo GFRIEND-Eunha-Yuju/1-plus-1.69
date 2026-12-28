@@ -1,0 +1,16 @@
+{
+  "imports": [
+    "Square94"
+  ],
+  "opens": [
+    "Article169",
+    "Finset"
+  ],
+  "theorem": "Article169.Square94.article",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → (∑ k ∈ Icc 2 6, ((Square94.part N k).card:ℝ)) ≤ Square94.limit N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → (∑ k ∈ Icc 2 6, ((Square94.part N k).card:ℝ)) ≤ Square94.limit N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

@@ -1,0 +1,7 @@
+root=Article169.Composite94.joint visited=80077 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Distinct94.explicit visited=80026 axioms=#[Quot.sound, propext, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Ceiling94.interval visited=80375 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Square94.tiny visited=43375 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Square94.explicit visited=80041 axioms=#[Quot.sound, propext, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Square94.window visited=80394 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Square94.article visited=80039 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
