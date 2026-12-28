@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Full96"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Full96.d12",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0.76683163949538888086740 * H N < (D12 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0.76683163949538888086740 * H N < (D12 N:ℝ)",
+    "call": "$target hn he"
+  }
+}

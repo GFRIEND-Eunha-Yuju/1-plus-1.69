@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Risk96"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Risk96.article",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → ((B95N17.actual N).card:ℝ) ≤ Risk96.limit N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → ((B95N17.actual N).card:ℝ) ≤ Risk96.limit N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

@@ -1,0 +1,47 @@
+Article169.Risk96.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → ↑(B95N17.actual N).card ≤ Risk96.limit N) :
+  Statement312
+Article169.Narrow96.paper (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  ∃ T,
+    34392580000022698e-22 * GoldbachBelowTwo.H N < ↑T.card ∧
+      ∀ m ∈ T,
+        m < N ∧
+          ∃ r q,
+            Nat.Prime r ∧
+              Nat.Prime q ∧
+                r < q ∧
+                  N - m = r * q ∧
+                    ↑r ≤ ↑q ^ 0.598116450656390763 ∧
+                      (Nat.Prime m ∨
+                        ∃ a c,
+                          Nat.Prime a ∧
+                            Nat.Prime c ∧ a < c ∧ m = a * c ∧ [a, c, r, q].Nodup ∧ ↑N ^ 0.16666666666666666666 ≤ ↑a)
+Article169.Count96.one_plus_1p908596702442094580 (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  GoldbachBelowTwo.LiLiu 0.908596702442094580 N
+Article169.Narrow96.small (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  ∃ T,
+    90414e-22 * GoldbachBelowTwo.H N < ↑T.card ∧
+      ∀ m ∈ T,
+        m < N ∧
+          ∃ r q,
+            Nat.Prime r ∧
+              Nat.Prime q ∧
+                r < q ∧
+                  N - m = r * q ∧
+                    ↑r ≤ ↑q ^ 0.598116079689695735 ∧
+                      (Nat.Prime m ∨
+                        ∃ a c,
+                          Nat.Prime a ∧
+                            Nat.Prime c ∧ a < c ∧ m = a * c ∧ [a, c, r, q].Nodup ∧ ↑N ^ 0.16666666666666666666 ≤ ↑a)
+'Article169.Risk96.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:9:26: error: Type mismatch
+  Risk96.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → ↑(B95N17.actual N).card ≤ Risk96.limit N) → Statement312
+but is expected to have type
+  Statement312
+<stdin>:10:111: error: Type mismatch
+  Count96.one_plus_1p908596702442094580
+has type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.908596702442094580 N
+but is expected to have type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N
