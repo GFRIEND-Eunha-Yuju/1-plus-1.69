@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "A99N20"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.A99N20.joint",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0.000005815 * H N < Mix97.paid N + A98N20.gain N",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0.000005815 * H N < Mix97.paid N + A98N20.gain N",
+    "call": "$target hn he"
+  }
+}

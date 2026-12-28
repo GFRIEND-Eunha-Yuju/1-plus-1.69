@@ -1,0 +1,2 @@
+root=Article169.Local99.local_count visited=79781 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Local99.article visited=79786 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]

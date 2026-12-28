@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap99"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap99.article_of_best",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → (3439258/10^12 + 1.001e-220) * H N ≤ Boundary99.best N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → (3439258/10^12 + 1.001e-220) * H N ≤ Boundary99.best N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

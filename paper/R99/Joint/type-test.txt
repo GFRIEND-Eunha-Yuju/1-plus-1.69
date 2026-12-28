@@ -1,0 +1,20 @@
+Article169.Gap99.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → Gap99.deficit N ≤ 0) : Statement312
+Article169.Gap99.measured {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Gap99.deficit N + A98N12.recovered N ≤ (3439258 / 10 ^ 12 + 1e-98 + 1101e-222) * H N
+Article169.Count99.one_plus_1p908593610002846687 (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  GoldbachBelowTwo.LiLiu 0.908593610002846687 N
+Article169.Gap99.combined {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N - Gap99.deficit N < ↑(D b170 N)
+'Article169.Gap99.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:9:26: error: Type mismatch
+  Gap99.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → Gap99.deficit N ≤ 0) → Statement312
+but is expected to have type
+  Statement312
+<stdin>:10:111: error: Type mismatch
+  Count99.one_plus_1p908593610002846687
+has type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.908593610002846687 N
+but is expected to have type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N
