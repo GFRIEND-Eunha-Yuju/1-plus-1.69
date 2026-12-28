@@ -1,0 +1,3 @@
+root=Article169.High100.volume visited=42764 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.High100.margin visited=83433 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.High100.article visited=83437 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]

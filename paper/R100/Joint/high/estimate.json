@@ -1,0 +1,11 @@
+{
+  "imports": ["High100"],
+  "opens": ["Article169"],
+  "theorem": "Article169.High100.margin",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → (3439258:ℝ)/10^12 * H N + (8.53526470425464620765080 * H N + Rank100.credits N - A99N13.tailDebt N - A100N02.remainder N) / 18 < (D b170 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : threshold ≤ N)",
+    "type": "(3439258:ℝ)/10^12 * H N + (8.53526470425464620765080 * H N + Rank100.credits N - A99N13.tailDebt N - A100N02.remainder N) / 18 < (D b170 N:ℝ)",
+    "call": "$target hn he"
+  }
+}

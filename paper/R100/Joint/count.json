@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Count100"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Count100.explicit_count",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → (3439258:ℝ)/10^12 * GoldbachBelowTwo.H N < (GoldbachBelowTwo.D 0.908593886803491806 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "(3439258:ℝ)/10^12 * GoldbachBelowTwo.H N < (GoldbachBelowTwo.D 0.908593886803491806 N:ℝ)",
+    "call": "$target N he hn"
+  }
+}

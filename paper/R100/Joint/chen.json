@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "A100N20"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.A100N20.d12",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0.76685986988862314793598 * H N < (D12 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0.76685986988862314793598 * H N < (D12 N:ℝ)",
+    "call": "$target hn he"
+  }
+}

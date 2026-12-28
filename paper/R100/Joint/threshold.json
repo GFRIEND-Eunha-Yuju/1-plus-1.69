@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap100"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap100.article_of_price",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → (3439258/10^12 + 2e-241) * H N ≤ Box100.price N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → (3439258/10^12 + 2e-241) * H N ≤ Box100.price N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}
