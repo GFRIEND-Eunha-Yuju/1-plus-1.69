@@ -1,0 +1,23 @@
+Article169.Gap101.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → Gap101.deficit N ≤ 0) : Statement312
+Article169.Gap101.forced {N : ℕ} (hn : threshold ≤ N) (he : Even N) (h : ↑(D b170 N) ≤ 3439258 / 10 ^ 12 * H N) :
+  Rank101.available N < Rank101.lower N + Rank101.last N ∧
+    Rank101.available N < Gap101.bill N + Rank101.last N ∧
+      1312330274485888989268e-23 * H N + Gap100.reward N < ↑(A100N15.window N 0.423 0.488).card ∧
+        Gap101.expanded N ≤ (3439258 / 10 ^ 12 + 2e-300) * H N
+Article169.Count101.one_plus_1p908593231042681894 (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  GoldbachBelowTwo.LiLiu 0.908593231042681894 N
+Article169.Gap101.combined {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N - Gap101.deficit N < ↑(D b170 N)
+'Article169.Gap101.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:9:26: error: Type mismatch
+  Gap101.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → Gap101.deficit N ≤ 0) → Statement312
+but is expected to have type
+  Statement312
+<stdin>:10:111: error: Type mismatch
+  Count101.one_plus_1p908593231042681894
+has type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.908593231042681894 N
+but is expected to have type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N

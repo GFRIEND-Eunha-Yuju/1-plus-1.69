@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap101"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap101.article",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → Gap101.deficit N ≤ 0) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → Gap101.deficit N ≤ 0)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}
