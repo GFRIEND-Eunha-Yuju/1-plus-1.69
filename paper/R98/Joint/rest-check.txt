@@ -1,0 +1,4 @@
+NERO_JOIN_OK ee348ca8ff360fee0e1fff2ff553754810afe7cf82e1e29e0581e041e8be2b2c
+'Article169.Gap98.rest_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeroJoinee348ca8ff360fee.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeroJoinee348ca8ff360fee.downstream' depends on axioms: [propext, Classical.choice, Quot.sound]

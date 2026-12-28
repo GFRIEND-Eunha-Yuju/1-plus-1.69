@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap98"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap98.article_of_rest",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → 0.000003439258000000000000006861417356 * H N ≤ Gap98.rest N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → 0.000003439258000000000000006861417356 * H N ≤ Gap98.rest N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

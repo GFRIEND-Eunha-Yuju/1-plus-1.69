@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap98"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap98.rest_pos",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0 < Gap98.rest N",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0 < Gap98.rest N",
+    "call": "$target hn he"
+  }
+}
