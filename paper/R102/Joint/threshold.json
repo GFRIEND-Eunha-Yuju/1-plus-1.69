@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap102"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap102.article_of_low",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → A102N17.tally N + Unified102.upper N ≤ Rank102.available N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → A102N17.tally N + Unified102.upper N ≤ Rank102.available N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

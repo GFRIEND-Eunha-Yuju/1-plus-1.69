@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "WideJoin"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Wide102.joint",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → Rank101.last N + Wide102.refund N ≤ 45.991563243421 * H N",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "Rank101.last N + Wide102.refund N ≤ 45.991563243421 * H N",
+    "call": "$target hn he"
+  }
+}

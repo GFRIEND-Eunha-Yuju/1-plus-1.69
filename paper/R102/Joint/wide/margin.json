@@ -1,0 +1,16 @@
+{
+  "imports": [
+    "WideUse"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Wide102.net_margin",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → (3439258:ℝ)/10^12 * H N + (Wide102.credit N - A102N17.tally N - 40.5517268551932695855203206823921908964431 * H N) / 18 < (D b170 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N) (h : Wide102.room N)",
+    "consumer": "Article169.Wide102.positive_of_margin",
+    "call": "Article169.Wide102.positive_of_margin (@$target) N hn he h",
+    "type": "0 < D b170 N"
+  }
+}

@@ -1,0 +1,25 @@
+Article169.Wide102.net_margin {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N +
+      (Wide102.credit N - A102N17.tally N - 40.5517268551932695855203206823921908964431 * H N) / 18 <
+    ↑(D b170 N)
+Article169.Wide102.sufficient
+  (h :
+    ∀ (N : ℕ),
+      Even N → threshold ≤ N → A102N17.tally N + 40.5517268551932695855203206823921908964431 * H N ≤ Wide102.credit N) :
+  Statement312
+Article169.Wide102.existence (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) (h : Wide102.room N) :
+  GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N
+<stdin>:6:26: error: Type mismatch
+  Wide102.sufficient
+has type
+  (∀ (N : ℕ),
+      Even N → threshold ≤ N → A102N17.tally N + 40.5517268551932695855203206823921908964431 * H N ≤ Wide102.credit N) →
+    Statement312
+but is expected to have type
+  Statement312
+<stdin>:8:54: error: Type mismatch
+  Wide102.existence N he hn
+has type
+  Wide102.room N → GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N
+but is expected to have type
+  GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N

@@ -1,0 +1,7 @@
+root=Article169.Wide102.coverage visited=2143 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.no_residual visited=18354 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.joint visited=80869 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.upper visited=80871 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.net_margin visited=83378 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.sufficient visited=83382 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
+root=Article169.Wide102.existence visited=83398 axioms=#[propext, Quot.sound, Classical.choice] flagged=#[] unresolved=#[]
