@@ -1,0 +1,40 @@
+Article169.Pair95.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → ↑(B95N17.actual N).card ≤ Pair95.quadLimit N) :
+  Statement312
+Article169.Pair95.explicit (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  ∃ S,
+    0.8718149920356867234298806 * GoldbachBelowTwo.H N < ↑S.card ∧
+      ∀ m ∈ S,
+        m < N ∧
+          Squarefree m ∧
+            (∃ r q, Nat.Prime r ∧ Nat.Prime q ∧ r ≤ q ∧ N - m = r * q ∧ ↑r ≤ ↑q ^ GoldbachBelowTwo.b170) ∧
+              (Nat.Prime m ∨ ∃ a b, Nat.Prime a ∧ Nat.Prime b ∧ a < b ∧ m = a * b ∧ ↑N ^ 0.16666666666666666666 ≤ ↑a)
+Article169.Refined95.sufficient
+  (h : ∀ (N : ℕ), Even N → threshold ≤ N → ↑(Refined95.exceptions N).card ≤ 3277139080047e-16 * H N) : Statement312
+Article169.Refined95.explicit (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  ∃ T,
+    3311531660047e-16 * GoldbachBelowTwo.H N < ↑T.card ∧
+      ∀ m ∈ T,
+        m < N ∧
+          ∃ r q,
+            Nat.Prime r ∧
+              Nat.Prime q ∧
+                r ≤ q ∧
+                  N - m = r * q ∧
+                    ↑r ≤ ↑q ^ 0.62775 ∧
+                      (Nat.Prime m ∨
+                        ∃ a b,
+                          Nat.Prime a ∧
+                            Nat.Prime b ∧ a < b ∧ m = a * b ∧ [a, b, r, q].Nodup ∧ ↑N ^ 0.16666666666666666666 ≤ ↑a)
+'Article169.Pair95.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:8:26: error: Type mismatch
+  Pair95.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → ↑(B95N17.actual N).card ≤ Pair95.quadLimit N) → Statement312
+but is expected to have type
+  Statement312
+<stdin>:9:26: error: Type mismatch
+  Refined95.sufficient
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → ↑(Refined95.exceptions N).card ≤ 3277139080047e-16 * H N) → Statement312
+but is expected to have type
+  Statement312

@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Pair95"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Pair95.article",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → ((B95N17.actual N).card:ℝ) ≤ Pair95.quadLimit N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → ((B95N17.actual N).card:ℝ) ≤ Pair95.quadLimit N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

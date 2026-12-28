@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Refined95"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Refined95.sufficient",
+  "type": "(∀ N : ℕ, Even N → threshold ≤ N → ((Refined95.exceptions N).card:ℝ) ≤ 0.0003277139080047 * H N) → Statement312",
+  "downstream": {
+    "parameters": "(h : ∀ N : ℕ, Even N → threshold ≤ N → ((Refined95.exceptions N).card:ℝ) ≤ 0.0003277139080047 * H N)",
+    "type": "Statement312",
+    "call": "$target h"
+  }
+}

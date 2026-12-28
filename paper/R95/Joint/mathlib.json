@@ -1,0 +1,81 @@
+{
+  "lean": "4.36.0",
+  "reference_checkout": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "build_cache_head": null,
+  "build": {
+    "counts": {
+      ".olean": 8731,
+      ".olean.private": 8731,
+      ".olean.server": 8731,
+      ".ir": 8731
+    },
+    "sha256": "7b8216e466db7fee451e7e3c5b6f0514e7c009f72521601321f82046c6b5769e"
+  },
+  "reference": {
+    "counts": {
+      ".olean": 8731,
+      ".olean.private": 8731,
+      ".olean.server": 8731,
+      ".ir": 8731
+    },
+    "sha256": "b7d0453fe54a13663caffcb3d57b9099f7b1a809517ef4e4f9f73c192a483594"
+  },
+  "different_objects": [
+    {
+      "path": "Mathlib/Algebra/Homology/BifunctorHomotopy.olean.private",
+      "build": "432808d0b80cae7489f868a86326a1b8c334386b5b53a22805e76cf87e79fda0",
+      "reference": "39d429ed1412de5f60de1a5626ce9107cd2f2a122e60cbd2dd0cda4b7ea5f425",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FaaDiBruno.olean.private",
+      "build": "995967802c1e8532f5e16e83a31cb2beed61cbf1db01c0a8b8bed62643d07eb4",
+      "reference": "1faeb4f6f5d8ef45ec3484ced82d445cea8231a839764f3bcb061deec30239cc",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/IteratedDeriv/FaaDiBruno.olean.private",
+      "build": "c103de158c77787a560ccd7ed6bb9eaa64d19696a7bd9f8b38e6f9cb137bdb20",
+      "reference": "7f2bdd4fc2dc7556daa1a3b0a2ff496b1ecc024dac6f0ac4f91a870b4f55f93f",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Module/Alternating/Basic.olean.private",
+      "build": "09f551310b706bcbcc7ede3162552ece3e9e2fedb6aa696238f5f11891a79f6e",
+      "reference": "5c35777c416bafdb51c3adf91053dbbf50bb99637ce87bf79ed9d5afa4b0b7e5",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/CategoryTheory/GuitartExact/VerticalComposition.olean.private",
+      "build": "3061f0922d7a37f0fc05dd5a9153477a9ee36b21993f4e5bd67463d46ec14f19",
+      "reference": "d9569fdf4b6e8014c6fc4181db20d5d7b27606691778b7413a416ec15ac8b316",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Computability/PartrecCode.olean.private",
+      "build": "f5a813b70adaf95fed3d6ace1f91316d6ba042958922a4f17beee85a9e7e9a18",
+      "reference": "677cde45c61406e3149fd5d7f1dc08ac94e191d057858ce2011c7e44383b1498",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Data/WSeq/Basic.olean.private",
+      "build": "c3751730f31b9e97037545aee955b4f70c67efc8ccb1839e5a39f30aa5628b3d",
+      "reference": "e8fb4c90aeba48761ec4f28fff5c9a5c9e3dfa654e6e51c58fd449ee89596102",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/Data/WSeq/Relation.olean.private",
+      "build": "e7b94b390e08d6a2a75039a2d45519f02f9935aca193c1b95b0bba790885f102",
+      "reference": "3d51b833d744007261883091feff04fef71de883a2039ace48588171c924b023",
+      "reference_leanchecker": "pass"
+    },
+    {
+      "path": "Mathlib/RingTheory/MvPolynomial/MonomialOrder.olean.private",
+      "build": "dd3835751805e96a82a68e7a647b03ba8b0340b4b6874e7840f91f44f36441a7",
+      "reference": "b4f96258a8d33eeb0039d04fd10971f98098f5d34d2f22bb3b7530316b39c9c8",
+      "reference_leanchecker": "pass"
+    }
+  ],
+  "reference_ir_signatures_sha256": "7949a38e4b6098cf37f5fa52e6bc0876a37c95899b7d6f05da41fb59a034a9ec",
+  "checked_ir_signatures": 8731
+}

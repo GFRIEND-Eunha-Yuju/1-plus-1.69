@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Pair95"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Pair95.explicit",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → ∃ S : Finset ℕ, 0.8718149920356867234298806 * GoldbachBelowTwo.H N < (S.card:ℝ) ∧ ∀ m ∈ S, m < N ∧ Squarefree m ∧ (∃ r q : ℕ, r.Prime ∧ q.Prime ∧ r ≤ q ∧ N-m = r*q ∧ (r:ℝ) ≤ (q:ℝ)^GoldbachBelowTwo.b170) ∧ (m.Prime ∨ ∃ a b : ℕ, a.Prime ∧ b.Prime ∧ a < b ∧ m = a*b ∧ (N:ℝ)^(0.16666666666666666666:ℝ) ≤ (a:ℝ))",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "∃ S : Finset ℕ, 0.8718149920356867234298806 * GoldbachBelowTwo.H N < (S.card:ℝ) ∧ ∀ m ∈ S, m < N ∧ Squarefree m ∧ (∃ r q : ℕ, r.Prime ∧ q.Prime ∧ r ≤ q ∧ N-m = r*q ∧ (r:ℝ) ≤ (q:ℝ)^GoldbachBelowTwo.b170) ∧ (m.Prime ∨ ∃ a b : ℕ, a.Prime ∧ b.Prime ∧ a < b ∧ m = a*b ∧ (N:ℝ)^(0.16666666666666666666:ℝ) ≤ (a:ℝ))",
+    "call": "$target N he hn"
+  }
+}

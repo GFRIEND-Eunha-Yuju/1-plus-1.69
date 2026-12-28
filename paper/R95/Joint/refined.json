@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Refined95"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Refined95.explicit",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → ∃ T : Finset ℕ, 0.0003311531660047 * GoldbachBelowTwo.H N < (T.card:ℝ) ∧ ∀ m ∈ T, m < N ∧ ∃ r q : ℕ, r.Prime ∧ q.Prime ∧ r ≤ q ∧ N-m = r*q ∧ (r:ℝ) ≤ (q:ℝ)^(0.62775:ℝ) ∧ (m.Prime ∨ ∃ a b : ℕ, a.Prime ∧ b.Prime ∧ a < b ∧ m = a*b ∧ [a,b,r,q].Nodup ∧ (N:ℝ)^(0.16666666666666666666:ℝ) ≤ (a:ℝ))",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "∃ T : Finset ℕ, 0.0003311531660047 * GoldbachBelowTwo.H N < (T.card:ℝ) ∧ ∀ m ∈ T, m < N ∧ ∃ r q : ℕ, r.Prime ∧ q.Prime ∧ r ≤ q ∧ N-m = r*q ∧ (r:ℝ) ≤ (q:ℝ)^(0.62775:ℝ) ∧ (m.Prime ∨ ∃ a b : ℕ, a.Prime ∧ b.Prime ∧ a < b ∧ m = a*b ∧ [a,b,r,q].Nodup ∧ (N:ℝ)^(0.16666666666666666666:ℝ) ≤ (a:ℝ))",
+    "call": "$target N he hn"
+  }
+}
