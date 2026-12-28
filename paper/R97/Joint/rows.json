@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Rows97"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Rows97.fixed_rows",
+  "type": "∀ N : ℕ, Even N → GoldbachBelowTwo.E 7 14000 ≤ N → Joint.Pooled N 1.528015768491689756 ∧ Budget64.rowFee N < 1.528015768491689756 ∧ 66.842115437030198542 * H N < Budget64.S N",
+  "downstream": {
+    "parameters": "(N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N)",
+    "type": "Joint.Pooled N 1.528015768491689756 ∧ Budget64.rowFee N < 1.528015768491689756 ∧ 66.842115437030198542 * H N < Budget64.S N",
+    "call": "$target N he hn"
+  }
+}

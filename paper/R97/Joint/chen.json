@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Score97"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Score97.d12",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0.76685808835413648126939 * H N < (D12 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0.76685808835413648126939 * H N < (D12 N:ℝ)",
+    "call": "$target hn he"
+  }
+}

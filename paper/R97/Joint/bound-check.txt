@@ -1,0 +1,4 @@
+NERO_JOIN_OK c28cf6466855d8946dc61d3e90660795b0e65514e0c6648e9e0e286fd41db3e1
+'Article169.Gap97.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeroJoinc28cf6466855d894.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeroJoinc28cf6466855d894.downstream' depends on axioms: [propext, Classical.choice, Quot.sound]

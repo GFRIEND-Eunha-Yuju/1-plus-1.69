@@ -1,0 +1,23 @@
+Article169.Gap97.article (h : ∀ (N : ℕ), Even N → threshold ≤ N → Gap97.deficit N ≤ 0) : Statement312
+Article169.Gap97.gap {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  Gap97.deficit N ≤
+    min (2.086567759589232816427130357660792 * H N - Gap97.credit N)
+      (min (2.387888726654505781525 * H N - A97N07.kept N Narrow96.paperCut)
+        (3.075307217252253845879572411 * H N - A97N01.best N - A97N11.increment N))
+Article169.Count97.one_plus_1p908593698528830035 (N : ℕ) (he : Even N) (hn : GoldbachBelowTwo.E 7 14000 ≤ N) :
+  GoldbachBelowTwo.LiLiu 0.908593698528830035 N
+Article169.Gap97.combined {N : ℕ} (hn : threshold ≤ N) (he : Even N) :
+  3439258 / 10 ^ 12 * H N - Gap97.deficit N < ↑(D b170 N)
+'Article169.Gap97.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:9:26: error: Type mismatch
+  Gap97.article
+has type
+  (∀ (N : ℕ), Even N → threshold ≤ N → Gap97.deficit N ≤ 0) → Statement312
+but is expected to have type
+  Statement312
+<stdin>:10:111: error: Type mismatch
+  Count97.one_plus_1p908593698528830035
+has type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu 0.908593698528830035 N
+but is expected to have type
+  ∀ (N : ℕ), Even N → GoldbachBelowTwo.E 7 14000 ≤ N → GoldbachBelowTwo.LiLiu GoldbachBelowTwo.b170 N

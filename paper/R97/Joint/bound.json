@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap97"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap97.combined",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → (3439258:ℝ)/10^12 * H N - Gap97.deficit N < (D b170 N:ℝ)",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "(3439258:ℝ)/10^12 * H N - Gap97.deficit N < (D b170 N:ℝ)",
+    "call": "$target hn he"
+  }
+}

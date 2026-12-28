@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Gap97"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Gap97.credit_nn",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0 ≤ Gap97.credit N",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0 ≤ Gap97.credit N",
+    "call": "$target hn he"
+  }
+}

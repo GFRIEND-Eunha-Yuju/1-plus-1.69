@@ -1,0 +1,15 @@
+{
+  "imports": [
+    "Mix97"
+  ],
+  "opens": [
+    "Article169"
+  ],
+  "theorem": "Article169.Mix97.lower_paid",
+  "type": "∀ {N : ℕ}, threshold ≤ N → Even N → 0.00000113827 * H N < Mix97.paid N",
+  "downstream": {
+    "parameters": "(N : ℕ) (hn : threshold ≤ N) (he : Even N)",
+    "type": "0.00000113827 * H N < Mix97.paid N",
+    "call": "$target hn he"
+  }
+}
